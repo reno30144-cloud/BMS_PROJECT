@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Sistem Pemantauan Keamanan Real-Time Bank & Command Center Polresta Bandar Lampung dengan Perangkat IoT ESP32-C3',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/polri-logo.png',
   },
 };
 

@@ -157,15 +157,15 @@ export const SystemBootSplash: React.FC = () => {
       {/* Main Center Console */}
       <div className="relative z-10 flex flex-col items-center text-center max-w-md w-full px-4 animate-card-entrance">
         {/* Holographic Logo Emblem */}
-        <div className="relative w-36 h-28 mb-4 flex items-center justify-center">
-          <div className="absolute inset-0 bg-amber-400/10 rounded-full blur-xl animate-pulse" />
+        <div className="relative w-32 h-32 mb-4 flex items-center justify-center">
+          <div className="absolute inset-0 bg-amber-400/15 rounded-full blur-xl animate-pulse" />
           <Image
-            src="/logo.png"
-            alt="Logo Siger Polresta Bandar Lampung"
-            width={144}
-            height={112}
+            src="/polri-logo.png"
+            alt="Lambang Polri Polresta Bandar Lampung"
+            width={128}
+            height={128}
             priority
-            className="w-full h-full object-contain filter drop-shadow-[0_0_24px_rgba(251,191,36,0.4)] relative z-10"
+            className="w-full h-full object-contain filter drop-shadow-[0_0_24px_rgba(251,191,36,0.45)] relative z-10"
           />
           {/* Scanline overlay across logo */}
           <div className="absolute inset-x-2 h-0.5 bg-gradient-to-r from-transparent via-amber-300 to-transparent animate-scanline pointer-events-none z-20" />

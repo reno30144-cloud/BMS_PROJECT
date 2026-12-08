@@ -117,18 +117,18 @@ const createPoliceHqIcon = () => {
   return L.divIcon({
     className: 'custom-bank-marker',
     html: `
-      <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;">
-        <div style="position: absolute; width: 50px; height: 50px; border-radius: 9999px; background-color: #10b981; opacity: 0.35; animation: ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px;">
+        <div style="position: absolute; width: 52px; height: 52px; border-radius: 9999px; background-color: #10b981; opacity: 0.35; animation: ping 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
         <img
-          src="/logo.png"
+          src="/polri-logo.png"
           alt="Mako Polresta Bandar Lampung"
-          style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45)) drop-shadow(0 0 10px rgba(251,191,36,0.65));"
+          style="width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55)) drop-shadow(0 0 10px rgba(251,191,36,0.65));"
         />
       </div>
     `,
-    iconSize: [48, 48],
-    iconAnchor: [24, 44],
-    popupAnchor: [0, -44],
+    iconSize: [52, 52],
+    iconAnchor: [26, 48],
+    popupAnchor: [0, -48],
   });
 };
 
@@ -137,11 +137,11 @@ const createPolsekIcon = () => {
   return L.divIcon({
     className: 'custom-bank-marker',
     html: `
-      <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px;">
-        <div style="position: absolute; width: 44px; height: 44px; border-radius: 9999px; background-color: #0284c7; opacity: 0.25; animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;">
+        <div style="position: absolute; width: 46px; height: 46px; border-radius: 9999px; background-color: #0284c7; opacity: 0.25; animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
         <div style="
-          width: 36px;
-          height: 36px;
+          width: 38px;
+          height: 38px;
           border-radius: 12px;
           background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
           border: 2px solid #38bdf8;
@@ -149,12 +149,12 @@ const createPolsekIcon = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #bae6fd;
         ">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
+          <img
+            src="/polri-logo.png"
+            alt="Polsek"
+            style="width: 24px; height: 24px; object-fit: contain;"
+          />
         </div>
         <span style="
           position: absolute;
@@ -172,9 +172,9 @@ const createPolsekIcon = () => {
         ">POLSEK</span>
       </div>
     `,
-    iconSize: [42, 42],
-    iconAnchor: [21, 38],
-    popupAnchor: [0, -38],
+    iconSize: [44, 44],
+    iconAnchor: [22, 40],
+    popupAnchor: [0, -40],
   });
 };
 

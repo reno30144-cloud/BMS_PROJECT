@@ -82,9 +82,9 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         <img
-          src="/logo.png"
-          alt="Logo Siger Polresta Bandar Lampung"
-          className="lg:hidden h-8 sm:h-11 w-auto max-w-[36px] sm:max-w-[54px] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)] shrink-0 transition-transform duration-200"
+          src="/polri-logo.png"
+          alt="Lambang Polri Polresta Bandar Lampung"
+          className="lg:hidden h-9 w-9 sm:h-11 sm:w-11 object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)] shrink-0 transition-transform duration-200"
         />
         <div className="min-w-0" title="BEMS: Bank Emergency Monitoring System - Polresta Bandar Lampung">
           <div className="flex items-center gap-1.5 sm:gap-2">

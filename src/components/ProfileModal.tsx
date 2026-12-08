@@ -325,12 +325,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           ) : (
             /* TAB 2: TENTANG SAYA & SISTEM BEMS */
             <div className="space-y-5 animate-in fade-in duration-150">
-              {/* Identitas Logo Siger BEMS */}
+              {/* Identitas Lambang Polri BEMS */}
               <div className="p-5 rounded-2xl bg-gradient-to-b from-[#102A43] to-[#0B1F33] border border-white/10 text-center flex flex-col items-center">
                 <img
-                  src="/logo.png"
-                  alt="Logo Siger Lampung"
-                  className="h-20 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] mb-3"
+                  src="/polri-logo.png"
+                  alt="Lambang Polri Polresta Bandar Lampung"
+                  className="h-20 w-20 object-contain filter drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] mb-3"
                 />
                 <h4 className="text-lg font-black text-white tracking-tight">
                   BANK EMERGENCY MONITORING SYSTEM (BEMS)

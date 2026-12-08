@@ -96,11 +96,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-5 border-b border-white/10 bg-[#102A43]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
-              {/* Logo Siger Polresta */}
+              {/* Lambang Polri Polresta */}
               <img
-                src="/logo.png"
-                alt="Logo Siger Polresta Bandar Lampung"
-                className="h-14 w-auto max-w-[62px] object-contain shrink-0 transition-transform duration-200 hover:scale-105 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] cursor-pointer"
+                src="/polri-logo.png"
+                alt="Lambang Polri Polresta Bandar Lampung"
+                className="h-14 w-14 object-contain shrink-0 transition-transform duration-200 hover:scale-105 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] cursor-pointer"
               />
 
               <div className="min-w-0">
