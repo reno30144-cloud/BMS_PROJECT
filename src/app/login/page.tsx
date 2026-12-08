@@ -163,14 +163,14 @@ export default function LoginPage() {
             </span>
           </div>
 
-          {/* Tengah-Kiri: Headline 2 Baris + Sub-headline */}
+          {/* Tengah-Kiri: Headline 2 Baris tentang BMS + Sub-headline */}
           <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-24 max-w-xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-bold text-[#FFFFFF] leading-[1.08] tracking-tight drop-shadow-[0_2px_10px_rgba(45,41,38,0.25)]">
-              <span className="block">Every second</span>
-              <span className="block">stays secure</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold text-[#FFFFFF] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(25,22,20,0.45)]">
+              <span className="block">Bank Emergency</span>
+              <span className="block">Monitoring System</span>
             </h1>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFFFFF]/95 font-normal drop-shadow-[0_1px_4px_rgba(45,41,38,0.25)]">
-              Log in and continue monitoring BEMS Polresta Bandar Lampung.
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFFFFF]/95 font-normal leading-relaxed drop-shadow-[0_1px_6px_rgba(25,22,20,0.45)]">
+              Sistem pemantauan tombol darurat perbankan terintegrasi langsung dengan Ruang Komando SPKT Polresta Bandar Lampung.
             </p>
           </div>
 
