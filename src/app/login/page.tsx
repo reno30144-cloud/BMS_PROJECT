@@ -138,16 +138,33 @@ export default function LoginPage() {
       {/* =====================================================================
           FULL-BLEED POLRESTA BANDAR LAMPUNG BUILDING BACKGROUND
          ===================================================================== */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/polresta-building-bg.jpg"
           alt="Gedung Polresta Bandar Lampung"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover object-center scale-[1.01]"
         />
-        {/* Soft contrast scrim so white hero text stays crisp while building stands out clearly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2D2926]/60 via-[#2D2926]/20 to-transparent" />
+        {/* Efek kabur halus di sisi kiri (di belakang tulisan) & sisi kanan, menjaga gedung tetap jelas di tengah */}
+        <div
+          className="hidden lg:block absolute inset-0 backdrop-blur-md bg-[#2A2420]/30"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 34%, rgba(0,0,0,0) 62%)',
+            maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 34%, rgba(0,0,0,0) 62%)',
+          }}
+        />
+        <div
+          className="hidden lg:block absolute inset-0 backdrop-blur-sm bg-[#2A2420]/20"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 26%, rgba(0,0,0,0) 48%)',
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 26%, rgba(0,0,0,0) 48%)',
+          }}
+        />
+        {/* Efek kabur & kontras lembut untuk layar HP/Tablet */}
+        <div className="lg:hidden absolute inset-0 backdrop-blur-[5px] bg-[#2A2420]/40" />
+        {/* Gradasi halus agar teks putih kiri selalu kontras dan jelas */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#241E1A]/65 via-[#241E1A]/25 to-[#241E1A]/20" />
       </div>
 
       {/* =====================================================================
