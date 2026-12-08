@@ -23,27 +23,27 @@ const DynamicMapDashboard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="relative w-full h-[560px] rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
+      <div className="relative w-full h-[560px] rounded-2xl overflow-hidden border border-[#18385E] bg-[#051224] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
         {/* Radar Pulse Effect */}
         <div className="relative flex items-center justify-center mb-5">
-          <div className="w-16 h-16 rounded-full border border-emerald-500/30 animate-ping absolute" />
-          <div className="w-12 h-12 rounded-full border-2 border-emerald-500/20 border-t-emerald-400 animate-spin" />
-          <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center absolute">
-            <Radio className="w-4 h-4 text-emerald-400" />
+          <div className="w-16 h-16 rounded-full border border-cyan-400/30 animate-ping absolute" />
+          <div className="w-12 h-12 rounded-full border-2 border-cyan-500/20 border-t-cyan-400 animate-spin" />
+          <div className="w-8 h-8 rounded-full bg-cyan-500/15 flex items-center justify-center absolute">
+            <Radio className="w-4 h-4 text-cyan-400" />
           </div>
         </div>
 
         {/* Loading Texts */}
-        <h3 className="text-base font-semibold text-slate-100 tracking-wide">
+        <h3 className="text-base font-semibold text-white tracking-wide">
           Memuat Peta Pemantauan BEMS...
         </h3>
-        <p className="text-xs text-slate-400 max-w-sm mt-1.5 leading-relaxed">
+        <p className="text-xs text-[#85A6C7] max-w-sm mt-1.5 leading-relaxed">
           Menginisialisasi modul GIS, batas wilayah kecamatan Bandar Lampung, dan telemetri lokasi perbankan & polsek.
         </p>
 
         {/* Skeleton Shimmer Pill */}
-        <div className="mt-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-mono">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="mt-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A1F38] border border-cyan-400/30 text-[11px] text-cyan-300 font-mono">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           Menyiapkan Map Engine (Client-Side Only)
         </div>
       </div>

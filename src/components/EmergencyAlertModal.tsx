@@ -95,7 +95,7 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-5 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
       {/* Outer Tactical Alert Modal Card */}
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-2 border-red-500 overflow-hidden transform animate-in zoom-in-95 duration-200 text-slate-900 max-h-[92dvh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#07172C] rounded-3xl shadow-2xl border-2 border-rose-500 overflow-hidden transform animate-in zoom-in-95 duration-200 text-white max-h-[92dvh] flex flex-col">
         
         {/* Top Header: Solid Police Red Alert */}
         <div className="relative bg-red-600 text-white p-4 sm:p-6 border-b border-red-700 overflow-hidden shrink-0">
@@ -190,38 +190,38 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
           </div>
         </div>
 
-        {/* Modal Body: Clean Light Theme */}
-        <div className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-4 bg-slate-50/60">
+        {/* Modal Body: Midnight Cyan Dark Theme */}
+        <div className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-4 bg-[#051120]">
           
           {/* Main Bank Details Card */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs relative overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="bg-gradient-to-br from-[#0B223D] to-[#071527] rounded-2xl p-5 border border-[#193A60] shadow-inner relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-[#143050]">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-mono font-bold text-cyan-300 bg-[#0D2746] border border-cyan-400/25 px-2 py-0.5 rounded">
                     {device.bank.code}
                   </span>
-                  <span className="text-xs text-slate-500 font-medium">
-                    Terpicu: <strong className="text-red-600 font-mono">{formatElapsed(elapsedSec)}</strong>
+                  <span className="text-xs text-[#85A6C7] font-medium">
+                    Terpicu: <strong className="text-rose-400 font-mono">{formatElapsed(elapsedSec)}</strong>
                   </span>
                 </div>
-                <h4 className="text-xl font-black text-slate-900 mt-1.5 flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-red-600 shrink-0" />
+                <h4 className="text-xl font-black text-white mt-1.5 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-rose-400 shrink-0" />
                   <span>{device.bank.name}</span>
                 </h4>
-                <p className="text-sm font-bold text-police-700 mt-0.5">
+                <p className="text-sm font-bold text-cyan-300 mt-0.5">
                   {device.bank.branchName}
                 </p>
               </div>
 
               {/* Rute Navigasi Quick Badge */}
-              <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-right shrink-0">
-                <div className="flex items-center justify-end gap-1.5 text-red-700 text-xs font-bold font-mono">
-                  <Car className="w-4 h-4 text-red-600" />
+              <div className="bg-rose-950/60 border border-rose-500/45 rounded-xl p-3 text-right shrink-0">
+                <div className="flex items-center justify-end gap-1.5 text-rose-300 text-xs font-bold font-mono">
+                  <Car className="w-4 h-4 text-rose-400" />
                   <span>{roadDistKm} KM dari Mako</span>
                 </div>
-                <div className="text-xs text-slate-700 font-semibold mt-1">
-                  Estimasi Tiba: <strong className="text-slate-900">~{etaMinutes} Menit</strong>
+                <div className="text-xs text-[#A8C5E2] font-semibold mt-1">
+                  Estimasi Tiba: <strong className="text-white">~{etaMinutes} Menit</strong>
                 </div>
               </div>
             </div>
@@ -229,60 +229,60 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
             {/* Grid Alamat & Telepon */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 text-xs">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide block">
+                <span className="text-[10px] font-bold text-[#7D9EC0] uppercase tracking-wide block">
                   Lokasi Alamat Cabang:
                 </span>
-                <p className="text-slate-700 font-medium flex items-start gap-1.5 leading-relaxed">
-                  <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                <p className="text-[#D2E4F6] font-medium flex items-start gap-1.5 leading-relaxed">
+                  <MapPin className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   <span>{device.bank.address}</span>
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide block">
+                <span className="text-[10px] font-bold text-[#7D9EC0] uppercase tracking-wide block">
                   Hotline Darurat Teller / Cabang:
                 </span>
                 <div className="flex items-center gap-2">
                   <a
                     href={`tel:${device.bank.emergencyContact.split('/')[0].trim()}`}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-300 text-sm font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
                     title="Klik untuk langsung memanggil nomor darurat"
                   >
-                    <PhoneCall className="w-4 h-4 text-emerald-600" />
+                    <PhoneCall className="w-4 h-4 text-teal-400" />
                     <span>{device.bank.emergencyContact}</span>
                   </a>
                 </div>
                 {device.bank.branchManager && (
-                  <p className="text-[11px] text-slate-500">
-                    Pimpinan Cabang: <span className="font-semibold text-slate-700">{device.bank.branchManager}</span>
+                  <p className="text-[11px] text-[#85A6C7]">
+                    Pimpinan Cabang: <span className="font-semibold text-white">{device.bank.branchManager}</span>
                   </p>
                 )}
               </div>
             </div>
 
             {/* Sektor Wilayah */}
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <div className="mt-4 pt-3 border-t border-[#143050] flex items-center justify-between text-xs text-[#9AB8D6]">
               <span className="flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 text-police-700" />
-                Sektor Pengamanan: <strong className="text-slate-800">{device.bank.policeSector || 'Polresta Bandar Lampung'}</strong>
+                <ShieldAlert className="w-4 h-4 text-cyan-400" />
+                Sektor Pengamanan: <strong className="text-white">{device.bank.policeSector || 'Polresta Bandar Lampung'}</strong>
               </span>
-              <span className="font-mono text-emerald-700 text-[11px] font-bold flex items-center gap-1 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> SIAGA PENUH
+              <span className="font-mono text-teal-300 text-[11px] font-bold flex items-center gap-1 bg-teal-500/15 px-2.5 py-0.5 rounded-full border border-teal-400/35">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" /> SIAGA PENUH
               </span>
             </div>
           </div>
 
           {/* SOP Petugas SPKT */}
-          <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs text-amber-950 space-y-1.5">
-            <div className="font-bold flex items-center gap-2 text-amber-900 text-xs">
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+          <div className="bg-[#0A1F38] p-4 rounded-2xl border border-cyan-400/30 text-xs text-[#B8D2EA] space-y-1.5">
+            <div className="font-bold flex items-center gap-2 text-cyan-300 text-xs">
+              <AlertTriangle className="w-4 h-4 text-amber-400" />
               <span>Standar Operasional Prosedur (SOP) Operator SPKT:</span>
             </div>
-            <ol className="list-decimal list-inside text-[11px] text-amber-900/90 space-y-1 pl-1 leading-relaxed">
+            <ol className="list-decimal list-inside text-[11px] text-[#9AB8D6] space-y-1 pl-1 leading-relaxed">
               <li>Lakukan verifikasi instan dengan menekan tombol hotline darurat di atas.</li>
               <li>Kerahkan Unit Patroli Samapta / Sat Reskrim Polresta terdekat menuju titik koordinat.</li>
               <li>Buka rute GPS navigasi untuk memandu personel lapangan di jalan raya.</li>
-              <li>Setelah situasi dipastikan aman terkendali, klik <strong>"Tangani & Reset Status"</strong> untuk menonaktifkan sirine.</li>
+              <li>Setelah situasi dipastikan aman terkendali, klik <strong className="text-white">"Tangani &amp; Reset Status"</strong> untuk menonaktifkan sirine.</li>
             </ol>
           </div>
 
@@ -295,10 +295,10 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
                 onClose();
                 onOpenReset(device);
               }}
-              className="w-full sm:flex-1 min-h-[46px] py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:flex-1 min-h-[46px] py-3 px-4 rounded-full bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Tangani & Reset Status Insiden</span>
+              <span>Tangani &amp; Reset Status Insiden</span>
             </button>
 
             {/* Tombol Buka Rute Google Maps GPS */}
@@ -306,10 +306,10 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[46px] py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shrink-0 cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] py-3 px-4 rounded-full bg-[#0E2847] hover:bg-[#143761] border border-cyan-400/40 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shrink-0 cursor-pointer"
               title="Buka rute Google Maps panduan turn-by-turn mengarah ke bank"
             >
-              <Navigation className="w-4 h-4 text-emerald-400" />
+              <Navigation className="w-4 h-4 text-cyan-400" />
               <span>Navigasi GPS ({roadDistKm} km)</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-70" />
             </a>
@@ -322,9 +322,9 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
                   onClose();
                   onViewMap();
                 }}
-                className="w-full sm:w-auto min-h-[46px] py-3 px-3.5 rounded-xl bg-white hover:bg-slate-100 active:scale-95 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300 flex items-center justify-center gap-1.5 transition-all shrink-0 cursor-pointer"
+                className="w-full sm:w-auto min-h-[46px] py-3 px-3.5 rounded-full bg-[#091D35] hover:bg-[#102E52] active:scale-95 text-cyan-200 font-bold text-xs sm:text-sm border border-[#1B3F6B] flex items-center justify-center gap-1.5 transition-all shrink-0 cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-police-700" />
+                <Compass className="w-4 h-4 text-cyan-400" />
                 <span>Peta Radar</span>
               </button>
             )}
@@ -332,7 +332,7 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto min-h-[46px] py-3 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition-colors shrink-0 cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] py-3 px-4 rounded-full bg-[#0B2038] hover:bg-[#113054] text-[#9AB8D6] hover:text-white border border-[#193A60] font-bold text-xs sm:text-sm transition-colors shrink-0 cursor-pointer"
             >
               Tutup
             </button>

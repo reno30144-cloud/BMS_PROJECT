@@ -118,12 +118,12 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({
         <button
           onClick={handleLogout}
           disabled={isLoading}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all cursor-pointer ${className}`}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-rose-300 bg-rose-950/40 hover:bg-rose-900/50 border border-rose-700/50 transition-all cursor-pointer ${className}`}
         >
           {isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-rose-500" />
+            <Loader2 className="w-4 h-4 animate-spin text-rose-400" />
           ) : (
-            <LogOut className="w-4 h-4 text-rose-600" />
+            <LogOut className="w-4 h-4 text-rose-400" />
           )}
           {showText && <span>{isLoading ? 'Keluar...' : 'Logout'}</span>}
         </button>

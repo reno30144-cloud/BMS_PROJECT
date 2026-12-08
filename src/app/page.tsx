@@ -654,7 +654,13 @@ export default function DashboardPage() {
   const triggeredCount = devices.filter((d) => d.status === 'TRIGGERED').length;
 
   return (
-    <div className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#EEF2F6] text-slate-900 overflow-hidden font-sans animate-view-transition">
+    <div
+      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#040F1E] text-slate-100 overflow-hidden font-sans animate-view-transition"
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse at 18% 8%, rgba(14, 116, 180, 0.22) 0%, rgba(5, 19, 36, 0.94) 52%, #030B17 100%)',
+      }}
+    >
       {/* Fullscreen Red Strobe Flashing Emergency Alert (Layar Berkedip Merah Darurat) */}
       {hasTriggered && (
         <div
@@ -709,14 +715,14 @@ export default function DashboardPage() {
               <div key="monitoring" className="animate-view-transition">
                 {/* USB Reconnect Helper Alert if not connected (Khusus Desktop/Laptop) */}
                 {!isUsbConnected && (
-                  <div className="hidden md:flex mb-6 p-4 rounded-2xl bg-slate-900 text-white flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-800 shadow-lg">
+                  <div className="hidden md:flex mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#0B223D] via-[#091B31] to-[#071527] text-white flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#18395E] shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-police-800 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
+                      <div className="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center shrink-0 border border-cyan-400/35 shadow-[0_0_12px_rgba(34,211,238,0.18)]">
                         <Cable className="w-5 h-5" />
                       </div>
                       <div className="text-xs">
                         <span className="font-bold text-white">Status Alat Fisik ESP32:</span>{' '}
-                        <span className="text-slate-300">
+                        <span className="text-[#98B8D8]">
                           Setelah cabut-pasang kabel USB / upload Arduino, klik tombol di samping agar browser mendengarkan port COM8 dan popup merah otomatis muncul saat tombol ditekan.
                         </span>
                       </div>
@@ -724,7 +730,7 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={handleConnectUsbGlobal}
-                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition-all shadow-md shrink-0 flex items-center gap-2 justify-center"
+                      className="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-95 text-white text-xs font-bold transition-all shadow-[0_0_16px_rgba(6,182,212,0.35)] shrink-0 flex items-center gap-2 justify-center cursor-pointer"
                     >
                       <Cable className="w-4 h-4" />
                       <span>Sambungkan COM8</span>
@@ -851,46 +857,46 @@ export default function DashboardPage() {
                 />
 
                 {/* Filter & Search Bar */}
-                <div className="space-y-2.5 mb-4 sm:mb-6">
+                <div className="space-y-3 mb-4 sm:mb-6">
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 text-[#6B8FB2] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-white focus:outline-hidden focus:ring-2 focus:ring-police-700 shadow-2xs"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#18385E] text-xs text-white placeholder-[#6082A3] bg-[#081A2F]/90 focus:bg-[#0A213C] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
                       />
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
                       onClick={() => setIsAddBankOpen(true)}
-                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-police-900 hover:bg-police-850 text-white text-xs font-semibold transition-all shadow-2xs hover:shadow-md active:scale-95 whitespace-nowrap border border-emerald-500/30 cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold transition-all shadow-[0_0_18px_rgba(6,182,212,0.32)] active:scale-95 whitespace-nowrap border border-cyan-300/30 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
-                      <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
+                      <PlusCircle className="w-3.5 h-3.5 text-white" />
                       <span className="hidden xs:inline">Tambah Bank</span>
                       <span className="xs:hidden">+ Bank</span>
                     </button>
                   </div>
 
-                  {/* Baris 2: Filter Chips Horizontal Scrollable */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto w-full pb-0.5 no-scrollbar">
-                    <span className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
-                      <Filter className="w-3 h-3" />
+                  {/* Baris 2: Filter Chips Horizontal Scrollable (Capsule Pills Gaya Referensi) */}
+                  <div className="flex items-center gap-2 overflow-x-auto w-full pb-0.5 no-scrollbar">
+                    <span className="text-[10px] sm:text-xs font-bold text-[#6E90B2] uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
+                      <Filter className="w-3 h-3 text-cyan-400" />
                       Filter:
                     </span>
                     {(['ALL', 'STANDBY', 'TRIGGERED', 'OFFLINE'] as const).map((filterKey) => (
                       <button
                         key={filterKey}
                         onClick={() => setSelectedFilter(filterKey)}
-                        className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                        className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
-                            ? 'bg-police-900 text-white shadow-xs'
-                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                            ? 'bg-[#103459] text-cyan-200 border border-cyan-400/65 shadow-[0_0_15px_rgba(34,211,238,0.22)] font-bold'
+                            : 'bg-[#081A2F]/80 border border-[#18385E] text-[#7F9FBF] hover:text-white hover:border-cyan-400/35 hover:bg-[#0D2644]'
                         }`}
                       >
                         {filterKey === 'ALL'
@@ -907,9 +913,9 @@ export default function DashboardPage() {
 
                 {/* Grid Kartu Bank */}
                 {filteredDevices.length === 0 ? (
-                  <div className="bg-white rounded-2xl p-8 sm:p-12 text-center border border-slate-200 shadow-xs">
-                    <p className="text-sm font-semibold text-slate-600">Tidak ada data bank yang cocok</p>
-                    <p className="text-xs text-slate-400 mt-1">
+                  <div className="bg-gradient-to-br from-[#0A1E36] to-[#061324] rounded-3xl p-8 sm:p-12 text-center border border-[#17365B] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
+                    <p className="text-sm font-semibold text-white">Tidak ada data bank yang cocok</p>
+                    <p className="text-xs text-[#7F9FBF] mt-1">
                       Coba ubah filter status atau kata kunci pencarian Anda.
                     </p>
                   </div>
@@ -934,15 +940,15 @@ export default function DashboardPage() {
             {activeTab === 'map' && (
               <div key="map" className="space-y-6 animate-view-transition">
                 {/* Header & Filter Peta */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-br from-[#0B213B] to-[#071527] p-6 rounded-3xl border border-[#18385E] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
                   <div>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#102A43] border border-amber-400/30 flex items-center justify-center text-amber-400 shadow-md shrink-0">
-                        <MapIcon className="w-5 h-5 text-amber-400" />
+                      <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.2)] shrink-0">
+                        <MapIcon className="w-5 h-5 text-cyan-300" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900">Peta GIS Radar & Sebaran Bank Mitra</h3>
-                        <p className="text-xs text-slate-500">
+                        <h3 className="text-lg font-bold text-white">Peta GIS Radar & Sebaran Bank Mitra</h3>
+                        <p className="text-xs text-[#85A6C7]">
                           Monitoring geospasial titik lokasi teller bank dan rute armada respon cepat Polresta Bandar Lampung
                         </p>
                       </div>
@@ -951,15 +957,15 @@ export default function DashboardPage() {
 
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Filter Status Bank di Peta */}
-                    <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-1.5 p-1 bg-[#061324] rounded-full border border-[#17365B]">
                       {(['ALL', 'TRIGGERED', 'STANDBY', 'OFFLINE'] as const).map((filter) => (
                         <button
                           key={filter}
                           onClick={() => setSelectedFilter(filter)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                             selectedFilter === filter
-                              ? 'bg-white text-slate-950 shadow-xs font-bold'
-                              : 'text-slate-600 hover:text-slate-950'
+                              ? 'bg-[#103459] text-cyan-200 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.2)] font-bold'
+                              : 'text-[#7F9FBF] hover:text-white'
                           }`}
                         >
                           {filter === 'ALL'
@@ -976,7 +982,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Komponen Peta GIS Interaktif */}
-                <div className="relative z-0 isolate bg-white rounded-2xl border border-slate-200 p-2 shadow-xs overflow-hidden" style={{ isolation: 'isolate' }}>
+                <div className="relative z-0 isolate bg-[#07172B] rounded-3xl border border-[#18385E] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
                   <MapWrapper 
                     banks={filteredDevices.map((device) => ({
                       id: device.id,
@@ -1038,22 +1044,22 @@ export default function DashboardPage() {
           </div>
         </main>
 
-        {/* Sticky Mobile Bottom Navigation Bar (Gaya Navy & Warm Amber Executive) */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#102A43]/95 backdrop-blur-md border-t border-[#0D2338] px-3 py-1.5 flex items-center justify-around gap-1.5 shadow-[0_-8px_24px_rgba(0,0,0,0.5)]">
+        {/* Sticky Mobile Bottom Navigation Bar (Midnight Cyan) */}
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#051324]/95 backdrop-blur-md border-t border-[#143154] px-3 py-1.5 flex items-center justify-around gap-1.5 shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
           {/* Ruang Pantau */}
           <button
             type="button"
             onClick={() => setActiveTab('monitoring')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
               activeTab === 'monitoring'
-                ? 'text-white font-bold bg-white/15 border border-white/25 shadow-xs'
-                : 'text-blue-100/70 hover:text-white'
+                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'text-[#7F9FBF] hover:text-white'
             }`}
           >
-            <Radio className={`w-5 h-5 mb-0.5 ${activeTab === 'monitoring' ? 'text-amber-400' : ''}`} />
+            <Radio className={`w-5 h-5 mb-0.5 ${activeTab === 'monitoring' ? 'text-cyan-400' : ''}`} />
             <span className="text-[11px] tracking-tight">Pantau</span>
             {triggeredCount > 0 && (
-              <span className="absolute top-1.5 right-3.5 w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse ring-2 ring-[#102A43]" />
+              <span className="absolute top-1.5 right-3.5 w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse ring-2 ring-[#051324]" />
             )}
           </button>
 
@@ -1063,11 +1069,11 @@ export default function DashboardPage() {
             onClick={() => setActiveTab('map')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
               activeTab === 'map'
-                ? 'text-white font-bold bg-white/15 border border-white/25 shadow-xs'
-                : 'text-blue-100/70 hover:text-white'
+                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'text-[#7F9FBF] hover:text-white'
             }`}
           >
-            <MapIcon className={`w-5 h-5 mb-0.5 ${activeTab === 'map' ? 'text-amber-400' : ''}`} />
+            <MapIcon className={`w-5 h-5 mb-0.5 ${activeTab === 'map' ? 'text-cyan-400' : ''}`} />
             <span className="text-[11px] tracking-tight">Peta</span>
           </button>
 
@@ -1077,11 +1083,11 @@ export default function DashboardPage() {
             onClick={() => setActiveTab('banks')}
             className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
               activeTab === 'banks'
-                ? 'text-white font-bold bg-white/15 border border-white/25 shadow-xs'
-                : 'text-blue-100/70 hover:text-white'
+                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'text-[#7F9FBF] hover:text-white'
             }`}
           >
-            <Building2 className={`w-5 h-5 mb-0.5 ${activeTab === 'banks' ? 'text-amber-400' : ''}`} />
+            <Building2 className={`w-5 h-5 mb-0.5 ${activeTab === 'banks' ? 'text-cyan-400' : ''}`} />
             <span className="text-[11px] tracking-tight">Bank</span>
           </button>
 
@@ -1091,11 +1097,11 @@ export default function DashboardPage() {
             onClick={() => setActiveTab('polsek')}
             className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
               activeTab === 'polsek'
-                ? 'text-white font-bold bg-white/15 border border-white/25 shadow-xs'
-                : 'text-blue-100/70 hover:text-white'
+                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'text-[#7F9FBF] hover:text-white'
             }`}
           >
-            <ShieldCheck className={`w-5 h-5 mb-0.5 ${activeTab === 'polsek' ? 'text-amber-400' : ''}`} />
+            <ShieldCheck className={`w-5 h-5 mb-0.5 ${activeTab === 'polsek' ? 'text-cyan-400' : ''}`} />
             <span className="text-[11px] tracking-tight">Polsek</span>
           </button>
 
@@ -1105,11 +1111,11 @@ export default function DashboardPage() {
             onClick={() => setActiveTab('history')}
             className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
               activeTab === 'history'
-                ? 'text-white font-bold bg-white/15 border border-white/25 shadow-xs'
-                : 'text-blue-100/70 hover:text-white'
+                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'text-[#7F9FBF] hover:text-white'
             }`}
           >
-            <History className={`w-5 h-5 mb-0.5 ${activeTab === 'history' ? 'text-amber-400' : ''}`} />
+            <History className={`w-5 h-5 mb-0.5 ${activeTab === 'history' ? 'text-cyan-400' : ''}`} />
             <span className="text-[11px] tracking-tight">Riwayat</span>
           </button>
         </nav>
@@ -1175,21 +1181,21 @@ export default function DashboardPage() {
       />
 
       {/* Mobile Bottom Navigation Bar (Khusus Smartphone / Layar < lg) */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#102A43]/95 backdrop-blur-md border-t border-white/10 text-white px-2 py-1.5 shadow-2xl flex items-center justify-around select-none">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#051324]/95 backdrop-blur-md border-t border-[#143154] text-white px-2 py-1.5 shadow-[0_-8px_28px_rgba(0,0,0,0.65)] flex items-center justify-around select-none">
         <button
           type="button"
           onClick={() => setActiveTab('monitoring')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] relative active:scale-95 ${
-            activeTab === 'monitoring' ? 'text-amber-400 font-bold' : 'text-blue-200/70 hover:text-white'
+            activeTab === 'monitoring' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
           }`}
         >
           <div className="relative">
             <Radio className="w-5 h-5" />
             {triggeredCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-red-600 animate-ping" />
+              <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping" />
             )}
             {triggeredCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-red-600" />
+              <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-rose-600" />
             )}
           </div>
           <span className="text-[10px] tracking-tight mt-0.5">Pantau</span>
@@ -1199,7 +1205,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('map')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'map' ? 'text-amber-400 font-bold' : 'text-blue-200/70 hover:text-white'
+            activeTab === 'map' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
           }`}
         >
           <MapIcon className="w-5 h-5" />
@@ -1210,7 +1216,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('banks')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'banks' ? 'text-amber-400 font-bold' : 'text-blue-200/70 hover:text-white'
+            activeTab === 'banks' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
           }`}
         >
           <Building2 className="w-5 h-5" />
@@ -1221,7 +1227,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('polsek')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'polsek' ? 'text-amber-400 font-bold' : 'text-blue-200/70 hover:text-white'
+            activeTab === 'polsek' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
           }`}
         >
           <ShieldCheck className="w-5 h-5" />
@@ -1231,7 +1237,7 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-blue-200/70 hover:text-white transition-all cursor-pointer min-w-[54px] active:scale-95"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[#7F9FBF] hover:text-white transition-all cursor-pointer min-w-[54px] active:scale-95"
         >
           <Menu className="w-5 h-5" />
           <span className="text-[10px] tracking-tight mt-0.5">Menu</span>

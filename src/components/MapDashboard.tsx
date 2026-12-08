@@ -364,15 +364,15 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
   return (
     <div
-      className={`relative z-0 isolate w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl ${className}`}
+      className={`relative z-0 isolate w-full rounded-2xl overflow-hidden border border-[#18385E] bg-[#040F1E] shadow-2xl ${className}`}
       style={{ height, isolation: 'isolate', zIndex: 0 }}
     >
       {/* Overlay Status Command Center */}
-      <div className="absolute top-4 left-4 z-20 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 rounded-xl p-3 shadow-xl max-w-xs text-xs text-slate-200 pointer-events-auto">
-        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-800">
-          <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-          <span className="font-bold text-slate-100 tracking-wide">BEMS GIS RADAR</span>
-          <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono border border-emerald-800/50">
+      <div className="absolute top-4 left-4 z-20 bg-[#061527]/92 backdrop-blur-md border border-[#18385E] rounded-2xl p-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.55)] max-w-xs text-xs text-[#D2E4F6] pointer-events-auto">
+        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-[#143050]">
+          <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
+          <span className="font-bold text-white tracking-wide">BEMS GIS RADAR</span>
+          <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 font-mono border border-cyan-400/35">
             LIVE
           </span>
         </div>
@@ -382,8 +382,8 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             <span>Aman: {banks.filter((b) => b.status === 'Aman').length}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
-            <span className="text-red-400 font-semibold">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
+            <span className="text-rose-400 font-semibold">
               Bahaya: {banks.filter((b) => b.status === 'Bahaya').length}
             </span>
           </div>
@@ -392,20 +392,20 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
       {/* Indikator Memuat GeoJSON */}
       {isLoadingGeo && (
-        <div className="absolute top-4 right-4 z-20 bg-slate-900/80 backdrop-blur-sm border border-slate-800 text-[11px] text-slate-400 px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-lg">
-          <div className="w-3 h-3 rounded-full border-2 border-emerald-500/30 border-t-emerald-500 animate-spin" />
+        <div className="absolute top-4 right-4 z-20 bg-[#061527]/90 backdrop-blur-sm border border-[#18385E] text-[11px] text-[#8EB0D0] px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
+          <div className="w-3 h-3 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin" />
           Memuat Batas Kecamatan...
         </div>
       )}
 
       {/* FLOATING ACTION PANEL: RUTE RESPON CEPAT POLISI */}
       {activeRouteTarget && routeStats && (
-        <div className="absolute bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-20 bg-slate-900/95 backdrop-blur-md border-2 border-red-500/80 rounded-2xl p-4 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
-          <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-slate-800">
+        <div className="absolute bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-20 bg-[#061527]/95 backdrop-blur-md border-2 border-rose-500/80 rounded-2xl p-4 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
+          <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-[#143050]">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+              <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-red-400 block">
+                <span className="text-[10px] font-black uppercase tracking-widest text-rose-400 block">
                   {activeRouteTarget.status === 'Bahaya'
                     ? '🚨 RUTE DARURAT: TITIK BAHAYA AKTIF'
                     : 'NAVIGASI RUTE OPERASIONAL'}
@@ -418,7 +418,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
             <button
               onClick={() => setSelectedRouteBank(null)}
-              className="text-slate-400 hover:text-white text-xs px-2 py-0.5 rounded-md hover:bg-slate-800 transition-colors"
+              className="text-[#7F9FBF] hover:text-white text-xs px-2 py-0.5 rounded-md hover:bg-[#0E2644] transition-colors cursor-pointer"
               title="Tutup Panel Rute"
             >
               ✕
@@ -427,12 +427,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
           {/* Rincian Jarak & Estimasi Waktu */}
           <div className="grid grid-cols-2 gap-2 my-3 text-xs">
-            <div className="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60 flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-red-950 text-red-400 flex items-center justify-center shrink-0">
+            <div className="bg-[#0A1F38] p-2.5 rounded-xl border border-[#18385E] flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-rose-950/70 text-rose-400 flex items-center justify-center shrink-0">
                 <Car className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 uppercase tracking-wide block">
+                <span className="text-[10px] text-[#7D9EC0] uppercase tracking-wide block">
                   Jarak Tempuh
                 </span>
                 <span className="text-sm font-bold font-mono text-white">
@@ -441,15 +441,15 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
               </div>
             </div>
 
-            <div className="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60 flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-950 text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="bg-[#0A1F38] p-2.5 rounded-xl border border-[#18385E] flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-300 flex items-center justify-center shrink-0">
                 <Navigation className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 uppercase tracking-wide block">
+                <span className="text-[10px] text-[#7D9EC0] uppercase tracking-wide block">
                   Estimasi Tiba
                 </span>
-                <span className="text-sm font-bold font-mono text-emerald-400">
+                <span className="text-sm font-bold font-mono text-cyan-300">
                   ~{routeStats.etaMinutes} menit
                 </span>
               </div>
@@ -462,7 +462,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
               href={routeStats.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-all"
+              className="flex-1 py-2.5 px-3 rounded-full bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-xs shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition-all"
             >
               <Navigation className="w-4 h-4" />
               <span>Buka Rute Google Maps GPS</span>
@@ -476,10 +476,10 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                   `🚨 INSTRUKSI SAMAPTA: Regu Patroli Polresta Bandar Lampung diperintahkan meluncur ke ${activeRouteTarget.name} ${activeRouteTarget.branch} (Estimasi tiba ${routeStats.etaMinutes} menit). Sirene diaktifkan.`
                 );
               }}
-              className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition-colors shrink-0"
+              className="py-2.5 px-3.5 rounded-full bg-[#0E2847] hover:bg-[#143761] text-cyan-200 text-xs font-semibold border border-cyan-400/35 flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
               title="Kirim instruksi radio Samapta"
             >
-              <ShieldAlert className="w-4 h-4 text-emerald-400" />
+              <ShieldAlert className="w-4 h-4 text-cyan-400" />
               <span>Kerahkan Samapta</span>
             </button>
           </div>
@@ -496,8 +496,8 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
           onClick={() => setMapType((prev) => (prev === 'satellite' ? 'standard' : 'satellite'))}
           className={`group relative w-15 h-15 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 shadow-2xl transition-all duration-200 cursor-pointer flex flex-col justify-end p-1.5 shrink-0 active:scale-95 ${
             mapType === 'satellite'
-              ? 'border-emerald-500 ring-2 ring-emerald-500/50 shadow-emerald-500/30'
-              : 'border-white hover:border-emerald-400'
+              ? 'border-cyan-400 ring-2 ring-cyan-400/50 shadow-cyan-500/30'
+              : 'border-[#1E4472] hover:border-cyan-400'
           }`}
           title={mapType === 'satellite' ? 'Kembali ke Google Maps Standar' : 'Ganti ke Citra Satelit Asli Google'}
         >
@@ -509,29 +509,29 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 mapType === 'satellite'
                   ? 'url("https://mt1.google.com/vt/lyrs=m&x=410&y=261&z=9")'
                   : 'url("https://mt1.google.com/vt/lyrs=y&x=410&y=261&z=9")',
-              backgroundColor: '#1e293b',
+              backgroundColor: '#0A1F38',
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#030B17]/90 via-[#040E1C]/40 to-transparent" />
           <span className="relative z-10 text-[10px] sm:text-[11px] font-bold text-white tracking-wide text-center leading-tight drop-shadow-md">
             {mapType === 'satellite' ? 'Standar' : 'Satelit'}
           </span>
         </button>
 
-        {/* Panel Menu Opsi Layer (Sesuai Screenshot Google Maps Pengguna) */}
-        <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-1.5 sm:p-2 shadow-2xl flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto">
+        {/* Panel Menu Opsi Layer */}
+        <div className="bg-[#061527]/92 backdrop-blur-md border border-[#18385E] rounded-2xl p-1.5 sm:p-2 shadow-2xl flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto">
           {/* 0. Standar (Peta Asli Google Maps) */}
           <button
             type="button"
             onClick={() => setMapType('standard')}
             className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-all cursor-pointer shrink-0 ${
               mapType === 'standard'
-                ? 'bg-blue-50 text-blue-800 ring-2 ring-blue-500 font-bold'
-                : 'text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#103459] text-cyan-200 ring-1 ring-cyan-400/70 font-bold'
+                : 'text-[#9AB8D6] hover:text-white hover:bg-[#0C2441]'
             }`}
             title="Tampilan Peta Jalan Asli Google Maps"
           >
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-slate-100 border border-slate-200">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-[#0A1F38] border border-[#193A60]">
               <svg viewBox="0 0 40 40" className="w-full h-full">
                 <rect width="40" height="40" fill="#f8fafc" />
                 <path d="M0 14 L40 14 M0 26 L40 26 M14 0 L14 40 M26 0 L26 40" stroke="#cbd5e1" strokeWidth="2.5" />
@@ -539,7 +539,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 <circle cx="20" cy="20" r="3" fill="#ef4444" />
               </svg>
               {mapType === 'standard' && (
-                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-blue-500 border border-white" />
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 border border-[#061527]" />
               )}
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold leading-tight">Standar</span>
@@ -550,8 +550,8 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             onClick={() => setMapType((prev) => (prev === 'terrain' ? 'standard' : 'terrain'))}
             className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-all cursor-pointer shrink-0 ${
               mapType === 'terrain'
-                ? 'bg-emerald-50 text-emerald-800 ring-2 ring-emerald-500 font-bold'
-                : 'text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#103459] text-cyan-200 ring-1 ring-cyan-400/70 font-bold'
+                : 'text-[#9AB8D6] hover:text-white hover:bg-[#0C2441]'
             }`}
             title="Tampilan Topografi & Kontur Medan"
           >
@@ -563,7 +563,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 <path d="M-5 20 Q 12 14 22 26 T 45 12" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
               {mapType === 'terrain' && (
-                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 border border-[#061527]" />
               )}
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold leading-tight">Medan</span>
@@ -575,8 +575,8 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             onClick={() => setShowTraffic((prev) => !prev)}
             className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-all cursor-pointer shrink-0 ${
               showTraffic
-                ? 'bg-emerald-50 text-emerald-800 ring-2 ring-emerald-500 font-bold'
-                : 'text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#103459] text-cyan-200 ring-1 ring-cyan-400/70 font-bold'
+                : 'text-[#9AB8D6] hover:text-white hover:bg-[#0C2441]'
             }`}
             title="Lapisan Realtime Kondisi Lalu Lintas (Hijau/Kuning/Merah)"
           >
@@ -590,7 +590,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 <path d="M20 20 L20 40" fill="none" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" />
               </svg>
               {showTraffic && (
-                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 border border-[#061527]" />
               )}
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold leading-tight">
@@ -599,7 +599,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
           </button>
 
           {/* Divider Pemisah */}
-          <div className="h-9 w-px bg-slate-200 shrink-0" />
+          <div className="h-9 w-px bg-[#18385E] shrink-0" />
 
           {/* Batas Wilayah Kecamatan */}
           <button
@@ -607,19 +607,19 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             onClick={() => setShowKecamatan((prev) => !prev)}
             className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-all cursor-pointer shrink-0 ${
               showKecamatan
-                ? 'bg-emerald-50 text-emerald-800 ring-2 ring-emerald-500 font-bold'
-                : 'text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#103459] text-teal-300 ring-1 ring-teal-400/70 font-bold'
+                : 'text-[#9AB8D6] hover:text-white hover:bg-[#0C2441]'
             }`}
             title="Tampilkan / Sembunyikan Batas Wilayah Kecamatan"
           >
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-emerald-50 border border-emerald-200">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-emerald-50 border border-teal-400/40">
               <svg viewBox="0 0 40 40" className="w-full h-full">
                 <rect width="40" height="40" fill="#ecfdf5" />
                 <polygon points="8,10 32,8 36,30 18,34 6,24" fill="#a7f3d0" fillOpacity="0.7" stroke="#059669" strokeWidth="2" />
                 <circle cx="20" cy="20" r="2" fill="#047857" />
               </svg>
               {showKecamatan && (
-                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white" />
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-teal-400 border border-[#061527]" />
               )}
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold leading-tight">
@@ -633,15 +633,15 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             onClick={() => setShowPolsek((prev) => !prev)}
             className={`flex flex-col items-center gap-1 p-1 rounded-xl transition-all cursor-pointer shrink-0 ${
               showPolsek
-                ? 'bg-sky-50 text-sky-800 ring-2 ring-sky-500 font-bold'
-                : 'text-slate-700 hover:bg-slate-100'
+                ? 'bg-[#103459] text-cyan-200 ring-1 ring-cyan-400/70 font-bold'
+                : 'text-[#9AB8D6] hover:text-white hover:bg-[#0C2441]'
             }`}
             title="Tampilkan / Sembunyikan Simpul Server Kantor Polsek"
           >
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-slate-900 border border-sky-400/40 text-sky-300">
-              <ShieldCheck className="w-5 h-5 text-sky-400" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xs relative flex items-center justify-center bg-[#091D35] border border-cyan-400/40 text-cyan-300">
+              <ShieldCheck className="w-5 h-5 text-cyan-400" />
               {showPolsek && (
-                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white" />
+                <div className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 border border-[#061527]" />
               )}
             </div>
             <span className="text-[10px] sm:text-[11px] font-semibold leading-tight">

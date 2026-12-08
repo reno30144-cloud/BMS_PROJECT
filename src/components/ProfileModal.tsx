@@ -105,28 +105,28 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#0B1F33] border border-white/10 rounded-2xl w-full max-w-xl shadow-2xl shadow-black/90 overflow-hidden relative text-white animate-in zoom-in-95 duration-200"
+        className="bg-gradient-to-br from-[#0B223D] to-[#061324] border border-[#193A60] rounded-3xl w-full max-w-xl shadow-2xl shadow-black/90 overflow-hidden relative text-white animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Modal */}
-        <div className="relative px-6 pt-6 pb-4 border-b border-white/10 bg-[#102A43]">
+        <div className="relative px-6 pt-6 pb-4 border-b border-[#153254] bg-[#07172C]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-md">
-                <Shield className="w-5 h-5 text-amber-400" />
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-md">
+                <Shield className="w-5 h-5 text-cyan-300" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
                   <span>Profil & Tentang Sistem</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full border font-mono font-bold ${
                     userRole === 'admin'
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/30'
-                      : 'bg-sky-500/20 text-sky-300 border-sky-400/30'
+                      ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/35'
+                      : 'bg-indigo-500/20 text-indigo-300 border-indigo-400/35'
                   }`}>
                     {userRole === 'admin' ? 'SPKT POLRESTA' : 'NODE POLSEK'}
                   </span>
                 </h3>
-                <p className="text-xs text-blue-200/80">
+                <p className="text-xs text-[#8EB0D0]">
                   Bank Emergency Monitoring System • Polresta Bandar Lampung
                 </p>
               </div>
@@ -146,10 +146,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           <div className="flex gap-2 mt-5">
             <button
               onClick={() => setActiveTab('profile')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'profile'
-                  ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20 font-bold'
-                  : 'bg-white/10 text-blue-200 hover:bg-white/15 hover:text-white border border-white/10'
+                  ? 'bg-[#103459] text-cyan-200 border border-cyan-400/60 shadow-[0_0_14px_rgba(34,211,238,0.2)] font-bold'
+                  : 'bg-[#0A1F38] text-[#85A6C7] hover:bg-[#102B4C] hover:text-white border border-[#18385E]'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -158,10 +158,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
             <button
               onClick={() => setActiveTab('about')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'about'
-                  ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20 font-bold'
-                  : 'bg-white/10 text-blue-200 hover:bg-white/15 hover:text-white border border-white/10'
+                  ? 'bg-[#103459] text-cyan-200 border border-cyan-400/60 shadow-[0_0_14px_rgba(34,211,238,0.2)] font-bold'
+                  : 'bg-[#0A1F38] text-[#85A6C7] hover:bg-[#102B4C] hover:text-white border border-[#18385E]'
               }`}
             >
               <Info className="w-3.5 h-3.5" />
@@ -415,11 +415,11 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 bg-police-950 border-t border-police-800/80 flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#05101F] border-t border-[#143050] flex items-center justify-between">
           <LogoutButton variant="default" className="text-xs" />
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-police-800 hover:bg-police-700 text-white font-semibold text-xs border border-police-700 transition-all cursor-pointer shadow-sm hover:shadow"
+            className="px-5 py-2 rounded-full bg-[#0E2746] hover:bg-[#143660] text-white font-semibold text-xs border border-[#1C416D] transition-all cursor-pointer shadow-sm"
           >
             Tutup
           </button>
