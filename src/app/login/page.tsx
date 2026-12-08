@@ -146,37 +146,37 @@ export default function LoginPage() {
           priority
           className="object-cover object-center scale-[1.01]"
         />
-        {/* Efek kabur tipis & pudar hanya sedikit di bagian pinggir kiri & kanan (#071320) */}
+        {/* Efek kabur & rona Midnight Navy (#071320) seimbang di belakang area tulisan kiri & tepi kanan */}
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-sm bg-[#071320]/30"
+          className="hidden lg:block absolute inset-0 backdrop-blur-[6px] bg-[#071320]/50"
           style={{
-            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 11%, rgba(0,0,0,0) 24%)',
-            maskImage: 'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 11%, rgba(0,0,0,0) 24%)',
+            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
+            maskImage: 'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
           }}
         />
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-sm bg-[#071320]/25"
+          className="hidden lg:block absolute inset-0 backdrop-blur-[5px] bg-[#071320]/40"
           style={{
-            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 9%, rgba(0,0,0,0) 20%)',
-            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 9%, rgba(0,0,0,0) 20%)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
           }}
         />
 
-        {/* Vignette tipis khusus pinggir layar HP/Tablet */}
+        {/* Vignette #071320 untuk layar HP/Tablet agar tulisan atas jelas terbaca */}
         <div
           className="lg:hidden absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(7,19,32,0.38) 0%, rgba(7,19,32,0.06) 24%, rgba(7,19,32,0.06) 76%, rgba(7,19,32,0.35) 100%)',
+              'linear-gradient(to bottom, rgba(7,19,32,0.65) 0%, rgba(7,19,32,0.42) 34%, rgba(7,19,32,0.14) 62%, rgba(7,19,32,0.48) 100%)',
           }}
         />
 
-        {/* Gradasi pudar tipis hanya di tepi paling pinggir kiri & kanan (#071320) */}
+        {/* Gradasi warna Midnight Navy (#071320) seimbang di sisi kiri & kanan agar teks putih kontras tanpa menutup gedung tengah */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to right, rgba(7,19,32,0.42) 0%, rgba(7,19,32,0.14) 12%, rgba(7,19,32,0) 24%, rgba(7,19,32,0) 80%, rgba(7,19,32,0.12) 91%, rgba(7,19,32,0.36) 100%)',
+              'linear-gradient(to right, rgba(7,19,32,0.72) 0%, rgba(7,19,32,0.48) 22%, rgba(7,19,32,0.20) 37%, rgba(7,19,32,0) 50%, rgba(7,19,32,0) 70%, rgba(7,19,32,0.24) 86%, rgba(7,19,32,0.58) 100%)',
           }}
         />
       </div>
