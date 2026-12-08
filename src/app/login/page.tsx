@@ -196,9 +196,9 @@ export default function LoginPage() {
       {/* =====================================================================
           TWO-COLUMN RESPONSIVE CONTENT AREA
          ===================================================================== */}
-      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-5 py-6 sm:px-10 sm:py-10 lg:px-14 lg:py-10 flex flex-col lg:grid lg:grid-cols-12 lg:items-center gap-8 lg:gap-10">
+      <main className="relative z-10 flex-1 w-full max-w-[1520px] mx-auto px-5 py-6 sm:px-10 sm:py-10 lg:px-14 lg:py-10 flex flex-col lg:grid lg:grid-cols-12 lg:items-center gap-8 lg:gap-10">
         {/* SISI KIRI: Logo Polri + Brand & Headline BMS */}
-        <section className="lg:col-span-6 xl:col-span-7 flex flex-col justify-between lg:h-full lg:py-4">
+        <section className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between lg:h-full lg:py-4">
           {/* Pojok Kiri Atas: Logo Polri + BEMS Polresta Bandar Lampung & Polisi Bersama Masyarakat */}
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center">
@@ -235,21 +235,21 @@ export default function LoginPage() {
           <div className="hidden lg:block" />
         </section>
 
-        {/* SISI KANAN: Kartu Login Navy & Amber (Tanpa Daftar Nama Polsek) */}
-        <section className="lg:col-span-6 xl:col-span-5 flex items-center justify-center lg:justify-end">
+        {/* SISI KANAN: Kartu Login Navy Pekat & Besar (Tanpa Logo Siger & Tanpa Nama Polsek) */}
+        <section className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end">
           <div
-            className={`w-full max-w-[440px] sm:max-w-[460px] transition-all duration-500 animate-card-entrance ${
+            className={`w-full max-w-[490px] sm:max-w-[530px] lg:max-w-[550px] transition-all duration-500 animate-card-entrance ${
               isShaking ? 'animate-shake-soft' : ''
             }`}
           >
             <div
-              className={`bg-[#102A43]/95 backdrop-blur-xl border border-white/10 rounded-3xl p-7 sm:p-9 lg:p-10 shadow-2xl shadow-black/80 transition-all duration-500 ${
-                isAuthorized ? 'border-emerald-500/40 shadow-emerald-950/40' : ''
+              className={`bg-[#091B2E] border border-white/15 rounded-3xl p-8 sm:p-11 lg:p-12 shadow-[0_28px_70px_rgba(0,0,0,0.9)] transition-all duration-500 ${
+                isAuthorized ? 'border-emerald-500/50 shadow-emerald-950/60' : ''
               }`}
             >
               {isAuthorized ? (
                 /* Transisi Otorisasi Komando */
-                <div className="flex flex-col items-center text-center py-4 animate-clearance-pop">
+                <div className="flex flex-col items-center text-center py-6 animate-clearance-pop">
                   <div className="relative w-24 h-24 mb-6 flex items-center justify-center">
                     <div className="absolute inset-0 rounded-full border-2 border-emerald-400/40 animate-ping-slow" />
                     <div className="absolute -inset-4 rounded-full bg-emerald-500/15 blur-2xl animate-pulse" />
@@ -270,7 +270,7 @@ export default function LoginPage() {
                     {identifier.trim()}
                   </p>
 
-                  <div className="w-full bg-[#0B1F33]/90 rounded-2xl p-4 border border-white/10 shadow-inner">
+                  <div className="w-full bg-[#061322] rounded-2xl p-4 border border-white/10 shadow-inner">
                     <div className="flex justify-between items-center text-xs font-mono mb-2.5">
                       <span className="text-emerald-400 flex items-center gap-2 font-medium">
                         <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
@@ -279,7 +279,7 @@ export default function LoginPage() {
                       <span className="font-bold text-white">{authProgress}%</span>
                     </div>
 
-                    <div className="w-full bg-slate-900/90 rounded-full h-2.5 p-0.5 border border-white/10 overflow-hidden relative">
+                    <div className="w-full bg-slate-900 rounded-full h-2.5 p-0.5 border border-white/10 overflow-hidden relative">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-75 ease-out relative"
                         style={{ width: `${authProgress}%` }}
@@ -295,33 +295,22 @@ export default function LoginPage() {
                 </div>
               ) : (
                 <>
-                  {/* Header Identitas BEMS & Polresta */}
-                  <div className="flex flex-col items-center text-center mb-8">
-                    <div className="w-36 h-22 mb-3 flex items-center justify-center group transition-transform relative">
-                      <Image
-                        src="/logo.png"
-                        alt="Logo Siger Polresta Bandar Lampung"
-                        width={144}
-                        height={88}
-                        priority
-                        className="w-full h-full object-contain filter drop-shadow-[0_8px_20px_rgba(251,191,36,0.35)] group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[11px] font-bold tracking-widest uppercase text-amber-400 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-mono">
+                  {/* Header Identitas BEMS & Polresta (Tanpa Logo Siger) */}
+                  <div className="flex flex-col items-center text-center mb-9">
+                    <div className="flex items-center gap-2.5 mb-2.5">
+                      <span className="text-xs font-bold tracking-widest uppercase text-amber-400 bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/35 font-mono">
                         BEMS COMMAND CENTER
                       </span>
-                      <span className="flex items-center gap-1 text-[10px] text-amber-300 font-mono">
-                        <Radio className="w-3 h-3 text-amber-400 animate-pulse" />
+                      <span className="flex items-center gap-1.5 text-[11px] text-amber-300 font-mono font-semibold">
+                        <Radio className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
                         SIAGA 24/7
                       </span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    <h2 className="text-2xl sm:text-[28px] font-black text-white tracking-tight leading-tight">
                       POLRESTA BANDAR LAMPUNG
                     </h2>
-                    <p className="text-xs text-blue-200/80 mt-1 font-medium">
+                    <p className="text-xs sm:text-sm text-blue-200/85 mt-1.5 font-medium">
                       Sistem Pemantauan Darurat Bank &amp; Ruang Komando SPKT
                     </p>
                   </div>
@@ -330,7 +319,7 @@ export default function LoginPage() {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="mb-6 p-3.5 rounded-2xl bg-rose-950/50 border border-rose-600/50 text-rose-200 text-xs flex items-start gap-3 animate-in fade-in duration-200"
+                      className="mb-6 p-4 rounded-2xl bg-rose-950/70 border border-rose-600/50 text-rose-200 text-xs sm:text-sm flex items-start gap-3 animate-in fade-in duration-200"
                     >
                       <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                       <div className="flex-1 leading-relaxed font-medium">
@@ -339,19 +328,19 @@ export default function LoginPage() {
                     </div>
                   )}
 
-                  {/* Form Login Operator (Tanpa Pilihan Akun Cepat / Nama Polsek) */}
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Form Login Operator */}
+                  <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                     {/* Email Operator Field */}
                     <div>
                       <label
                         htmlFor="bems-login-email"
-                        className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider"
+                        className="block text-xs sm:text-[13px] font-bold text-slate-200 mb-2 uppercase tracking-wider"
                       >
                         Email Operator
                       </label>
                       <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-                          <Mail className="w-4 h-4 text-slate-400" />
+                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                          <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                         </div>
                         <input
                           id="bems-login-email"
@@ -362,7 +351,7 @@ export default function LoginPage() {
                           value={identifier}
                           onChange={(e) => setIdentifier(e.target.value)}
                           placeholder="operator@polresta-balam.go.id"
-                          className="w-full pl-10 pr-4 py-3 bg-[#0B1F33]/80 border border-white/15 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
+                          className="w-full pl-11 sm:pl-12 pr-4 py-3.5 sm:py-4 bg-[#061322] border border-white/15 text-sm sm:text-base text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
                         />
                       </div>
                     </div>
@@ -371,13 +360,13 @@ export default function LoginPage() {
                     <div>
                       <label
                         htmlFor="bems-login-password"
-                        className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider"
+                        className="block text-xs sm:text-[13px] font-bold text-slate-200 mb-2 uppercase tracking-wider"
                       >
                         Kata Sandi
                       </label>
                       <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-                          <Lock className="w-4 h-4 text-slate-400" />
+                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                          <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                         </div>
                         <input
                           id="bems-login-password"
@@ -387,18 +376,18 @@ export default function LoginPage() {
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••••••"
-                          className="w-full pl-10 pr-11 py-3 bg-[#0B1F33]/80 border border-white/15 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
+                          className="w-full pl-11 sm:pl-12 pr-12 py-3.5 sm:py-4 bg-[#061322] border border-white/15 text-sm sm:text-base text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
                           aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                          className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
                         >
                           {showPassword ? (
-                            <EyeOff className="w-4 h-4" />
+                            <EyeOff className="w-5 h-5" />
                           ) : (
-                            <Eye className="w-4 h-4" />
+                            <Eye className="w-5 h-5" />
                           )}
                         </button>
                       </div>
@@ -408,29 +397,29 @@ export default function LoginPage() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full mt-3 py-3.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-amber-500/25 border border-amber-300 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99]"
+                      className="w-full mt-2 py-4 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base rounded-xl shadow-lg shadow-amber-500/25 border border-amber-300 transition-all flex items-center justify-center gap-2.5 group disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99]"
                     >
                       {isLoading ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                          <Loader2 className="w-5 h-5 animate-spin text-slate-950" />
                           <span>Memverifikasi Akses...</span>
                         </>
                       ) : (
                         <>
                           <span>Masuk ke Ruang Kendali</span>
-                          <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
+                          <ArrowRight className="w-5 h-5 text-slate-950 group-hover:translate-x-1 transition-transform" />
                         </>
                       )}
                     </button>
                   </form>
 
                   {/* Footer Security Badges */}
-                  <div className="mt-8 pt-5 border-t border-white/10 text-center space-y-2">
-                    <p className="text-[11px] text-blue-200/80 flex items-center justify-center gap-1.5">
+                  <div className="mt-9 pt-6 border-t border-white/10 text-center space-y-2">
+                    <p className="text-xs text-blue-200/85 flex items-center justify-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                       Akses Terenkripsi TLS 256-bit • Otentikasi Supabase
                     </p>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-[11px] text-slate-400">
                       Khusus Anggota &amp; Operator Terdaftar SPKT Polresta Bandar Lampung
                     </p>
                   </div>
