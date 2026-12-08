@@ -655,10 +655,10 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#486B94] text-[#0B223D] overflow-hidden font-sans animate-view-transition"
+      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#040F1E] text-slate-100 overflow-hidden font-sans animate-view-transition"
       style={{
         backgroundImage:
-          'linear-gradient(135deg, #2D4D73 0%, #4C709A 48%, #6D8FB4 100%)',
+          'radial-gradient(ellipse at 18% 8%, rgba(14, 116, 180, 0.22) 0%, rgba(5, 19, 36, 0.94) 52%, #030B17 100%)',
       }}
     >
       {/* Fullscreen Red Strobe Flashing Emergency Alert (Layar Berkedip Merah Darurat) */}
@@ -861,32 +861,32 @@ export default function DashboardPage() {
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 text-[#6B8FB2] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-white/90 text-xs text-[#0B223D] placeholder-slate-400 bg-gradient-to-r from-white to-[#F2F7FD] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 shadow-[0_8px_22px_rgba(8,25,48,0.14)] transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#18385E] text-xs text-white placeholder-[#6082A3] bg-[#081A2F]/90 focus:bg-[#0A213C] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
                       />
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
                       onClick={() => setIsAddBankOpen(true)}
-                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#0B2442] to-[#154374] hover:from-[#10325A] hover:to-[#1B5390] text-white text-xs font-bold transition-all shadow-[0_8px_20px_rgba(8,25,48,0.28)] active:scale-95 whitespace-nowrap border border-cyan-300/35 cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold transition-all shadow-[0_0_18px_rgba(6,182,212,0.32)] active:scale-95 whitespace-nowrap border border-cyan-300/30 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
-                      <PlusCircle className="w-3.5 h-3.5 text-cyan-300" />
+                      <PlusCircle className="w-3.5 h-3.5 text-white" />
                       <span className="hidden xs:inline">Tambah Bank</span>
                       <span className="xs:hidden">+ Bank</span>
                     </button>
                   </div>
 
-                  {/* Baris 2: Filter Chips Horizontal Scrollable (Pearl Capsules) */}
+                  {/* Baris 2: Filter Chips Horizontal Scrollable */}
                   <div className="flex items-center gap-2 overflow-x-auto w-full pb-0.5 no-scrollbar">
-                    <span className="text-[10px] sm:text-xs font-bold text-white/95 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0 drop-shadow-xs">
-                      <Filter className="w-3 h-3 text-cyan-200" />
+                    <span className="text-[10px] sm:text-xs font-bold text-[#6E90B2] uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
+                      <Filter className="w-3 h-3 text-cyan-400" />
                       Filter:
                     </span>
                     {(['ALL', 'STANDBY', 'TRIGGERED', 'OFFLINE'] as const).map((filterKey) => (
@@ -895,8 +895,8 @@ export default function DashboardPage() {
                         onClick={() => setSelectedFilter(filterKey)}
                         className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
-                            ? 'bg-gradient-to-r from-[#0B2442] to-[#144070] text-white border border-cyan-300/60 shadow-md font-bold'
-                            : 'bg-gradient-to-br from-white/95 to-[#EBF3FC]/95 border border-white/80 text-[#18385C] hover:bg-white shadow-xs'
+                            ? 'bg-[#103459] text-cyan-200 border border-cyan-400/65 shadow-[0_0_15px_rgba(34,211,238,0.22)] font-bold'
+                            : 'bg-[#081A2F]/80 border border-[#18385E] text-[#7F9FBF] hover:text-white hover:border-cyan-400/35 hover:bg-[#0D2644]'
                         }`}
                       >
                         {filterKey === 'ALL'

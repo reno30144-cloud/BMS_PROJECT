@@ -68,37 +68,37 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-14 sm:h-16 lg:h-20 bg-gradient-to-r from-[#FFFFFF]/95 via-[#F7FBFF]/95 to-[#EBF3FC]/95 backdrop-blur-xl border-b border-white/85 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between shadow-[0_6px_24px_rgba(8,25,48,0.14)] sticky top-0 z-30">
+    <header className="h-14 sm:h-16 lg:h-20 bg-[#061527]/90 backdrop-blur-xl border-b border-[#143154] px-2.5 sm:px-6 lg:px-8 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.35)] sticky top-0 z-30">
       {/* Title & Subtitle + Hamburger Menu */}
       <div className="flex items-center gap-2 sm:gap-4 min-w-0">
         {/* Tombol Hamburger Drawer (Mobile Only) */}
         <button
           type="button"
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-[#D4E3F3] bg-white text-[#0B223D] hover:bg-[#EAF3FC] transition-colors shrink-0 flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer shadow-2xs"
+          className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-[#193A60] bg-[#0A1F38] text-cyan-200 hover:bg-[#102E50] transition-colors shrink-0 flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer"
           title="Buka Menu Navigasi"
         >
-          <Menu className="w-5 h-5 text-[#0B223D]" />
+          <Menu className="w-5 h-5 text-cyan-300" />
         </button>
 
         <img
           src="/polri-logo.png"
           alt="Lambang Polri Polresta Bandar Lampung"
-          className="lg:hidden h-9 w-9 sm:h-11 sm:w-11 object-contain filter drop-shadow-[0_2px_8px_rgba(8,25,48,0.2)] shrink-0 transition-transform duration-200"
+          className="lg:hidden h-9 w-9 sm:h-11 sm:w-11 object-contain filter drop-shadow-[0_2px_8px_rgba(34,211,238,0.2)] shrink-0 transition-transform duration-200"
         />
         <div className="min-w-0" title="BEMS: Bank Emergency Monitoring System - Polresta Bandar Lampung">
           <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <h2 className="text-xs sm:text-base lg:text-xl font-extrabold text-[#0B223D] tracking-tight truncate">
+            <h2 className="text-xs sm:text-base lg:text-xl font-extrabold text-white tracking-tight truncate">
               BEMS Polresta
             </h2>
-            <span className="hidden sm:inline-block bg-gradient-to-r from-cyan-50 to-teal-50 text-teal-800 text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-0.5 rounded-full border border-teal-300 shadow-2xs">
+            <span className="hidden sm:inline-block bg-cyan-500/15 text-cyan-300 text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-0.5 rounded-full border border-cyan-400/40 shadow-[0_0_12px_rgba(34,211,238,0.18)]">
               Live Feed
             </span>
           </div>
-          <p className="text-[9px] sm:text-xs text-slate-500 font-medium truncate flex items-center gap-1.5">
-            <span className="font-bold text-[#102A43]">Bank Emergency Monitoring</span>
-            <span className="hidden md:inline text-slate-300">•</span>
-            <span className="hidden md:inline text-slate-500">SPKT Polresta BDL</span>
+          <p className="text-[9px] sm:text-xs text-[#7E9EC0] font-medium truncate flex items-center gap-1.5">
+            <span className="font-bold text-cyan-200/90">Bank Emergency Monitoring</span>
+            <span className="hidden md:inline text-[#294E78]">•</span>
+            <span className="hidden md:inline text-[#7E9EC0]">SPKT Polresta BDL</span>
           </p>
         </div>
       </div>
@@ -115,13 +115,13 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         {/* Real-time Clock (Desktop/Tablet) */}
-        <div className="hidden md:flex bg-gradient-to-br from-white to-[#EDF4FC] border border-[#D4E3F3] rounded-2xl px-3.5 py-1.5 items-center gap-2.5 shadow-xs">
-          <Clock className="w-4 h-4 text-cyan-700" />
+        <div className="hidden md:flex bg-[#0A1F38] border border-[#18395E] rounded-2xl px-3.5 py-1.5 items-center gap-2.5 shadow-inner">
+          <Clock className="w-4 h-4 text-cyan-400" />
           <div className="text-right">
-            <div className="text-xs sm:text-sm font-bold text-[#0B223D] font-mono tracking-tight leading-none">
+            <div className="text-xs sm:text-sm font-bold text-white font-mono tracking-tight leading-none">
               {timeStr || '--:--:-- WIB'}
             </div>
-            <div className="text-[9px] text-slate-500 font-medium mt-0.5">
+            <div className="text-[9px] text-[#7E9EC0] font-medium mt-0.5">
               {dateStr || '...'}
             </div>
           </div>
@@ -131,28 +131,28 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={handleToggleMute}
           title={isMuted ? 'Suara Sirine Dinonaktifkan (Klik untuk bunyikan)' : 'Suara Sirine Aktif (Klik untuk bisukan)'}
-          className={`p-2 sm:p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-center min-w-[36px] min-h-[36px] sm:min-w-[42px] sm:min-h-[42px] active:scale-95 shadow-2xs ${
+          className={`p-2 sm:p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-center min-w-[36px] min-h-[36px] sm:min-w-[42px] sm:min-h-[42px] active:scale-95 ${
             isMuted
-              ? 'bg-amber-50 border-amber-300 text-amber-700 hover:bg-amber-100'
+              ? 'bg-amber-500/15 border-amber-400/45 text-amber-300 hover:bg-amber-500/25'
               : hasActiveAlarm
-              ? 'bg-rose-50 border-rose-300 text-rose-600 hover:bg-rose-100 animate-pulse'
-              : 'bg-white border-[#D4E3F3] text-teal-700 hover:bg-[#EAF3FC] hover:border-cyan-400'
+              ? 'bg-rose-500/20 border-rose-400/60 text-rose-300 hover:bg-rose-500/30 animate-pulse'
+              : 'bg-[#0A1F38] border-[#18395E] text-cyan-300 hover:bg-[#102E50] hover:border-cyan-400/40'
           }`}
         >
-          {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" />}
+          {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />}
         </button>
 
         {/* USB Hardware Serial Status Button (Desktop/Tablet) */}
         <button
           onClick={onConnectUsb || onOpenSimulator}
-          className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border shadow-2xs active:scale-95 cursor-pointer ${
+          className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border active:scale-95 cursor-pointer ${
             isUsbConnected
-              ? 'bg-gradient-to-r from-teal-50 to-cyan-50 text-teal-800 border-teal-300 hover:from-teal-100 hover:to-cyan-100'
-              : 'bg-white hover:bg-[#EAF3FC] text-[#0D2B4E] border-[#D4E3F3] hover:border-cyan-400'
+              ? 'bg-teal-500/15 text-teal-300 border-teal-400/50 hover:bg-teal-500/25 shadow-[0_0_14px_rgba(45,212,191,0.2)]'
+              : 'bg-[#0A1F38] hover:bg-[#102E50] text-[#A8C5E2] border-[#18395E] hover:border-cyan-400/40'
           }`}
           title={isUsbConnected ? 'Kabel USB ESP32 Terhubung & Siaga' : 'Klik untuk menyambungkan kabel USB ESP32'}
         >
-          <span className={`w-2 h-2 rounded-full ${isUsbConnected ? 'bg-teal-500 animate-ping-slow' : 'bg-slate-400'}`}></span>
+          <span className={`w-2 h-2 rounded-full ${isUsbConnected ? 'bg-teal-400 animate-ping-slow' : 'bg-[#5E81A2]'}`}></span>
           <span>{isUsbConnected ? '🟢 USB Siaga' : '🔌 USB'}</span>
         </button>
 
@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={handleToggleFullscreen}
           title="Mode Layar Penuh"
-          className="hidden md:flex p-2.5 rounded-xl bg-white border border-[#D4E3F3] text-[#1D3E63] hover:text-cyan-700 hover:bg-[#EAF3FC] hover:border-cyan-400 transition-all cursor-pointer shadow-2xs"
+          className="hidden md:flex p-2.5 rounded-xl bg-[#0A1F38] border border-[#18395E] text-[#9AB8D6] hover:text-cyan-300 hover:bg-[#102E50] hover:border-cyan-400/40 transition-all cursor-pointer"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
         </button>
