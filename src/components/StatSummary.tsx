@@ -27,65 +27,65 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-3.5 sm:mb-6">
-      {/* Total Card (Indigo-Blue Highlight Card Gaya Referensi) */}
+      {/* Total Card (Pearl Ice-Blue Gradient Card) */}
       <div
         onClick={() => onSelectFilter('ALL')}
-        className={`bg-gradient-to-br from-[#142D5C] via-[#0F2349] to-[#091630] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_40px_rgba(34,211,238,0.16)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-white via-[#F6FAFF] to-[#E5F0FC] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_12px_30px_rgba(8,25,48,0.18)] hover:shadow-[0_16px_38px_rgba(8,25,48,0.24)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
           selectedFilter === 'ALL'
-            ? 'ring-2 ring-cyan-400 border-cyan-400/70 shadow-[0_0_24px_rgba(34,211,238,0.25)]'
-            : 'border-[#254A85] hover:border-cyan-400/50'
+            ? 'ring-2 ring-cyan-400 border-cyan-300 shadow-[0_14px_34px_rgba(6,182,212,0.28)]'
+            : 'border-white/90 hover:border-cyan-300'
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <span className="text-[10px] sm:text-xs font-bold text-[#9ABCE0] uppercase tracking-wider truncate">
+          <span className="text-[10px] sm:text-xs font-bold text-[#3C5878] uppercase tracking-wider truncate">
             Total Bank
           </span>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center text-cyan-300 shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.2)]">
-            <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-cyan-50 to-sky-100 border border-cyan-200/80 flex items-center justify-center text-[#0B2545] shrink-0 shadow-2xs">
+            <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-700" />
           </div>
         </div>
         <div className="mt-1.5 sm:mt-2.5">
           <div className="flex items-baseline justify-between gap-1 sm:gap-2">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono leading-none">{total}</span>
-              <span className="text-[10px] sm:text-xs text-[#9ABCE0] font-medium truncate">Titik Pasang</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0B223D] font-mono leading-none">{total}</span>
+              <span className="text-[10px] sm:text-xs text-slate-500 font-medium truncate">Titik Pasang</span>
             </div>
-            <span className="hidden sm:inline text-[10px] font-mono font-bold text-cyan-300">100%</span>
+            <span className="hidden sm:inline text-[10px] font-mono font-bold text-cyan-700">100%</span>
           </div>
-          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#071329] overflow-hidden border border-white/5">
-            <div className="h-full rounded-full bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-300 w-full shadow-[0_0_10px_rgba(34,211,238,0.6)]" />
+          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#DCE8F6] overflow-hidden">
+            <div className="h-full rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-400 w-full" />
           </div>
         </div>
       </div>
 
-      {/* Standby Card (Glowing Aqua / Teal Gaya Referensi) */}
+      {/* Standby Card (Pearl Aqua-Teal Gradient Card) */}
       <div
         onClick={() => onSelectFilter('STANDBY')}
-        className={`bg-gradient-to-br from-[#0B223D] via-[#081A30] to-[#061324] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_40px_rgba(45,212,191,0.16)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-white via-[#F4FCFA] to-[#E1F6F1] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_12px_30px_rgba(8,25,48,0.18)] hover:shadow-[0_16px_38px_rgba(20,184,166,0.22)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
           selectedFilter === 'STANDBY'
-            ? 'ring-2 ring-teal-400 border-teal-400/70 shadow-[0_0_24px_rgba(45,212,191,0.25)]'
-            : 'border-[#18385E] hover:border-teal-400/50'
+            ? 'ring-2 ring-teal-400 border-teal-300 shadow-[0_14px_34px_rgba(20,184,166,0.28)]'
+            : 'border-white/90 hover:border-teal-300'
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <span className="text-[10px] sm:text-xs font-bold text-teal-300 uppercase tracking-wider truncate">
+          <span className="text-[10px] sm:text-xs font-bold text-teal-800 uppercase tracking-wider truncate">
             Standby <span className="hidden xs:inline">(Aman)</span>
           </span>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-teal-400/15 border border-teal-300/30 text-teal-300 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(45,212,191,0.2)]">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-teal-50 to-cyan-100 border border-teal-200/80 text-teal-700 flex items-center justify-center shrink-0 shadow-2xs">
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
         <div className="mt-1.5 sm:mt-2.5">
           <div className="flex items-baseline justify-between gap-1 sm:gap-2">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-teal-300 font-mono leading-none">{standbyCount}</span>
-              <span className="text-[10px] sm:text-xs text-[#85A6C7] font-medium truncate">Alat Siaga</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-teal-700 font-mono leading-none">{standbyCount}</span>
+              <span className="text-[10px] sm:text-xs text-teal-700/80 font-medium truncate">Alat Siaga</span>
             </div>
-            <span className="hidden sm:inline text-[10px] font-mono font-bold text-teal-300">{standbyPct}%</span>
+            <span className="hidden sm:inline text-[10px] font-mono font-bold text-teal-700">{standbyPct}%</span>
           </div>
-          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#05101F] overflow-hidden border border-white/5">
+          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#D7ECE8] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-300 transition-all duration-500 shadow-[0_0_10px_rgba(45,212,191,0.6)]"
+              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 transition-all duration-500"
               style={{ width: `${standbyPct}%` }}
             />
           </div>
@@ -97,35 +97,35 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
         onClick={() => onSelectFilter('TRIGGERED')}
         className={`p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
           triggeredCount > 0
-            ? 'bg-gradient-to-br from-rose-950/95 via-[#280A17] to-[#16060E] border-rose-500 ring-2 ring-rose-500 shadow-[0_0_30px_rgba(244,63,94,0.38)] animate-pulse'
+            ? 'bg-gradient-to-br from-white via-rose-50 to-red-100 border-red-500 ring-2 ring-red-500 shadow-[0_12px_32px_rgba(220,38,38,0.28)] animate-pulse'
             : selectedFilter === 'TRIGGERED'
-            ? 'bg-gradient-to-br from-[#0B223D] to-[#061324] ring-2 ring-rose-500 border-rose-500/70 shadow-[0_0_22px_rgba(244,63,94,0.2)]'
-            : 'bg-gradient-to-br from-[#0B223D] via-[#081A30] to-[#061324] border-[#18385E] hover:border-rose-400/50 shadow-[0_14px_34px_rgba(0,0,0,0.45)]'
+            ? 'bg-gradient-to-br from-white via-[#F6FAFF] to-[#E5F0FC] ring-2 ring-rose-400 border-rose-300 shadow-[0_14px_34px_rgba(244,63,94,0.2)]'
+            : 'bg-gradient-to-br from-white via-[#F8FAFD] to-[#E9F1FA] border-white/90 hover:border-rose-300 shadow-[0_12px_30px_rgba(8,25,48,0.18)]'
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate ${triggeredCount > 0 ? 'text-rose-300' : 'text-[#85A6C7]'}`}>
+          <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider truncate ${triggeredCount > 0 ? 'text-red-700' : 'text-[#3C5878]'}`}>
             Bahaya
           </span>
-          <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 ${triggeredCount > 0 ? 'bg-rose-600 text-white animate-bounce shadow-[0_0_16px_rgba(244,63,94,0.6)]' : 'bg-rose-500/15 border border-rose-400/25 text-rose-400'}`}>
+          <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 ${triggeredCount > 0 ? 'bg-red-600 text-white animate-bounce shadow-md shadow-red-600/35' : 'bg-gradient-to-br from-rose-50 to-red-100 border border-rose-200/80 text-rose-600'}`}>
             <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
         <div className="mt-1.5 sm:mt-2.5">
           <div className="flex items-baseline justify-between gap-1 sm:gap-2">
             <div className="flex items-baseline gap-1.5">
-              <span className={`text-2xl sm:text-3xl font-extrabold font-mono leading-none ${triggeredCount > 0 ? 'text-rose-300' : 'text-white'}`}>
+              <span className={`text-2xl sm:text-3xl font-extrabold font-mono leading-none ${triggeredCount > 0 ? 'text-red-700' : 'text-[#0B223D]'}`}>
                 {triggeredCount}
               </span>
-              <span className={`text-[10px] sm:text-xs font-bold truncate ${triggeredCount > 0 ? 'text-rose-300 font-extrabold' : 'text-[#6E90B2]'}`}>
+              <span className={`text-[10px] sm:text-xs font-bold truncate ${triggeredCount > 0 ? 'text-red-700 font-extrabold' : 'text-slate-500'}`}>
                 {triggeredCount > 0 ? 'DARURAT!' : 'Nihil'}
               </span>
             </div>
-            <span className={`hidden sm:inline text-[10px] font-mono font-bold ${triggeredCount > 0 ? 'text-rose-300' : 'text-[#5E81A2]'}`}>{triggeredPct}%</span>
+            <span className={`hidden sm:inline text-[10px] font-mono font-bold ${triggeredCount > 0 ? 'text-red-700' : 'text-slate-500'}`}>{triggeredPct}%</span>
           </div>
-          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#05101F] overflow-hidden border border-white/5">
+          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#DCE6F3] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-500"
               style={{ width: `${triggeredPct}%` }}
             />
           </div>
@@ -135,31 +135,31 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
       {/* Offline Card */}
       <div
         onClick={() => onSelectFilter('OFFLINE')}
-        className={`bg-gradient-to-br from-[#0B223D] via-[#081A30] to-[#061324] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_38px_rgba(99,102,241,0.15)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6EFF9] p-3.5 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_12px_30px_rgba(8,25,48,0.18)] hover:shadow-[0_16px_38px_rgba(8,25,48,0.24)] min-h-[104px] sm:min-h-[126px] flex flex-col justify-between active:scale-[0.98] ${
           selectedFilter === 'OFFLINE'
-            ? 'ring-2 ring-indigo-400 border-indigo-400/70 shadow-[0_0_22px_rgba(99,102,241,0.22)]'
-            : 'border-[#18385E] hover:border-indigo-400/45'
+            ? 'ring-2 ring-slate-400 border-slate-300 shadow-[0_14px_34px_rgba(100,116,139,0.25)]'
+            : 'border-white/90 hover:border-slate-300'
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <span className="text-[10px] sm:text-xs font-bold text-[#85A6C7] uppercase tracking-wider truncate">
+          <span className="text-[10px] sm:text-xs font-bold text-[#3C5878] uppercase tracking-wider truncate">
             Offline
           </span>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#102947] border border-[#1E436E] text-[#8EB0D0] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
             <WifiOff className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
         <div className="mt-1.5 sm:mt-2.5">
           <div className="flex items-baseline justify-between gap-1 sm:gap-2">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#D0E2F5] font-mono leading-none">{offlineCount}</span>
-              <span className="text-[10px] sm:text-xs text-[#6E90B2] font-medium truncate">&gt; 15s Ping</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#1E3756] font-mono leading-none">{offlineCount}</span>
+              <span className="text-[10px] sm:text-xs text-slate-500 font-medium truncate">&gt; 15s Ping</span>
             </div>
-            <span className="hidden sm:inline text-[10px] font-mono font-bold text-[#7F9FBF]">{offlinePct}%</span>
+            <span className="hidden sm:inline text-[10px] font-mono font-bold text-slate-500">{offlinePct}%</span>
           </div>
-          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#05101F] overflow-hidden border border-white/5">
+          <div className="mt-2.5 w-full h-1.5 rounded-full bg-[#DCE6F3] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-400 to-blue-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-slate-400 to-blue-400 transition-all duration-500"
               style={{ width: `${offlinePct}%` }}
             />
           </div>

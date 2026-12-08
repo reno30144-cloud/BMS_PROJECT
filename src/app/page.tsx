@@ -655,10 +655,10 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#040F1E] text-slate-100 overflow-hidden font-sans animate-view-transition"
+      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#486B94] text-[#0B223D] overflow-hidden font-sans animate-view-transition"
       style={{
         backgroundImage:
-          'radial-gradient(ellipse at 18% 8%, rgba(14, 116, 180, 0.22) 0%, rgba(5, 19, 36, 0.94) 52%, #030B17 100%)',
+          'linear-gradient(135deg, #2D4D73 0%, #4C709A 48%, #6D8FB4 100%)',
       }}
     >
       {/* Fullscreen Red Strobe Flashing Emergency Alert (Layar Berkedip Merah Darurat) */}
@@ -715,14 +715,14 @@ export default function DashboardPage() {
               <div key="monitoring" className="animate-view-transition">
                 {/* USB Reconnect Helper Alert if not connected (Khusus Desktop/Laptop) */}
                 {!isUsbConnected && (
-                  <div className="hidden md:flex mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#0B223D] via-[#091B31] to-[#071527] text-white flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#18395E] shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+                  <div className="hidden md:flex mb-6 p-4 rounded-3xl bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] text-[#0B223D] flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/90 shadow-[0_12px_30px_rgba(8,25,48,0.18)]">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center shrink-0 border border-cyan-400/35 shadow-[0_0_12px_rgba(34,211,238,0.18)]">
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-50 to-cyan-100 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200/80 shadow-2xs">
                         <Cable className="w-5 h-5" />
                       </div>
                       <div className="text-xs">
-                        <span className="font-bold text-white">Status Alat Fisik ESP32:</span>{' '}
-                        <span className="text-[#98B8D8]">
+                        <span className="font-bold text-[#0B223D]">Status Alat Fisik ESP32:</span>{' '}
+                        <span className="text-slate-600">
                           Setelah cabut-pasang kabel USB / upload Arduino, klik tombol di samping agar browser mendengarkan port COM8 dan popup merah otomatis muncul saat tombol ditekan.
                         </span>
                       </div>
@@ -730,9 +730,9 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={handleConnectUsbGlobal}
-                      className="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-95 text-white text-xs font-bold transition-all shadow-[0_0_16px_rgba(6,182,212,0.35)] shrink-0 flex items-center gap-2 justify-center cursor-pointer"
+                      className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0F2C4D] to-[#194A7A] hover:from-[#153A63] hover:to-[#1E5992] active:scale-95 text-white text-xs font-bold transition-all shadow-md shrink-0 flex items-center gap-2 justify-center cursor-pointer"
                     >
-                      <Cable className="w-4 h-4" />
+                      <Cable className="w-4 h-4 text-cyan-300" />
                       <span>Sambungkan COM8</span>
                     </button>
                   </div>
@@ -861,32 +861,32 @@ export default function DashboardPage() {
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-[#6B8FB2] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#18385E] text-xs text-white placeholder-[#6082A3] bg-[#081A2F]/90 focus:bg-[#0A213C] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-white/90 text-xs text-[#0B223D] placeholder-slate-400 bg-gradient-to-r from-white to-[#F2F7FD] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 shadow-[0_8px_22px_rgba(8,25,48,0.14)] transition-all"
                       />
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
                       onClick={() => setIsAddBankOpen(true)}
-                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold transition-all shadow-[0_0_18px_rgba(6,182,212,0.32)] active:scale-95 whitespace-nowrap border border-cyan-300/30 cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#0B2442] to-[#154374] hover:from-[#10325A] hover:to-[#1B5390] text-white text-xs font-bold transition-all shadow-[0_8px_20px_rgba(8,25,48,0.28)] active:scale-95 whitespace-nowrap border border-cyan-300/35 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
-                      <PlusCircle className="w-3.5 h-3.5 text-white" />
+                      <PlusCircle className="w-3.5 h-3.5 text-cyan-300" />
                       <span className="hidden xs:inline">Tambah Bank</span>
                       <span className="xs:hidden">+ Bank</span>
                     </button>
                   </div>
 
-                  {/* Baris 2: Filter Chips Horizontal Scrollable (Capsule Pills Gaya Referensi) */}
+                  {/* Baris 2: Filter Chips Horizontal Scrollable (Pearl Capsules) */}
                   <div className="flex items-center gap-2 overflow-x-auto w-full pb-0.5 no-scrollbar">
-                    <span className="text-[10px] sm:text-xs font-bold text-[#6E90B2] uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
-                      <Filter className="w-3 h-3 text-cyan-400" />
+                    <span className="text-[10px] sm:text-xs font-bold text-white/95 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0 drop-shadow-xs">
+                      <Filter className="w-3 h-3 text-cyan-200" />
                       Filter:
                     </span>
                     {(['ALL', 'STANDBY', 'TRIGGERED', 'OFFLINE'] as const).map((filterKey) => (
@@ -895,8 +895,8 @@ export default function DashboardPage() {
                         onClick={() => setSelectedFilter(filterKey)}
                         className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
-                            ? 'bg-[#103459] text-cyan-200 border border-cyan-400/65 shadow-[0_0_15px_rgba(34,211,238,0.22)] font-bold'
-                            : 'bg-[#081A2F]/80 border border-[#18385E] text-[#7F9FBF] hover:text-white hover:border-cyan-400/35 hover:bg-[#0D2644]'
+                            ? 'bg-gradient-to-r from-[#0B2442] to-[#144070] text-white border border-cyan-300/60 shadow-md font-bold'
+                            : 'bg-gradient-to-br from-white/95 to-[#EBF3FC]/95 border border-white/80 text-[#18385C] hover:bg-white shadow-xs'
                         }`}
                       >
                         {filterKey === 'ALL'
@@ -913,9 +913,9 @@ export default function DashboardPage() {
 
                 {/* Grid Kartu Bank */}
                 {filteredDevices.length === 0 ? (
-                  <div className="bg-gradient-to-br from-[#0A1E36] to-[#061324] rounded-3xl p-8 sm:p-12 text-center border border-[#17365B] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
-                    <p className="text-sm font-semibold text-white">Tidak ada data bank yang cocok</p>
-                    <p className="text-xs text-[#7F9FBF] mt-1">
+                  <div className="bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl p-8 sm:p-12 text-center border border-white/90 shadow-[0_14px_34px_rgba(8,25,48,0.18)]">
+                    <p className="text-sm font-semibold text-[#0B223D]">Tidak ada data bank yang cocok</p>
+                    <p className="text-xs text-slate-500 mt-1">
                       Coba ubah filter status atau kata kunci pencarian Anda.
                     </p>
                   </div>
@@ -940,15 +940,15 @@ export default function DashboardPage() {
             {activeTab === 'map' && (
               <div key="map" className="space-y-3.5 animate-view-transition">
                 {/* Header & Filter Peta Ringkas agar Ruang Peta Maksimal */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-br from-[#0B213B] to-[#071527] px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border border-[#18385E] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] px-4 py-3.5 sm:px-5 sm:py-4 rounded-3xl border border-white/90 shadow-[0_14px_34px_rgba(8,25,48,0.18)]">
                   <div>
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.2)] shrink-0">
-                        <MapIcon className="w-4 h-4 text-cyan-300" />
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-50 to-sky-100 border border-cyan-200 flex items-center justify-center text-cyan-700 shadow-2xs shrink-0">
+                        <MapIcon className="w-4 h-4 text-cyan-700" />
                       </div>
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold text-white leading-tight">Peta GIS Radar & Sebaran Bank Mitra</h3>
-                        <p className="text-[11px] sm:text-xs text-[#85A6C7]">
+                        <h3 className="text-base sm:text-lg font-bold text-[#0B223D] leading-tight">Peta GIS Radar & Sebaran Bank Mitra</h3>
+                        <p className="text-[11px] sm:text-xs text-slate-600">
                           Monitoring geospasial titik lokasi teller bank dan rute armada respon cepat Polresta Bandar Lampung
                         </p>
                       </div>
@@ -957,15 +957,15 @@ export default function DashboardPage() {
 
                   <div className="flex flex-wrap items-center gap-2.5">
                     {/* Filter Status Bank di Peta */}
-                    <div className="flex items-center gap-1 p-1 bg-[#061324] rounded-full border border-[#17365B]">
+                    <div className="flex items-center gap-1 p-1 bg-[#E5EFFA] rounded-full border border-[#C9DCF0]">
                       {(['ALL', 'TRIGGERED', 'STANDBY', 'OFFLINE'] as const).map((filter) => (
                         <button
                           key={filter}
                           onClick={() => setSelectedFilter(filter)}
                           className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
                             selectedFilter === filter
-                              ? 'bg-[#103459] text-cyan-200 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.2)] font-bold'
-                              : 'text-[#7F9FBF] hover:text-white'
+                              ? 'bg-gradient-to-r from-[#0B2442] to-[#144070] text-white shadow-sm font-bold'
+                              : 'text-slate-600 hover:text-[#0B223D]'
                           }`}
                         >
                           {filter === 'ALL'
@@ -982,7 +982,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Komponen Peta GIS Interaktif (Diperbesar Lebar & Tinggi) */}
-                <div className="relative z-0 isolate bg-[#07172B] rounded-3xl border border-[#18385E] p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
+                <div className="relative z-0 isolate bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl border border-white/90 p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(8,25,48,0.22)] overflow-hidden" style={{ isolation: 'isolate' }}>
                   <MapWrapper 
                     height="clamp(650px, calc(100dvh - 185px), 980px)"
                     banks={filteredDevices.map((device) => ({

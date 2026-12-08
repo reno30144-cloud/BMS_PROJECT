@@ -24,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans bg-[#040F1E] text-slate-100">
+      <body className="min-h-full flex flex-col font-sans bg-[#486B94] text-[#0B223D]">
         <SystemBootSplash />
         {children}
       </body>
