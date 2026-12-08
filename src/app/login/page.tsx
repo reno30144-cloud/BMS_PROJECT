@@ -136,19 +136,18 @@ export default function LoginPage() {
   return (
     <div className="min-h-[100dvh] w-full relative overflow-hidden bg-[#9C8E85] font-sans select-none flex flex-col">
       {/* =====================================================================
-          FULL-BLEED WARM ORGANIC BACKGROUND
+          FULL-BLEED POLRESTA BANDAR LAMPUNG BUILDING BACKGROUND
          ===================================================================== */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/warm-organic-bg.jpg"
-          alt="Warm organic studio background"
+          src="/polresta-building-bg.jpg"
+          alt="Gedung Polresta Bandar Lampung"
           fill
           priority
-          className="object-cover object-left sm:object-center"
+          className="object-cover object-center"
         />
-        {/* Soft natural warm tint for crisp hero text legibility */}
-        <div className="absolute inset-0 bg-[#9C8E85]/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#5E534C]/45 via-[#9C8E85]/15 to-transparent" />
+        {/* Soft contrast scrim so white hero text stays crisp while building stands out clearly */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2D2926]/60 via-[#2D2926]/20 to-transparent" />
       </div>
 
       {/* =====================================================================
