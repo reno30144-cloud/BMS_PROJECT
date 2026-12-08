@@ -13,7 +13,7 @@ import { IncidentHistoryView } from '@/components/IncidentHistoryView';
 import { Device, EmergencyLog, PoliceStation, UserProfile } from '@/types/bems';
 import { resolveUserProfile } from '@/lib/rbac';
 import { alarmAudio } from '@/lib/audio-alert';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { supabase, isSupabaseConfigured, clearAuthCookie } from '@/lib/supabase';
 import { INITIAL_DEVICES } from '@/lib/demo-data';
 import { INITIAL_POLSEKS } from '@/lib/polsek-store';
 import { AlertTriangle, Filter, Search, Radio, LayoutGrid, Map as MapIcon, PlusCircle, Cable, Navigation, PhoneCall, ExternalLink, Car, Volume2, ShieldCheck, Menu, Building2, History } from 'lucide-react';
@@ -152,6 +152,11 @@ export default function DashboardPage() {
           'Pragma': 'no-cache',
         },
       });
+      if (res.status === 401 && typeof window !== 'undefined') {
+        clearAuthCookie();
+        window.location.href = '/login';
+        return;
+      }
       if (res.ok) {
         const json = await res.json();
         if (json.data?.devices) {

@@ -1,5 +1,6 @@
 import { UserProfile, UserRole } from '@/types/bems';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
+import { deviceStore } from '@/lib/device-store';
 
 export interface SeedAccount {
   email: string;
@@ -208,47 +209,224 @@ export function resolveUserProfile(user: any, profileRecord?: any): UserProfile 
 }
 
 /**
- * Validasi otorisasi di level API Route Server.
- * Memastikan request DELETE hanya boleh dijalankan oleh akun dengan role 'admin'.
+ * Ambil access token dari header Authorization Bearer atau cookie sb-access-token
  */
-export async function verifyAdminRequest(req: Request): Promise<{ allowed: boolean; message?: string }> {
-  // 1. Cek header custom jika ada
-  const roleHeader = req.headers.get('x-user-role');
-  if (roleHeader === 'polsek') {
+export function extractRequestToken(req: Request): string | null {
+  const authHeader = req.headers.get('authorization');
+  if (authHeader && authHeader.toLowerCase().startsWith('bearer ')) {
+    const bearer = authHeader.slice(7).trim();
+    if (bearer) return bearer;
+  }
+
+  const cookieHeader = req.headers.get('cookie') || '';
+  if (cookieHeader.includes('sb-access-token=')) {
+    const match = cookieHeader.match(/(?:^|;\s*)sb-access-token=([^;]+)/);
+    if (match && match[1]) return decodeURIComponent(match[1]).trim();
+  }
+
+  return null;
+}
+
+/**
+ * Validasi sesi operator terautentikasi langsung terhadap Supabase Auth database.
+ * Mencegah akses API tanpa login atau menggunakan cookie/token palsu.
+ */
+export async function verifyAuthenticatedRequest(req: Request): Promise<{
+  authenticated: boolean;
+  status: number;
+  user?: any;
+  role?: UserRole;
+  message?: string;
+}> {
+  const token = extractRequestToken(req);
+  if (!token) {
+    return {
+      authenticated: false,
+      status: 401,
+      message: 'Akses ditolak: Silakan login terlebih dahulu.',
+    };
+  }
+
+  if (!isSupabaseConfigured || !supabaseAdmin) {
+    return {
+      authenticated: false,
+      status: 503,
+      message: 'Layanan autentikasi database belum terkonfigurasi.',
+    };
+  }
+
+  try {
+    const {
+      data: { user },
+      error,
+    } = await supabaseAdmin.auth.getUser(token);
+
+    if (error || !user) {
+      return {
+        authenticated: false,
+        status: 401,
+        message: 'Sesi login tidak valid atau telah berakhir. Silakan login ulang.',
+      };
+    }
+
+    let profileRecord = null;
+    try {
+      const { data: prof } = await supabaseAdmin
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .maybeSingle();
+      profileRecord = prof;
+    } catch {
+      // Abaikan jika tabel profiles belum ada
+    }
+
+    const resolved = resolveUserProfile(user, profileRecord);
+    return {
+      authenticated: true,
+      status: 200,
+      user,
+      role: resolved.role,
+    };
+  } catch {
+    return {
+      authenticated: false,
+      status: 401,
+      message: 'Gagal memverifikasi sesi login.',
+    };
+  }
+}
+
+/**
+ * Validasi otorisasi admin di level API Route Server.
+ * Memastikan request terautentikasi dan hanya boleh dijalankan oleh role 'admin'.
+ */
+export async function verifyAdminRequest(req: Request): Promise<{
+  allowed: boolean;
+  status: number;
+  message?: string;
+}> {
+  const auth = await verifyAuthenticatedRequest(req);
+  if (!auth.authenticated) {
     return {
       allowed: false,
+      status: auth.status,
+      message: auth.message,
+    };
+  }
+
+  if (auth.role !== 'admin') {
+    return {
+      allowed: false,
+      status: 403,
       message: 'Akses Ditolak: Akun Polsek tidak memiliki otoritas untuk menghapus data. Hubungi Admin SPKT.',
     };
   }
 
-  // 2. Cek token auth dari Bearer header atau cookie
-  const authHeader = req.headers.get('authorization');
-  const cookieHeader = req.headers.get('cookie') || '';
-  let token = authHeader?.replace('Bearer ', '');
-  if (!token && cookieHeader.includes('sb-access-token=')) {
-    const match = cookieHeader.match(/sb-access-token=([^;]+)/);
-    if (match) token = match[1];
+  return { allowed: true, status: 200 };
+}
+
+/**
+ * Validasi ketat perangkat IoT (ESP32) atau operator web terautentikasi.
+ * - Perangkat ESP32 wajib menyertakan X-Device-Token yang cocok dengan kolom auth_token di tabel devices Supabase.
+ * - Device UID yang tidak terdaftar di database akan ditolak (403).
+ */
+export async function verifyIoTDeviceRequest(
+  req: Request,
+  deviceUid: string
+): Promise<{ allowed: boolean; status: number; message?: string }> {
+  const cleanUid = (deviceUid || '').trim();
+  if (!cleanUid) {
+    return {
+      allowed: false,
+      status: 400,
+      message: 'Parameter device_uid wajib diisi.',
+    };
   }
 
-  if (token && supabaseAdmin) {
-    try {
-      const { data: { user } } = await supabaseAdmin.auth.getUser(token);
-      if (user) {
-        if (
-          user.user_metadata?.role === 'polsek' ||
-          user.email?.toLowerCase().startsWith('polsek.') ||
-          user.email?.toLowerCase().startsWith('kskp.')
-        ) {
-          return {
-            allowed: false,
-            message: 'Akses Ditolak: Akun Polsek tidak memiliki otoritas untuk menghapus data. Hubungi Admin SPKT.',
-          };
-        }
+  // 1. Jika dipanggil oleh operator web yang sudah login (Tes Tombol / Simulator / USB Web Serial)
+  const operatorAuth = await verifyAuthenticatedRequest(req);
+  if (operatorAuth.authenticated) {
+    if (isSupabaseConfigured && supabaseAdmin) {
+      const { data: dev } = await supabaseAdmin
+        .from('devices')
+        .select('id')
+        .ilike('device_uid', cleanUid)
+        .maybeSingle();
+
+      if (!dev) {
+        return {
+          allowed: false,
+          status: 404,
+          message: `Perangkat dengan UID '${cleanUid}' tidak terdaftar di database.`,
+        };
       }
-    } catch (e) {
-      // Abaikan jika verifikasi token gagal
     }
+    return { allowed: true, status: 200 };
   }
 
-  return { allowed: true };
+  // 2. Jika dipanggil langsung oleh hardware ESP32: WAJIB ada token perangkat yang cocok dengan database
+  const deviceToken = (
+    req.headers.get('x-device-token') ||
+    req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ||
+    ''
+  ).trim();
+
+  if (!deviceToken) {
+    return {
+      allowed: false,
+      status: 401,
+      message: 'Autentikasi perangkat gagal: Header X-Device-Token wajib disertakan.',
+    };
+  }
+
+  if (isSupabaseConfigured && supabaseAdmin) {
+    const { data: device, error } = await supabaseAdmin
+      .from('devices')
+      .select('id, device_uid, auth_token')
+      .ilike('device_uid', cleanUid)
+      .maybeSingle();
+
+    if (error || !device) {
+      return {
+        allowed: false,
+        status: 403,
+        message: `Akses ditolak: Perangkat '${cleanUid}' tidak terdaftar di database BEMS.`,
+      };
+    }
+
+    if (!device.auth_token || deviceToken !== device.auth_token) {
+      return {
+        allowed: false,
+        status: 401,
+        message: 'Autentikasi gagal: Token perangkat tidak cocok dengan database.',
+      };
+    }
+
+    return { allowed: true, status: 200 };
+  }
+
+  // Fallback jika Supabase tidak dikonfigurasi (mode lokal offline murni)
+  const fallbackSecret = process.env.DEVICE_AUTH_SECRET || 'b3m5-p0lr35t4-53cr3t-t0k3n';
+  const localDev = deviceStore
+    .getDevices()
+    .find((d) => d.deviceUid.toLowerCase() === cleanUid.toLowerCase());
+
+  if (!localDev) {
+    return {
+      allowed: false,
+      status: 403,
+      message: `Akses ditolak: Perangkat '${cleanUid}' tidak terdaftar.`,
+    };
+  }
+
+  if (deviceToken !== fallbackSecret) {
+    return {
+      allowed: false,
+      status: 401,
+      message: 'Autentikasi gagal: Token perangkat tidak valid.',
+    };
+  }
+
+  return { allowed: true, status: 200 };
 }

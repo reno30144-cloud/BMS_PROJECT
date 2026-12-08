@@ -5,10 +5,18 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { polsekStore, INITIAL_POLSEKS } from '@/lib/polsek-store';
 import { PoliceStation } from '@/types/bems';
-import { verifyAdminRequest } from '@/lib/rbac';
+import { verifyAdminRequest, verifyAuthenticatedRequest } from '@/lib/rbac';
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     let polseks: PoliceStation[] = polsekStore.getPolseks();
 
     if (isSupabaseConfigured && supabaseAdmin) {
@@ -64,6 +72,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json();
     const { name, address, latitude, longitude } = body;
 
@@ -151,6 +167,14 @@ export async function POST(req: Request) {
 
 export async function PUT(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json();
     const { id, name, address, latitude, longitude } = body;
 
@@ -230,7 +254,7 @@ export async function DELETE(req: Request) {
     if (!authCheck.allowed) {
       return NextResponse.json(
         { success: false, message: authCheck.message },
-        { status: 403 }
+        { status: authCheck.status }
       );
     }
 

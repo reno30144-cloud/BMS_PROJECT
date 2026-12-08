@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resetEmergencyWithFallback } from '@/lib/supabase-service';
+import { verifyAuthenticatedRequest } from '@/lib/rbac';
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json().catch(() => ({}));
     const { device_uid, operator_name, resolution_notes } = body;
 

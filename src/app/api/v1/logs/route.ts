@@ -3,10 +3,18 @@ export const revalidate = 0;
 
 import { NextResponse } from 'next/server';
 import { getLogsWithFallback, clearLogsWithFallback } from '@/lib/supabase-service';
-import { verifyAdminRequest } from '@/lib/rbac';
+import { verifyAdminRequest, verifyAuthenticatedRequest } from '@/lib/rbac';
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const logs = await getLogsWithFallback();
     return NextResponse.json(
       { success: true, data: { logs } },
@@ -32,7 +40,7 @@ export async function DELETE(req: Request) {
     if (!authCheck.allowed) {
       return NextResponse.json(
         { success: false, message: authCheck.message },
-        { status: 403 }
+        { status: authCheck.status }
       );
     }
 

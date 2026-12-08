@@ -6,10 +6,18 @@ import { getDevicesWithFallback, getLogsWithFallback } from '@/lib/supabase-serv
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import { deviceStore } from '@/lib/device-store';
 import { Device } from '@/types/bems';
-import { verifyAdminRequest } from '@/lib/rbac';
+import { verifyAdminRequest, verifyAuthenticatedRequest } from '@/lib/rbac';
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const [devices, logs] = await Promise.all([
       getDevicesWithFallback(),
       getLogsWithFallback(),
@@ -43,6 +51,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json();
     const { name, branch, code, address, phone, latitude, longitude, deviceUid } = body;
 
@@ -139,7 +155,7 @@ export async function DELETE(req: Request) {
     if (!authCheck.allowed) {
       return NextResponse.json(
         { success: false, message: authCheck.message },
-        { status: 403 }
+        { status: authCheck.status }
       );
     }
 
@@ -200,6 +216,14 @@ export async function DELETE(req: Request) {
 
 export async function PUT(req: Request) {
   try {
+    const auth = await verifyAuthenticatedRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const body = await req.json();
     const {
       bankId,

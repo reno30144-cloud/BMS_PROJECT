@@ -93,28 +93,16 @@ export async function triggerEmergencyWithFallback(deviceUid: string) {
 
   try {
     const nowIso = new Date().toISOString();
-    // 1. Ambil ID device (cocokkan secara case-insensitive atau gunakan perangkat pertama jika UID uji coba)
-    let device: { id: string; bank_id: string; device_uid?: string; status?: string } | null = null;
-    const { data: foundDev } = await supabaseAdmin
+    // 1. Ambil ID device secara ketat (case-insensitive, tanpa fallback ke perangkat pertama)
+    const { data: device } = await supabaseAdmin
       .from('devices')
       .select('id, bank_id, device_uid, status')
-      .ilike('device_uid', deviceUid)
+      .ilike('device_uid', deviceUid.trim())
       .maybeSingle();
-
-    if (foundDev) {
-      device = foundDev;
-    } else {
-      const { data: firstDev } = await supabaseAdmin
-        .from('devices')
-        .select('id, bank_id, device_uid, status')
-        .limit(1)
-        .maybeSingle();
-      device = firstDev;
-    }
 
     if (!device) {
       console.warn('Perangkat tidak ditemukan di Supabase:', deviceUid);
-      return { success: false, message: 'Perangkat tidak ditemukan di database.' };
+      return { success: false, message: 'Perangkat tidak terdaftar di database.' };
     }
 
     const actualUid = device.device_uid || deviceUid;
@@ -170,19 +158,14 @@ export async function recordHeartbeatWithFallback(deviceUid: string, rssi?: numb
 
   try {
     const nowIso = new Date().toISOString();
-    let { data: dev } = await supabaseAdmin
+    const { data: dev } = await supabaseAdmin
       .from('devices')
       .select('id, status')
-      .ilike('device_uid', deviceUid)
+      .ilike('device_uid', deviceUid.trim())
       .maybeSingle();
 
     if (!dev) {
-      const { data: firstDev } = await supabaseAdmin
-        .from('devices')
-        .select('id, status')
-        .limit(1)
-        .maybeSingle();
-      dev = firstDev;
+      return { success: false, message: 'Perangkat tidak terdaftar di database.' };
     }
 
     if (dev) {
@@ -225,24 +208,12 @@ export async function resetEmergencyWithFallback(deviceUid: string, operatorName
   try {
     const nowIso = new Date().toISOString();
 
-    // 1. Ambil ID device secara case-insensitive
-    let device: { id: string } | null = null;
-    const { data: foundDev } = await supabaseAdmin
+    // 1. Ambil ID device secara ketat (case-insensitive)
+    const { data: device } = await supabaseAdmin
       .from('devices')
       .select('id')
-      .ilike('device_uid', deviceUid)
+      .ilike('device_uid', deviceUid.trim())
       .maybeSingle();
-
-    if (foundDev) {
-      device = foundDev;
-    } else {
-      const { data: firstDev } = await supabaseAdmin
-        .from('devices')
-        .select('id')
-        .limit(1)
-        .maybeSingle();
-      device = firstDev;
-    }
 
     if (device?.id) {
       // 2. Update status ke STANDBY

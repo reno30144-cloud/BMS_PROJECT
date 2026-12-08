@@ -1,30 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { recordHeartbeatWithFallback } from '@/lib/supabase-service';
-
-const VALID_TOKEN = process.env.DEVICE_AUTH_SECRET || 'b3m5-p0lr35t4-53cr3t-t0k3n';
+import { verifyIoTDeviceRequest } from '@/lib/rbac';
 
 export async function POST(req: NextRequest) {
   try {
-    const authHeader = req.headers.get('x-device-token') || req.headers.get('authorization')?.replace('Bearer ', '');
-
-    if (authHeader && authHeader !== VALID_TOKEN && !authHeader.startsWith('token-rahasia')) {
-      return NextResponse.json(
-        { success: false, message: 'Autentikasi gagal: Token perangkat tidak valid.' },
-        { status: 401 }
-      );
-    }
-
     const body = await req.json().catch(() => ({}));
-    const { device_uid, rssi, battery_level } = body;
+    const deviceUid = typeof body?.device_uid === 'string' ? body.device_uid.trim() : '';
+    const { rssi, battery_level } = body;
 
-    if (!device_uid) {
+    const authCheck = await verifyIoTDeviceRequest(req, deviceUid);
+    if (!authCheck.allowed) {
       return NextResponse.json(
-        { success: false, message: 'Parameter device_uid wajib diisi.' },
-        { status: 400 }
+        { success: false, message: authCheck.message },
+        { status: authCheck.status }
       );
     }
 
-    await recordHeartbeatWithFallback(device_uid, rssi, battery_level);
+    const result = await recordHeartbeatWithFallback(deviceUid, rssi, battery_level);
+    if (!result.success) {
+      return NextResponse.json(
+        { success: false, message: result.message || 'Perangkat tidak terdaftar di database.' },
+        { status: 403 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
