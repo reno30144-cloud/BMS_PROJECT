@@ -279,7 +279,7 @@ export default function LoginPage() {
       {/* =====================================================================
           2. KONTEN UTAMA DUA KOLOM
          ===================================================================== */}
-      <main className="flex-1 relative flex flex-col lg:grid lg:grid-cols-[1.15fr_1fr] xl:grid-cols-[1.25fr_1fr] overflow-hidden">
+      <main className="flex-1 relative flex flex-col lg:grid lg:grid-cols-[1.08fr_1fr] xl:grid-cols-[1.15fr_1fr] overflow-hidden">
         {/* Background Foto Gedung Polresta Bandar Lampung */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -290,66 +290,76 @@ export default function LoginPage() {
             className="object-cover object-[center_35%]"
           />
           {/* Overlay Biru Navy Transparan Formal */}
-          <div className="absolute inset-0 bg-[#0A1C34]/70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#081529]/85 via-[#0B1E36]/65 to-[#081529]/85" />
+          <div className="absolute inset-0 bg-[#0A1C34]/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/95 via-[#0B1E36]/60 to-[#0B1E36]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081529]/80 via-transparent to-[#081529]/85" />
+        </div>
+
+        {/* Aksen Garis Sudut Kiri Bawah Sederhana */}
+        <div className="hidden lg:block absolute bottom-0 left-0 w-44 h-24 overflow-hidden pointer-events-none z-10">
+          <div className="absolute -bottom-8 -left-10 w-44 h-3 bg-[#E5A91A] rotate-[34deg]" />
+          <div className="absolute -bottom-12 -left-10 w-44 h-4 bg-[#0D2340] border-t border-[#E5A91A]/60 rotate-[34deg]" />
         </div>
 
         {/* KOLOM KIRI: Identitas BEMS Command Center di atas Gedung */}
         <section className="relative z-10 flex flex-col justify-end px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-20">
-          <div className="max-w-2xl border-l-[5px] border-[#E5A91A] pl-4 sm:pl-6 py-1.5">
-            <h2 className="text-2xl sm:text-4xl lg:text-[42px] xl:text-5xl font-black text-white tracking-tight leading-tight">
+          <div className="max-w-2xl border-l-[6px] border-[#E5A91A] pl-5 sm:pl-6 py-1.5">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[52px] font-black text-white tracking-tight leading-tight">
               BEMS COMMAND CENTER
             </h2>
-            <p className="text-sm sm:text-lg lg:text-xl text-slate-200 font-normal mt-2.5 leading-relaxed">
+            <p className="text-sm sm:text-lg lg:text-xl text-slate-100 font-normal mt-2.5 leading-relaxed">
               Sistem Pemantauan Darurat Bank &amp; Ruang Komando SPKT
             </p>
           </div>
         </section>
 
         {/* KOLOM KANAN: Panel Login Putih & Biru Navy */}
-        <section className="relative z-10 flex items-center justify-center px-4 pb-8 pt-2 sm:px-8 lg:px-8 xl:px-12 lg:py-10">
-          <div className="w-full max-w-[460px] sm:max-w-[500px] lg:max-w-[520px] bg-white rounded-lg shadow-2xl border border-slate-300/80 overflow-hidden">
+        <section className="relative z-10 flex items-center justify-center px-4 pb-8 pt-2 sm:px-8 lg:px-8 xl:px-12 lg:py-8">
+          <div className="w-full max-w-[480px] sm:max-w-[540px] lg:max-w-[560px] xl:max-w-[580px] bg-white rounded-xl shadow-[0_24px_55px_-12px_rgba(4,12,26,0.75)] border border-slate-300/90 overflow-hidden">
+            {/* Garis Aksen Emas Atas Panel */}
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#B8860B] via-[#F2C14E] to-[#B8860B]" />
+
             {/* Header Panel Navy Blue */}
-            <div className="bg-[#0D2340] px-6 py-7 sm:px-10 sm:py-8 text-center border-b-2 border-[#D4A017]">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 mx-auto mb-3.5 flex items-center justify-center">
+            <div className="bg-gradient-to-b from-[#0E2544] to-[#0A1B33] px-7 py-8 sm:px-10 sm:py-9 lg:py-10 text-center border-b-2 border-[#D4A017]">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 mx-auto mb-4 flex items-center justify-center">
                 <Image
                   src="/polri-logo.png"
                   alt="Lambang Polri"
-                  width={112}
-                  height={112}
+                  width={128}
+                  height={128}
                   priority
                   className="w-full h-full object-contain"
                 />
               </div>
 
-              <h3 className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-white tracking-wide">
+              <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-extrabold text-white tracking-wide leading-tight">
                 BEMS COMMAND CENTER
               </h3>
-              <div className="w-36 h-[1.5px] bg-[#D4A017] mx-auto my-2.5" />
-              <p className="text-xs sm:text-sm font-semibold tracking-[0.18em] text-slate-200 uppercase">
+              <div className="w-44 h-[2px] bg-[#E5A91A] mx-auto my-3" />
+              <p className="text-xs sm:text-sm lg:text-[15px] font-semibold tracking-[0.2em] text-slate-200 uppercase">
                 POLRESTA BANDAR LAMPUNG
               </p>
             </div>
 
             {/* Body Form Login (Putih & Abu-abu Muda) */}
-            <div className="p-6 sm:p-9 lg:p-10 bg-white">
+            <div className="p-6 sm:p-9 lg:px-11 lg:py-10 bg-white">
               {/* Alert Error jika Username/NRP atau Kata Sandi Salah */}
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mb-5 p-3.5 rounded bg-red-50 border border-red-300 text-red-800 text-xs sm:text-sm flex items-start gap-2.5"
+                  className="mb-6 p-3.5 rounded-md bg-red-50 border border-red-300 text-red-800 text-xs sm:text-sm flex items-start gap-2.5"
                 >
                   <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                   <span className="font-medium leading-relaxed">{errorMessage}</span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 {/* Input Username / NRP */}
                 <div>
                   <label
                     htmlFor="login-identifier"
-                    className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0D2340] mb-2"
+                    className="flex items-center gap-2 text-sm sm:text-[15px] font-bold text-[#0D2340] mb-2"
                   >
                     <User className="w-4 h-4 text-[#0D2340]" />
                     <span>Username / NRP</span>
@@ -362,7 +372,7 @@ export default function LoginPage() {
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="Masukkan username atau NRP"
-                    className="w-full px-4 py-3 sm:py-3.5 bg-slate-100 border border-slate-300 rounded text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-1 focus:ring-[#0D2340] transition-colors"
+                    className="w-full h-[48px] sm:h-[54px] px-4 bg-[#F3F5F8] border border-slate-300 rounded-md text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-2 focus:ring-[#0D2340]/15 transition-colors"
                   />
                 </div>
 
@@ -370,7 +380,7 @@ export default function LoginPage() {
                 <div>
                   <label
                     htmlFor="login-password"
-                    className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0D2340] mb-2"
+                    className="flex items-center gap-2 text-sm sm:text-[15px] font-bold text-[#0D2340] mb-2"
                   >
                     <Lock className="w-4 h-4 text-[#0D2340]" />
                     <span>Kata Sandi</span>
@@ -384,13 +394,13 @@ export default function LoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Masukkan kata sandi"
-                      className="w-full pl-4 pr-11 py-3 sm:py-3.5 bg-slate-100 border border-slate-300 rounded text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-1 focus:ring-[#0D2340] transition-colors"
+                      className="w-full h-[48px] sm:h-[54px] pl-4 pr-12 bg-[#F3F5F8] border border-slate-300 rounded-md text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-2 focus:ring-[#0D2340]/15 transition-colors"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                      className="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-500 hover:text-[#0D2340] transition-colors cursor-pointer"
+                      className="absolute inset-y-0 right-0 px-4 flex items-center text-slate-500 hover:text-[#0D2340] transition-colors cursor-pointer"
                     >
                       {showPassword ? (
                         <EyeOff className="w-5 h-5" />
@@ -403,14 +413,14 @@ export default function LoginPage() {
 
                 {/* Baris Ingat Saya & Lupa Kata Sandi */}
                 <div className="flex items-center justify-between pt-0.5 text-xs sm:text-sm">
-                  <label className="flex items-center gap-2 text-slate-700 cursor-pointer select-none">
+                  <label className="flex items-center gap-2.5 text-slate-700 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
                       className="w-4 h-4 rounded border-slate-300 text-[#0D2340] focus:ring-[#0D2340] cursor-pointer"
                     />
-                    <span>Ingat Saya</span>
+                    <span className="font-medium">Ingat Saya</span>
                   </label>
 
                   <button
@@ -426,7 +436,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full mt-2 py-3.5 sm:py-4 px-5 bg-[#E5A91A] hover:bg-[#D1960F] active:bg-[#BE860B] text-[#0B1E36] font-extrabold text-sm sm:text-base rounded border border-[#C88E0B] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full h-[50px] sm:h-[56px] px-5 bg-gradient-to-b from-[#F0B429] to-[#DF9E0F] hover:from-[#E5A91A] hover:to-[#C98C07] active:from-[#D4970D] active:to-[#B87E04] text-[#0B1E36] font-extrabold text-base sm:text-[17px] tracking-wide rounded-md border border-[#C68906] shadow-md transition-all flex items-center justify-center gap-2.5 disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isLoading ? (
                     <>
@@ -443,7 +453,7 @@ export default function LoginPage() {
               </form>
 
               {/* Informasi Kecil Keamanan */}
-              <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-center gap-2 text-xs sm:text-[13px] text-slate-500">
+              <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-500">
                 <Shield className="w-4 h-4 text-slate-400 shrink-0" />
                 <span>Akses hanya untuk petugas terdaftar</span>
               </div>
