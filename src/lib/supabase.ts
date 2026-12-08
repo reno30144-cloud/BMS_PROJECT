@@ -8,9 +8,10 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 export const AUTH_COOKIE_NAME = 'sb-access-token';
 
-export const setAuthCookie = (token: string, maxAge: number = 60 * 60 * 24 * 7) => {
+export const setAuthCookie = (token: string, maxAge: number | null = 60 * 60 * 24 * 7) => {
   if (typeof document !== 'undefined') {
-    document.cookie = `${AUTH_COOKIE_NAME}=${token}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    const maxAgePart = typeof maxAge === 'number' ? `; max-age=${maxAge}` : '';
+    document.cookie = `${AUTH_COOKIE_NAME}=${token}; path=/${maxAgePart}; SameSite=Lax`;
   }
 };
 
@@ -39,7 +40,8 @@ export const supabase = isSupabaseConfigured
 if (typeof window !== 'undefined' && supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
     if (session?.access_token) {
-      setAuthCookie(session.access_token, session.expires_in ?? 60 * 60 * 24 * 7);
+      const remember = localStorage.getItem('bems_remember_me') !== 'false';
+      setAuthCookie(session.access_token, remember ? (session.expires_in ?? 60 * 60 * 24 * 7) : null);
     } else if (event === 'SIGNED_OUT' || !session) {
       clearAuthCookie();
     }

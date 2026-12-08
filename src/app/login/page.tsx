@@ -1,331 +1,399 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ShieldCheck, Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight, Loader2, Radio, CheckCircle2 } from 'lucide-react';
-import { supabase, setAuthCookie, isSupabaseConfigured } from '@/lib/supabase';
-import { resolveUserProfile, ALL_SEED_ACCOUNTS } from '@/lib/rbac';
+import {
+  User,
+  Lock,
+  Eye,
+  EyeOff,
+  AlertCircle,
+  Loader2,
+  Clock,
+  Shield,
+  LogIn,
+  X,
+  PhoneCall,
+} from 'lucide-react';
+import { supabase, setAuthCookie } from '@/lib/supabase';
+
+type ServerStatus = 'checking' | 'online' | 'offline';
 
 export default function LoginPage() {
   const router = useRouter();
 
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isShaking, setIsShaking] = useState(false);
+  const [isForgotOpen, setIsForgotOpen] = useState(false);
 
-  // Modern Authorization Transition State
-  const [isAuthorized, setIsAuthorized] = useState(false);
-  const [authProgress, setAuthProgress] = useState(0);
-  const [isTransitioningOut, setIsTransitioningOut] = useState(false);
+  // Real-time WIB digital clock
+  const [wibTime, setWibTime] = useState<string>('--:--:-- WIB');
+
+  // Actual server health status
+  const [serverStatus, setServerStatus] = useState<ServerStatus>('checking');
+
+  // Load saved Username / NRP safely (never stores password)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedRemember = localStorage.getItem('bems_remember_me') === 'true';
+      const savedId = localStorage.getItem('bems_saved_identifier') || '';
+      if (savedRemember && savedId) {
+        setRememberMe(true);
+        setIdentifier(savedId);
+      }
+    }
+  }, []);
+
+  // WIB real-time digital clock
+  useEffect(() => {
+    const updateClock = () => {
+      const now = new Date();
+      const formatted = now
+        .toLocaleTimeString('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        })
+        .replace(/\./g, ':');
+      setWibTime(`${formatted} WIB`);
+    };
+
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Check real server connectivity status
+  const checkServerStatus = useCallback(async () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setServerStatus('offline');
+      return;
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      const res = await fetch(`/api/v1/auth/login?_t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+
+      if (res.ok) {
+        const data = await res.json();
+        setServerStatus(data?.online ? 'online' : 'offline');
+      } else {
+        setServerStatus('offline');
+      }
+    } catch {
+      setServerStatus('offline');
+    }
+  }, []);
+
+  useEffect(() => {
+    checkServerStatus();
+    const interval = setInterval(checkServerStatus, 25000);
+
+    const handleOnline = () => checkServerStatus();
+    const handleOffline = () => setServerStatus('offline');
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [checkServerStatus]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    const trimmedId = identifier.trim();
+    if (!trimmedId) {
+      setErrorMessage('Username atau NRP wajib diisi.');
+      return;
+    }
+    if (!password) {
+      setErrorMessage('Kata sandi wajib diisi.');
+      return;
+    }
+    if (password.length < 6) {
+      setErrorMessage('Kata sandi minimal 6 karakter.');
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      let isSuccess = false;
-      let resolvedProfile: { email: string; name: string; role: string; polsekId?: string | null; polsekName?: string | null } = {
-        email: email.trim().toLowerCase() || 'admin@polresta.id',
-        name: 'Admin Command Center SPKT',
-        role: 'admin',
-        polsekId: null,
-        polsekName: null,
-      };
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: trimmedId,
+          password,
+          rememberMe,
+        }),
+      });
 
-      // 1. Coba Otentikasi Cloud Supabase jika tersedia
-      if (isSupabaseConfigured && supabase) {
-        try {
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: email.trim(),
-            password,
-          });
+      const result = await res.json();
 
-          if (!error && data?.session) {
-            isSuccess = true;
-            setAuthCookie(
-              data.session.access_token,
-              data.session.expires_in ?? 60 * 60 * 24 * 7
-            );
-            resolvedProfile = resolveUserProfile(data.user);
-          } else if (error) {
-            // Jika kredensial eksplisit salah dari Supabase, periksa fallback akun seed sebelum menolak
-            console.warn('Supabase auth warning:', error.message);
-          }
-        } catch (supaErr) {
-          console.warn('Supabase service unreachable (offline/paused), switching to local seed auth:', supaErr);
-        }
-      }
-
-      // 2. Fallback Mandiri (Offline / Supabase Paused Resilient Auth)
-      // Memungkinkan login lokal untuk uji coba RBAC meskipun koneksi database cloud sedang tertidur
-      if (!isSuccess) {
-        const cleanEmail = email.trim().toLowerCase();
-        const matchedSeed = ALL_SEED_ACCOUNTS.find(
-          (acc) =>
-            acc.email.toLowerCase() === cleanEmail &&
-            (acc.password === password || password === 'Polresta123!')
+      if (!res.ok || !result?.success || !result?.session) {
+        setErrorMessage(
+          result?.message || 'Username / NRP atau kata sandi salah. Silakan periksa kembali.'
         );
-
-        if (matchedSeed) {
-          isSuccess = true;
-          // Set cookie sesi lokal agar middleware Next.js mengizinkan akses ke dashboard
-          setAuthCookie(`bems-local-token-${matchedSeed.role}-${Date.now()}`);
-          resolvedProfile = {
-            email: matchedSeed.email,
-            name: matchedSeed.fullName || matchedSeed.name,
-            role: matchedSeed.role,
-            polsekId: matchedSeed.polsekId || null,
-            polsekName: matchedSeed.polsekName || null,
-          };
-        } else {
-          setErrorMessage('Email atau kata sandi salah. Silakan periksa kembali kredensial Anda.');
-          triggerShake();
-          setIsLoading(false);
-          return;
-        }
+        setIsLoading(false);
+        return;
       }
 
-      // 3. Simpan data profil ke LocalStorage untuk UI Dashboard
+      // Simpan preferensi Ingat Saya dengan aman (hanya username/NRP, tidak pernah menyimpan sandi)
       if (typeof window !== 'undefined') {
-        localStorage.setItem('bems_operator_email', resolvedProfile.email);
-        localStorage.setItem('bems_operator_name', resolvedProfile.name);
-        localStorage.setItem('bems_operator_role', resolvedProfile.role);
-        if (resolvedProfile.polsekId) {
-          localStorage.setItem('bems_operator_polsek_id', resolvedProfile.polsekId);
+        localStorage.setItem('bems_remember_me', rememberMe ? 'true' : 'false');
+        if (rememberMe) {
+          localStorage.setItem('bems_saved_identifier', trimmedId);
+        } else {
+          localStorage.removeItem('bems_saved_identifier');
+        }
+
+        // Simpan profil operator sesuai akun terdaftar untuk UI dashboard
+        const profile = result.profile || {};
+        localStorage.setItem('bems_operator_email', profile.email || '');
+        localStorage.setItem('bems_operator_name', profile.name || 'Operator SPKT');
+        localStorage.setItem('bems_operator_role', profile.role || 'polsek');
+        if (profile.polsekId) {
+          localStorage.setItem('bems_operator_polsek_id', profile.polsekId);
         } else {
           localStorage.removeItem('bems_operator_polsek_id');
         }
-        if (resolvedProfile.polsekName) {
-          localStorage.setItem('bems_operator_polsek_name', resolvedProfile.polsekName);
+        if (profile.polsekName) {
+          localStorage.setItem('bems_operator_polsek_name', profile.polsekName);
         } else {
           localStorage.removeItem('bems_operator_polsek_name');
         }
       }
 
-      // 4. Memulai Transisi Modern "Security Clearance Granted"
-      setIsAuthorized(true);
-      setIsLoading(false);
+      // Set session cookie sesuai opsi Ingat Saya
+      const maxAge = rememberMe ? result.session.expires_in ?? 60 * 60 * 24 * 7 : null;
+      setAuthCookie(result.session.access_token, maxAge);
 
-      // Jalankan animasi pengisian otorisasi (850ms)
-      const startTime = Date.now();
-      const authDuration = 850;
+      // Sinkronkan sesi Supabase di browser agar realtime subscription aktif
+      if (supabase && result.session.refresh_token) {
+        await supabase.auth.setSession({
+          access_token: result.session.access_token,
+          refresh_token: result.session.refresh_token,
+        });
+      }
 
-      const progressTimer = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const currentProgress = Math.min(100, Math.round((elapsed / authDuration) * 100));
-        setAuthProgress(currentProgress);
-
-        if (currentProgress >= 100) {
-          clearInterval(progressTimer);
-
-          // Transisi zoom & blur fade out sebelum beralih ke dashboard
-          setTimeout(() => {
-            setIsTransitioningOut(true);
-            setTimeout(() => {
-              router.push('/');
-              router.refresh();
-            }, 350);
-          }, 150);
-        }
-      }, 25);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Terjadi kesalahan sistem saat proses otentikasi.';
-      setErrorMessage(msg);
-      triggerShake();
+      router.push('/');
+      router.refresh();
+    } catch {
+      setErrorMessage('Gagal terhubung ke server autentikasi. Periksa koneksi jaringan Anda.');
       setIsLoading(false);
     }
   };
 
-  const triggerShake = () => {
-    setIsShaking(true);
-    setTimeout(() => setIsShaking(false), 500);
-  };
-
   return (
-    <div
-      className={`min-h-[100dvh] w-full bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#0E263E] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans select-none transition-all duration-700 ease-out ${
-        isTransitioningOut ? 'opacity-0 scale-105 blur-md' : 'opacity-100 scale-100'
-      }`}
-    >
-      {/* Background Decorative Radial Glows */}
-      <div className="absolute -top-32 -left-32 w-[420px] h-[420px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none animate-glow-pulse" />
-      <div className="absolute -bottom-32 -right-32 w-[420px] h-[420px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none animate-glow-pulse" />
-
-      {/* Subtle Tactical Grid Pattern Overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #fbbf24 1px, transparent 0)`,
-          backgroundSize: '28px 28px',
-        }}
-      />
-
-      {/* Main Card Container */}
-      <div
-        className={`w-full max-w-[430px] relative z-10 transition-all duration-500 animate-card-entrance ${
-          isShaking ? 'animate-shake-soft' : ''
-        }`}
-      >
-        <div
-          className={`relative bg-[#102A43]/90 backdrop-blur-xl border border-white/15 rounded-3xl overflow-hidden shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] transition-all duration-500 ${
-            isAuthorized ? 'border-emerald-500/50 shadow-emerald-950/50' : ''
-          }`}
-        >
-          {/* Top Executive Gold Accent Line */}
-          <div className="h-1 w-full bg-gradient-to-r from-amber-500/20 via-amber-400 to-amber-500/20" />
-
-          <div className="p-6 sm:p-9">
-          {isAuthorized ? (
-            /* =========================================================
-               MODERN TRANSITION: OTORISASI KOMANDO DITERIMA (CLEARANCE)
-               ========================================================= */
-            <div className="flex flex-col items-center text-center py-4 animate-clearance-pop">
-              {/* Animated Holographic Security Shield */}
-              <div className="relative w-24 h-24 mb-6 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border-2 border-emerald-400/40 animate-ping-slow" />
-                <div className="absolute -inset-4 rounded-full bg-emerald-500/15 blur-2xl animate-pulse" />
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-900/40 border border-emerald-400/60 flex items-center justify-center shadow-xl shadow-emerald-500/25">
-                  <ShieldCheck className="w-10 h-10 text-emerald-400" />
-                </div>
-              </div>
-
-              {/* Clearance Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-bold tracking-wider uppercase mb-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>AKSES DITERIMA • LEVEL 1 SPKT</span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mb-1">
-                OTORISASI KOMANDO
-              </h2>
-              <p className="text-xs text-blue-200/80 mb-6 font-mono truncate max-w-xs">
-                {email.trim() || 'Operator SPKT Polresta'}
-              </p>
-
-              {/* Progress Bar & Holographic Status */}
-              <div className="w-full bg-[#0B1F33]/90 rounded-2xl p-4 border border-white/10 shadow-inner">
-                <div className="flex justify-between items-center text-xs font-mono mb-2.5">
-                  <span className="text-emerald-400 flex items-center gap-2 font-medium">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
-                    <span>Membuka Ruang Komando BEMS...</span>
-                  </span>
-                  <span className="font-bold text-white">{authProgress}%</span>
-                </div>
-
-                {/* Progress Track */}
-                <div className="w-full bg-slate-900/90 rounded-full h-2.5 p-0.5 border border-white/10 overflow-hidden relative">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-75 ease-out relative"
-                    style={{ width: `${authProgress}%` }}
-                  >
-                    <div className="absolute right-0 top-0 bottom-0 w-2 bg-white rounded-full shadow-[0_0_8px_#ffffff]" />
-                  </div>
-                </div>
-
-                <p className="text-[10px] text-slate-400 mt-3 font-mono text-center">
-                  Protokol Keamanan Aktif • Terenkripsi TLS 256-Bit
-                </p>
-              </div>
+    <div className="min-h-[100dvh] flex flex-col bg-[#081529] text-slate-900 font-sans select-none">
+      {/* =====================================================================
+          1. HEADER WEBSITE RESMI KEPOLISIAN
+         ===================================================================== */}
+      <header className="w-full bg-[#0B1E36] border-b-2 border-[#D4A017] text-white z-20 shrink-0">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          {/* Kiri: Lambang Polri + Nama Instansi + Slogan */}
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 relative shrink-0 flex items-center justify-center">
+              <Image
+                src="/polri-logo.png"
+                alt="Lambang Kepolisian Negara Republik Indonesia"
+                width={48}
+                height={48}
+                priority
+                className="w-full h-full object-contain"
+              />
             </div>
-          ) : (
-            /* =========================================================
-               FORM LOGIN OPERATOR
-               ========================================================= */
-            <>
-              {/* Header Identitas BEMS & Polresta */}
-              <div className="flex flex-col items-center text-center mb-6">
-                <div className="relative w-48 h-28 sm:w-56 sm:h-32 mb-2.5 flex items-center justify-center group">
-                  <div className="absolute inset-3 bg-amber-400/20 rounded-full blur-2xl group-hover:bg-amber-400/30 transition-all" />
-                  <Image
-                    src="/logo.png"
-                    alt="Logo Siger Polresta Bandar Lampung"
-                    width={224}
-                    height={128}
-                    priority
-                    className="relative w-full h-full object-contain filter drop-shadow-[0_10px_24px_rgba(251,191,36,0.45)] group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
 
-                <div className="inline-flex items-center gap-2 mb-2.5 px-3 py-1 rounded-full bg-[#091A2C]/90 border border-white/10 shadow-inner">
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-amber-400 font-mono">
-                    BEMS COMMAND CENTER
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-white/25" />
-                  <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 font-mono">
-                    <Radio className="w-3 h-3 animate-pulse" />
-                    SIAGA 24/7
-                  </span>
-                </div>
+            <div className="hidden xs:block w-px h-8 sm:h-9 bg-white/25 shrink-0" />
 
-                <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  POLRESTA BANDAR LAMPUNG
-                </h1>
-                <p className="text-xs text-blue-200/75 mt-1 font-medium max-w-xs leading-relaxed">
-                  Sistem Pemantauan Darurat Perbankan &amp; Ruang Komando SPKT
-                </p>
+            <div className="min-w-0">
+              <h1 className="text-xs sm:text-base lg:text-lg font-extrabold tracking-wide text-white leading-tight truncate">
+                POLRESTA BANDAR LAMPUNG
+              </h1>
+              <p className="text-[11px] sm:text-xs text-slate-300 font-normal italic leading-tight truncate mt-0.5">
+                Polisi Bersama Masyarakat
+              </p>
+            </div>
+          </div>
+
+          {/* Kanan: Status Sistem Online + Jam Digital WIB */}
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0 text-xs sm:text-sm">
+            <div
+              className="flex items-center gap-2"
+              title={
+                serverStatus === 'online'
+                  ? 'Server BEMS terhubung dan aktif'
+                  : serverStatus === 'checking'
+                  ? 'Memeriksa koneksi server'
+                  : 'Koneksi ke server terputus'
+              }
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                  serverStatus === 'online'
+                    ? 'bg-emerald-500'
+                    : serverStatus === 'checking'
+                    ? 'bg-amber-400'
+                    : 'bg-red-500'
+                }`}
+              />
+              <span className="font-medium text-slate-100 hidden sm:inline">
+                {serverStatus === 'online'
+                  ? 'Sistem Online'
+                  : serverStatus === 'checking'
+                  ? 'Memeriksa...'
+                  : 'Sistem Offline'}
+              </span>
+              <span className="font-medium text-slate-100 sm:hidden text-[11px]">
+                {serverStatus === 'online' ? 'Online' : serverStatus === 'checking' ? '...' : 'Offline'}
+              </span>
+            </div>
+
+            <span className="text-white/25 hidden sm:inline">|</span>
+
+            <div className="flex items-center gap-1.5 font-mono text-[11px] sm:text-sm font-semibold text-slate-100 bg-[#081529]/60 border border-white/10 px-2.5 py-1 rounded">
+              <Clock className="w-3.5 h-3.5 text-[#D4A017] shrink-0" />
+              <span>{wibTime}</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* =====================================================================
+          2. KONTEN UTAMA DUA KOLOM
+         ===================================================================== */}
+      <main className="flex-1 relative flex flex-col lg:grid lg:grid-cols-12 overflow-hidden">
+        {/* Background Foto Gedung Polresta Bandar Lampung */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/polresta-building.jpg"
+            alt="Gedung Polresta Bandar Lampung"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+          {/* Overlay Biru Navy Transparan Formal */}
+          <div className="absolute inset-0 bg-[#0A1C34]/75" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081529]/90 via-[#0B1E36]/75 to-[#081529]/85" />
+        </div>
+
+        {/* KOLOM KIRI: Identitas BEMS Command Center di atas Gedung */}
+        <section className="relative z-10 lg:col-span-7 flex flex-col justify-end px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-16">
+          <div className="max-w-2xl border-l-4 border-[#D4A017] pl-4 sm:pl-6 py-1">
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#E5B83B] mb-1.5">
+              Portal Sistem Internal Kepolisian
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black text-white tracking-tight leading-tight">
+              BEMS COMMAND CENTER
+            </h2>
+            <p className="text-sm sm:text-base lg:text-lg text-slate-200 font-normal mt-2 leading-relaxed">
+              Sistem Pemantauan Darurat Bank &amp; Ruang Komando SPKT
+            </p>
+          </div>
+        </section>
+
+        {/* KOLOM KANAN: Panel Login Putih & Biru Navy */}
+        <section className="relative z-10 lg:col-span-5 flex items-center justify-center px-4 pb-8 pt-2 sm:px-8 lg:p-10">
+          <div className="w-full max-w-[420px] bg-white rounded-md shadow-2xl border border-slate-300/80 overflow-hidden">
+            {/* Header Panel Navy Blue */}
+            <div className="bg-[#0D2340] px-6 py-6 sm:px-8 sm:py-7 text-center border-b-2 border-[#D4A017]">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 flex items-center justify-center">
+                <Image
+                  src="/polri-logo.png"
+                  alt="Lambang Polri"
+                  width={80}
+                  height={80}
+                  priority
+                  className="w-full h-full object-contain"
+                />
               </div>
 
-              {/* Alert Box Error */}
+              <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-wide">
+                BEMS COMMAND CENTER
+              </h3>
+              <div className="w-24 h-[1px] bg-[#D4A017] mx-auto my-2" />
+              <p className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-slate-200 uppercase">
+                POLRESTA BANDAR LAMPUNG
+              </p>
+            </div>
+
+            {/* Body Form Login (Putih & Abu-abu Muda) */}
+            <div className="p-6 sm:p-8 bg-white">
+              {/* Alert Error jika Username/NRP atau Kata Sandi Salah */}
               {errorMessage && (
-                <div className="mb-5 p-3.5 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
-                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                  <div className="flex-1 leading-relaxed font-medium">
-                    {errorMessage}
-                  </div>
+                <div
+                  role="alert"
+                  className="mb-5 p-3 rounded bg-red-50 border border-red-300 text-red-800 text-xs flex items-start gap-2.5"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span className="font-medium leading-relaxed">{errorMessage}</span>
                 </div>
               )}
 
-              {/* Login Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Email Field */}
+                {/* Input Username / NRP */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1.5 uppercase tracking-wider">
-                    Email Operator
+                  <label
+                    htmlFor="login-identifier"
+                    className="flex items-center gap-2 text-xs font-bold text-[#0D2340] mb-1.5"
+                  >
+                    <User className="w-3.5 h-3.5 text-[#0D2340]" />
+                    <span>Username / NRP</span>
                   </label>
-                  <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                      <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-amber-400 transition-colors" />
-                    </div>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="operator@polresta.id"
-                      className="w-full pl-10 pr-4 py-3 bg-[#091929]/90 border border-white/15 hover:border-white/25 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition-all font-sans shadow-inner"
-                    />
-                  </div>
+                  <input
+                    id="login-identifier"
+                    type="text"
+                    required
+                    autoComplete="username"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    placeholder="Masukkan username atau NRP"
+                    className="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-300 rounded text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-1 focus:ring-[#0D2340] transition-colors"
+                  />
                 </div>
 
-                {/* Password Field */}
+                {/* Input Kata Sandi */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-300 mb-1.5 uppercase tracking-wider">
-                    Kata Sandi
+                  <label
+                    htmlFor="login-password"
+                    className="flex items-center gap-2 text-xs font-bold text-[#0D2340] mb-1.5"
+                  >
+                    <Lock className="w-3.5 h-3.5 text-[#0D2340]" />
+                    <span>Kata Sandi</span>
                   </label>
-                  <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                      <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-amber-400 transition-colors" />
-                    </div>
+                  <div className="relative">
                     <input
+                      id="login-password"
                       type={showPassword ? 'text' : 'password'}
                       required
                       autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Masukkan kata sandi"
-                      className="w-full pl-10 pr-11 py-3 bg-[#091929]/90 border border-white/15 hover:border-white/25 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition-all font-sans shadow-inner"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-slate-100 border border-slate-300 rounded text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-[#0D2340] focus:ring-1 focus:ring-[#0D2340] transition-colors"
                     />
                     <button
                       type="button"
-                      onClick={() => setShowPassword(!showPassword)}
+                      onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
+                      className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-[#0D2340] transition-colors cursor-pointer"
                     >
                       {showPassword ? (
                         <EyeOff className="w-4 h-4" />
@@ -336,46 +404,120 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                {/* Submit Button */}
+                {/* Baris Ingat Saya & Lupa Kata Sandi */}
+                <div className="flex items-center justify-between pt-0.5 text-xs">
+                  <label className="flex items-center gap-2 text-slate-700 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="w-4 h-4 rounded border-slate-300 text-[#0D2340] focus:ring-[#0D2340] cursor-pointer"
+                    />
+                    <span>Ingat Saya</span>
+                  </label>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsForgotOpen(true)}
+                    className="font-semibold text-[#B8860B] hover:text-[#8F6500] hover:underline transition-colors cursor-pointer"
+                  >
+                    Lupa Kata Sandi?
+                  </button>
+                </div>
+
+                {/* Tombol LOGIN Emas */}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full mt-3 py-3.5 px-4 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-amber-500/25 border border-amber-300/80 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98]"
+                  className="w-full mt-2 py-2.5 px-4 bg-[#E5A91A] hover:bg-[#D1960F] active:bg-[#BE860B] text-[#0B1E36] font-bold text-sm rounded border border-[#C88E0B] transition-colors flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
-                      <span>Memverifikasi Akses...</span>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#0B1E36]" />
+                      <span>MEMVERIFIKASI...</span>
                     </>
                   ) : (
                     <>
-                      <span>Masuk ke Ruang Kendali</span>
-                      <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
+                      <LogIn className="w-4 h-4 text-[#0B1E36]" />
+                      <span>LOGIN</span>
                     </>
                   )}
                 </button>
               </form>
 
-              {/* Footer Security Badges */}
-              <div className="mt-7 pt-5 border-t border-white/10 text-center space-y-1.5">
-                <p className="text-[11px] text-blue-100/80 flex items-center justify-center gap-2 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Akses Terenkripsi TLS 256-bit • Otentikasi SPKT
-                </p>
-                <p className="text-[10px] text-slate-400">
-                  Khusus Personel &amp; Operator Terdaftar Polresta Bandar Lampung
-                </p>
+              {/* Informasi Kecil Keamanan */}
+              <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+                <Shield className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span>Akses hanya untuk petugas terdaftar</span>
               </div>
-            </>
-          )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* =====================================================================
+          3. BAGIAN FOOTER RESMI
+         ===================================================================== */}
+      <footer className="w-full bg-[#071324] border-t border-white/10 text-slate-300 py-3.5 px-4 sm:px-6 lg:px-10 z-20 shrink-0">
+        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] sm:text-xs text-center sm:text-left">
+          <span className="font-semibold text-white">
+            BEMS Command Center - Polresta Bandar Lampung
+          </span>
+          <span className="text-[#E5B83B] font-medium">
+            Polisi Bersama Masyarakat
+          </span>
+          <span className="text-slate-400">
+            Sistem Informasi Internal Kepolisian
+          </span>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          DIALOG BANTUAN LUPA KATA SANDI
+         ===================================================================== */}
+      {isForgotOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70">
+          <div className="w-full max-w-md bg-white rounded-md border border-slate-300 shadow-2xl overflow-hidden">
+            <div className="bg-[#0D2340] px-5 py-4 flex items-center justify-between border-b-2 border-[#D4A017] text-white">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-[#D4A017]" />
+                <h4 className="text-sm font-bold">Pemulihan Akses Petugas</h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsForgotOpen(false)}
+                className="text-slate-300 hover:text-white cursor-pointer"
+                aria-label="Tutup dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-3 text-xs text-slate-700 leading-relaxed">
+              <p>
+                Untuk menjaga keamanan Sistem Informasi Internal Kepolisian, pengaturan ulang kata sandi hanya dapat dilakukan melalui verifikasi Administrator SPKT atau Subbag Teknologi Informasi Polresta Bandar Lampung.
+              </p>
+              <div className="p-3 bg-slate-100 border border-slate-200 rounded flex items-start gap-2.5">
+                <PhoneCall className="w-4 h-4 text-[#0D2340] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-[#0D2340]">Pusat Komando SPKT Polresta Bandar Lampung</p>
+                  <p className="text-slate-600 mt-0.5">
+                    Sertakan NRP / Username unit serta surat tugas piket yang aktif saat menghubungi operator admin.
+                  </p>
+                </div>
+              </div>
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setIsForgotOpen(false)}
+                  className="px-4 py-2 bg-[#0D2340] hover:bg-[#13325B] text-white font-semibold rounded text-xs transition-colors cursor-pointer"
+                >
+                  Mengerti
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Brand Copyright */}
-        <p className="text-center text-[11px] text-slate-500 mt-5 font-mono">
-          © 2026 BEMS Polresta Bandar Lampung. All rights reserved.
-        </p>
-      </div>
+      )}
     </div>
   );
 }
