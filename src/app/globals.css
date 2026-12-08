@@ -68,6 +68,19 @@ body {
   fill: none;
 }
 
+/* Hilangkan kotak hitam focus outline bawaan browser saat mengklik poligon/marker Leaflet */
+.leaflet-container .leaflet-interactive,
+.leaflet-container path.leaflet-interactive,
+.leaflet-container svg:focus,
+.leaflet-container *:focus {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-container path.leaflet-interactive {
+  transition: fill 0.18s ease, fill-opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease, stroke-opacity 0.18s ease;
+}
+
 /* Leaflet Stacking Context Isolation: Prevents map controls and overlays from bleeding over sidebar/header */
 .leaflet-container {
   z-index: 0 !important;

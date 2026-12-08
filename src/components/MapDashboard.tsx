@@ -266,9 +266,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
   const mapCenter = POLRESTA_HQ_POSITION;
   const zoomLevel = 12;
 
-  // State untuk data batas GeoJSON
+  // State untuk data batas GeoJSON & interaksi poligon kecamatan
   const [geoData, setGeoData] = useState<any>(null);
   const [isLoadingGeo, setIsLoadingGeo] = useState<boolean>(true);
+  const [selectedKecamatan, setSelectedKecamatan] = useState<string | null>(null);
+  const selectedKecamatanRef = React.useRef<string | null>(null);
+  const geoJsonLayerRef = React.useRef<L.GeoJSON | null>(null);
 
   // State Kontrol Layer Peta Interaktif (Google Maps Style)
   const [mapType, setMapType] = useState<MapType>('standard');
@@ -337,14 +340,17 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
     };
   }, []);
 
-  // Gaya (style) poligon kecamatan: adaptif sesuai tipe peta
+  // Warna panel & tulisan otomatis menyesuaikan latar peta (terang pada Standar/Medan, gelap pada Satelit/Dark)
+  const isLightMap = mapType === 'standard' || mapType === 'terrain';
+
+  // Gaya (style) default poligon kecamatan: adaptif sesuai tipe peta
   const geoJsonStyle = useMemo(() => {
     if (mapType === 'satellite') {
       return {
         fillColor: '#10B981',
         weight: 1.5,
         color: '#34d399',
-        fillOpacity: 0.06,
+        fillOpacity: 0.08,
         opacity: 0.8,
         dashArray: '4, 4',
       };
@@ -352,39 +358,153 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
     if (mapType === 'dark') {
       return {
         fillColor: '#059669',
-        weight: 1,
+        weight: 1.5,
         color: '#10B981',
-        fillOpacity: 0.12,
-        opacity: 0.7,
+        fillOpacity: 0.14,
+        opacity: 0.75,
+        dashArray: '',
       };
     }
     return {
       fillColor: '#10B981',
-      weight: 1,
+      weight: 1.5,
       color: '#059669',
       fillOpacity: 0.16,
       opacity: 0.75,
+      dashArray: '',
     };
   }, [mapType]);
 
-  // Tooltip nama kecamatan saat hover
-  const onEachKecamatan = (feature: any, layer: any) => {
-    if (feature.properties && feature.properties.NAMOBJ) {
-      layer.bindTooltip(
-        `<div style="font-family: inherit; font-size: 11px; font-weight: 600; color: #10B981;">
-           KECAMATAN ${feature.properties.NAMOBJ}
-         </div>`,
-        {
-          sticky: true,
-          direction: 'top',
-          className: 'bg-slate-900 border border-slate-700 text-white px-2 py-1 rounded shadow-lg',
-        }
-      );
-    }
-  };
+  // Gaya highlight saat kursor diarahkan (hover) mengikuti garis batas wilayah
+  const hoverPolygonStyle = useMemo<L.PathOptions>(
+    () =>
+      isLightMap
+        ? {
+            fillColor: '#0ea5e9',
+            color: '#0284c7',
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 0.34,
+            dashArray: '',
+          }
+        : {
+            fillColor: '#06b6d4',
+            color: '#22d3ee',
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 0.28,
+            dashArray: '',
+          },
+    [isLightMap]
+  );
 
-  // Warna panel & tulisan otomatis menyesuaikan latar peta (terang pada Standar/Medan, gelap pada Satelit/Dark)
-  const isLightMap = mapType === 'standard' || mapType === 'terrain';
+  // Gaya aktif saat poligon wilayah diklik mengikuti garis batas kecamatan
+  const activePolygonStyle = useMemo<L.PathOptions>(
+    () =>
+      isLightMap
+        ? {
+            fillColor: '#06b6d4',
+            color: '#0369a1',
+            weight: 3.5,
+            opacity: 1,
+            fillOpacity: 0.42,
+            dashArray: '',
+          }
+        : {
+            fillColor: '#0ea5e9',
+            color: '#38bdf8',
+            weight: 3.5,
+            opacity: 1,
+            fillOpacity: 0.38,
+            dashArray: '',
+          },
+    [isLightMap]
+  );
+
+  // Fungsi penentu gaya per feature agar status klik tetap terjaga saat tipe peta berganti
+  const getKecamatanStyle = React.useCallback(
+    (feature?: any): L.PathOptions => {
+      const name = feature?.properties?.NAMOBJ || '';
+      if (name && selectedKecamatanRef.current === name) {
+        return activePolygonStyle;
+      }
+      return geoJsonStyle;
+    },
+    [activePolygonStyle, geoJsonStyle]
+  );
+
+  // Tooltip + Interaksi Hover & Klik yang mengikuti garis batas wilayah (tanpa kotak hitam fokus)
+  const onEachKecamatan = React.useCallback(
+    (feature: any, layer: any) => {
+      const name = feature?.properties?.NAMOBJ || 'Wilayah';
+
+      if (feature?.properties?.NAMOBJ) {
+        layer.bindTooltip(
+          `<div style="font-family: inherit; font-size: 11px; font-weight: 700; color: ${
+            isLightMap ? '#0369a1' : '#22d3ee'
+          };">
+             KECAMATAN ${name}
+           </div>`,
+          {
+            sticky: true,
+            direction: 'top',
+            className: isLightMap
+              ? 'bg-white/95 border border-cyan-300 text-slate-900 px-2.5 py-1 rounded-lg shadow-md'
+              : 'bg-[#061527]/95 border border-cyan-400/50 text-white px-2.5 py-1 rounded-lg shadow-lg',
+          }
+        );
+      }
+
+      layer.on({
+        mouseover: (e: any) => {
+          const targetLayer = e.target;
+          if (selectedKecamatanRef.current !== name) {
+            targetLayer.setStyle(hoverPolygonStyle);
+          }
+          if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+            targetLayer.bringToFront();
+          }
+        },
+        mouseout: (e: any) => {
+          const targetLayer = e.target;
+          if (selectedKecamatanRef.current === name) {
+            targetLayer.setStyle(activePolygonStyle);
+          } else {
+            targetLayer.setStyle(geoJsonStyle);
+          }
+        },
+        click: (e: any) => {
+          const targetLayer = e.target;
+          // Hilangkan fokus SVG browser agar tidak pernah memunculkan kotak hitam
+          if (targetLayer?._path && typeof targetLayer._path.blur === 'function') {
+            targetLayer._path.blur();
+          }
+
+          const nextSelected = selectedKecamatanRef.current === name ? null : name;
+          selectedKecamatanRef.current = nextSelected;
+          setSelectedKecamatan(nextSelected);
+
+          // Reset seluruh poligon terlebih dahulu lalu sorot poligon aktif sesuai garis batasnya
+          if (geoJsonLayerRef.current) {
+            geoJsonLayerRef.current.eachLayer((l: any) => {
+              const lName = l?.feature?.properties?.NAMOBJ;
+              if (nextSelected && lName === nextSelected) {
+                l.setStyle(activePolygonStyle);
+                if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+                  l.bringToFront();
+                }
+              } else {
+                l.setStyle(geoJsonStyle);
+              }
+            });
+          } else {
+            targetLayer.setStyle(nextSelected ? activePolygonStyle : geoJsonStyle);
+          }
+        },
+      });
+    },
+    [activePolygonStyle, geoJsonStyle, hoverPolygonStyle, isLightMap]
+  );
 
   return (
     <div
@@ -432,6 +552,31 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             </span>
           </div>
         </div>
+        {selectedKecamatan && (
+          <div
+            className={`mt-2 pt-2 border-t flex items-center justify-between gap-2 text-[11px] ${
+              isLightMap ? 'border-slate-200 text-cyan-800' : 'border-[#18385E] text-cyan-300'
+            }`}
+          >
+            <span className="font-bold truncate">Wilayah: Kec. {selectedKecamatan}</span>
+            <button
+              type="button"
+              onClick={() => {
+                selectedKecamatanRef.current = null;
+                setSelectedKecamatan(null);
+                if (geoJsonLayerRef.current) {
+                  geoJsonLayerRef.current.eachLayer((l: any) => l.setStyle(geoJsonStyle));
+                }
+              }}
+              className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
+                isLightMap ? 'hover:bg-slate-200 text-slate-600' : 'hover:bg-[#102E50] text-[#8EB0D0]'
+              }`}
+              title="Hapus sorotan wilayah kecamatan"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Indikator Memuat GeoJSON */}
@@ -814,9 +959,10 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
         {/* Layer Batas Wilayah GeoJSON Bandar Lampung */}
         {showKecamatan && geoData && (
           <GeoJSON
+            ref={geoJsonLayerRef}
             key={geoData.features ? `${geoData.features.length}-${mapType}` : 'geojson-bdl'}
             data={geoData}
-            style={geoJsonStyle}
+            style={getKecamatanStyle}
             onEachFeature={onEachKecamatan}
           />
         )}
