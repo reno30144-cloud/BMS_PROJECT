@@ -655,10 +655,10 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#040F1E] text-slate-100 overflow-hidden font-sans animate-view-transition"
+      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#011B32] text-slate-100 overflow-hidden font-sans animate-view-transition"
       style={{
         backgroundImage:
-          'radial-gradient(ellipse at 18% 8%, rgba(14, 116, 180, 0.22) 0%, rgba(5, 19, 36, 0.94) 52%, #030B17 100%)',
+          'radial-gradient(ellipse at 14% 6%, rgba(6, 59, 89, 0.85) 0%, rgba(2, 40, 63, 0.92) 38%, #011B32 72%, #031F34 100%)',
       }}
     >
       {/* Fullscreen Red Strobe Flashing Emergency Alert (Layar Berkedip Merah Darurat) */}
@@ -861,13 +861,13 @@ export default function DashboardPage() {
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-[#6B8FB2] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 text-[#70A3C4] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#18385E] text-xs text-white placeholder-[#6082A3] bg-[#081A2F]/90 focus:bg-[#0A213C] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#124264] text-xs text-white placeholder-[#6899BA] bg-[#02243B]/90 focus:bg-[#042E4B] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
                       />
                     </div>
 
@@ -895,8 +895,8 @@ export default function DashboardPage() {
                         onClick={() => setSelectedFilter(filterKey)}
                         className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
-                            ? 'bg-[#103459] text-cyan-200 border border-cyan-400/65 shadow-[0_0_15px_rgba(34,211,238,0.22)] font-bold'
-                            : 'bg-[#081A2F]/80 border border-[#18385E] text-[#7F9FBF] hover:text-white hover:border-cyan-400/35 hover:bg-[#0D2644]'
+                            ? 'bg-[#0C3F63] text-cyan-200 border border-cyan-400/70 shadow-[0_0_15px_rgba(34,211,238,0.24)] font-bold'
+                            : 'bg-[#02233A]/90 border border-[#144365] text-[#88B4D4] hover:text-white hover:border-cyan-400/45 hover:bg-[#063250]'
                         }`}
                       >
                         {filterKey === 'ALL'

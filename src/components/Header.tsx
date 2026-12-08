@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-14 sm:h-16 lg:h-20 bg-[#061527]/90 backdrop-blur-xl border-b border-[#143154] px-2.5 sm:px-6 lg:px-8 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.35)] sticky top-0 z-30">
+    <header className="h-14 sm:h-16 lg:h-20 bg-[#022137]/90 backdrop-blur-xl border-b border-[#113D5E] px-2.5 sm:px-6 lg:px-8 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.32)] sticky top-0 z-30">
       {/* Title & Subtitle + Hamburger Menu */}
       <div className="flex items-center gap-2 sm:gap-4 min-w-0">
         {/* Tombol Hamburger Drawer (Mobile Only) */}

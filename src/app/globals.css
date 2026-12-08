@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: #040f1e;
+  --background: #011b32;
   --foreground: #e6f1ff;
 }
 
@@ -22,11 +22,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #051224;
+  background: #022036;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #17385e;
+  background: #0e436d;
   border-radius: 9999px;
 }
 

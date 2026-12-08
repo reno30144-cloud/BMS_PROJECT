@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   const renderContent = (isMobileView: boolean) => (
-    <div className="flex flex-col h-full justify-between bg-gradient-to-b from-[#06172B] via-[#051324] to-[#030C18] text-white select-none">
+    <div className="flex flex-col h-full justify-between bg-gradient-to-b from-[#02283F] via-[#011B32] to-[#02172A] text-white select-none">
       {/* Bagian Atas: Header Brand & Navigasi (Bisa scroll jika layar pendek) */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Header Identitas Institusi Polresta */}
@@ -267,7 +267,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-72 h-full bg-[#051324] text-white flex-col border-r border-[#132E4F] shrink-0 select-none shadow-[8px_0_32px_rgba(0,0,0,0.45)] z-30 relative overflow-hidden">
+      <aside className="hidden lg:flex w-72 h-full bg-[#011B32] text-white flex-col border-r border-[#0F3959] shrink-0 select-none shadow-[8px_0_32px_rgba(0,0,0,0.4)] z-30 relative overflow-hidden">
         {renderContent(false)}
       </aside>
 
