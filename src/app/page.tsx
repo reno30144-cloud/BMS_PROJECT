@@ -708,14 +708,14 @@ export default function DashboardPage() {
         />
 
         {/* Content View */}
-        <main className={`flex-1 overflow-y-auto ${activeTab === 'map' ? 'p-2 sm:p-4 lg:p-5 pb-20 lg:pb-5' : 'p-2.5 sm:p-5 lg:p-8 pb-24 lg:pb-8'}`}>
-          <div className={activeTab === 'map' ? 'w-full max-w-none mx-auto' : 'max-w-7xl mx-auto'}>
+        <main className={`flex-1 overflow-y-auto ${activeTab === 'map' ? 'p-2 sm:p-4 lg:p-5 pb-20 lg:pb-5' : 'px-3 py-3 sm:px-5 sm:py-5 lg:px-6 lg:py-6 pb-24 lg:pb-6'}`}>
+          <div className="w-full max-w-none mx-auto">
             {/* Tab: Ruang Pantau */}
             {activeTab === 'monitoring' && (
               <div key="monitoring" className="animate-view-transition">
                 {/* USB Reconnect Helper Alert if not connected (Khusus Desktop/Laptop) */}
                 {!isUsbConnected && (
-                  <div className="hidden md:flex mb-6 p-4 rounded-3xl bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] text-[#0B223D] flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/90 shadow-[0_12px_30px_rgba(8,25,48,0.18)]">
+                  <div className="hidden md:flex mb-4 sm:mb-5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-3xl bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] text-[#0B223D] flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/90 shadow-[0_12px_30px_rgba(8,25,48,0.18)]">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-50 to-cyan-100 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200/80 shadow-2xs">
                         <Cable className="w-5 h-5" />
@@ -920,7 +920,11 @@ export default function DashboardPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+                  <div
+                    className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 ${
+                      filteredDevices.length > 3 ? '2xl:grid-cols-4' : ''
+                    } gap-4 sm:gap-5`}
+                  >
                     {filteredDevices.map((device) => (
                       <BankCard
                         key={device.id}
@@ -1044,82 +1048,6 @@ export default function DashboardPage() {
             )}
           </div>
         </main>
-
-        {/* Sticky Mobile Bottom Navigation Bar (Midnight Cyan) */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#051324]/95 backdrop-blur-md border-t border-[#143154] px-3 py-1.5 flex items-center justify-around gap-1.5 shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
-          {/* Ruang Pantau */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('monitoring')}
-            className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
-              activeTab === 'monitoring'
-                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                : 'text-[#7F9FBF] hover:text-white'
-            }`}
-          >
-            <Radio className={`w-5 h-5 mb-0.5 ${activeTab === 'monitoring' ? 'text-cyan-400' : ''}`} />
-            <span className="text-[11px] tracking-tight">Pantau</span>
-            {triggeredCount > 0 && (
-              <span className="absolute top-1.5 right-3.5 w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse ring-2 ring-[#051324]" />
-            )}
-          </button>
-
-          {/* Peta GIS Radar */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('map')}
-            className={`relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
-              activeTab === 'map'
-                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                : 'text-[#7F9FBF] hover:text-white'
-            }`}
-          >
-            <MapIcon className={`w-5 h-5 mb-0.5 ${activeTab === 'map' ? 'text-cyan-400' : ''}`} />
-            <span className="text-[11px] tracking-tight">Peta</span>
-          </button>
-
-          {/* Direktori Bank Mitra */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('banks')}
-            className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
-              activeTab === 'banks'
-                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                : 'text-[#7F9FBF] hover:text-white'
-            }`}
-          >
-            <Building2 className={`w-5 h-5 mb-0.5 ${activeTab === 'banks' ? 'text-cyan-400' : ''}`} />
-            <span className="text-[11px] tracking-tight">Bank</span>
-          </button>
-
-          {/* Server Polsek */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('polsek')}
-            className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
-              activeTab === 'polsek'
-                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                : 'text-[#7F9FBF] hover:text-white'
-            }`}
-          >
-            <ShieldCheck className={`w-5 h-5 mb-0.5 ${activeTab === 'polsek' ? 'text-cyan-400' : ''}`} />
-            <span className="text-[11px] tracking-tight">Polsek</span>
-          </button>
-
-          {/* Log Insiden & Riwayat */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('history')}
-            className={`flex flex-col items-center justify-center py-1.5 px-2 rounded-xl flex-1 max-w-[84px] min-h-[52px] transition-all cursor-pointer active:scale-95 ${
-              activeTab === 'history'
-                ? 'text-white font-bold bg-[#103459] border border-cyan-400/50 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                : 'text-[#7F9FBF] hover:text-white'
-            }`}
-          >
-            <History className={`w-5 h-5 mb-0.5 ${activeTab === 'history' ? 'text-cyan-400' : ''}`} />
-            <span className="text-[11px] tracking-tight">Riwayat</span>
-          </button>
-        </nav>
       </div>
 
       {/* Modal Tindak Lanjut / Reset */}
@@ -1182,7 +1110,7 @@ export default function DashboardPage() {
       />
 
       {/* Mobile Bottom Navigation Bar (Khusus Smartphone / Layar < lg) */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#051324]/95 backdrop-blur-md border-t border-[#143154] text-white px-2 py-1.5 shadow-[0_-8px_28px_rgba(0,0,0,0.65)] flex items-center justify-around select-none">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022137]/95 backdrop-blur-md border-t border-[#113D5E] text-white px-2 py-1.5 shadow-[0_-8px_28px_rgba(0,0,0,0.65)] flex items-center justify-around select-none">
         <button
           type="button"
           onClick={() => setActiveTab('monitoring')}

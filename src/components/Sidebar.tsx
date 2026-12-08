@@ -93,7 +93,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Bagian Atas: Header Brand & Navigasi (Bisa scroll jika layar pendek) */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Header Identitas Institusi Polresta */}
-        <div className="p-5 border-b border-[#143154] bg-[#071A30]/80">
+        <div className="p-5 border-b border-[#113D5E] bg-[#022137]/85">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
               {/* Lambang Polri Polresta */}
@@ -134,7 +134,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Status Kesiagaan 24/7 & Posko */}
-          <div className="mt-4 pt-3 border-t border-[#143154] flex items-center justify-between text-[11px]">
+          <div className="mt-4 pt-3 border-t border-[#113D5E] flex items-center justify-between text-[11px]">
             <span className="flex items-center gap-2 text-[#A7C4E0]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
@@ -166,8 +166,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm transition-all duration-200 cursor-pointer group active:scale-[0.98] ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#11365F] to-[#0C2544] text-white font-bold border border-cyan-400/50 shadow-[0_0_20px_rgba(34,211,238,0.18)]'
-                    : 'text-[#7F9FBF] hover:text-white hover:bg-[#0B223D]/80 border border-transparent hover:border-[#173960]'
+                    ? 'bg-gradient-to-r from-[#0C3F63] to-[#082B47] text-white font-bold border border-cyan-400/50 shadow-[0_0_20px_rgba(34,211,238,0.18)]'
+                    : 'text-[#89AECB] hover:text-white hover:bg-[#052E4A]/80 border border-transparent hover:border-[#144365]'
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
@@ -211,39 +211,41 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bagian Bawah: Profil Operator & Status Konektivitas */}
-      <div className="shrink-0 p-4 border-t border-[#143154] bg-[#051222]/95 backdrop-blur-xs">
+      <div className="shrink-0 p-4 border-t border-[#113D5E] bg-[#02192C]/95 backdrop-blur-xs">
         {/* Tombol Profil Operator */}
         <button
           onClick={() => setIsProfileOpen(true)}
           type="button"
-          className="w-full text-left p-3 bg-gradient-to-br from-[#0C233F] to-[#08182C] hover:from-[#102D50] hover:to-[#0A1E36] rounded-2xl border border-[#193A60] hover:border-cyan-400/45 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between shadow-md active:scale-[0.98]"
+          className="w-full text-left p-2.5 bg-gradient-to-br from-[#042D4B] to-[#022036] hover:from-[#06385C] hover:to-[#032842] rounded-2xl border border-[#144365] hover:border-cyan-400/45 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between gap-2 shadow-md active:scale-[0.98]"
           title="Klik untuk melihat Profil & Tentang Sistem"
         >
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {/* Avatar Lingkaran Cyan-Blue */}
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.3)] border border-cyan-300/60 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.3)] border border-cyan-300/60 group-hover:scale-105 transition-transform">
               {initials}
             </div>
-            <div className="overflow-hidden min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
                 <p className="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition-colors" title={operatorName}>
                   {operatorName}
                 </p>
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
               </div>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
+              <div className="flex items-center gap-1.5 mt-1 min-w-0">
+                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
                   userRole === 'admin'
-                    ? 'text-cyan-300 bg-cyan-500/15 border border-cyan-400/35'
-                    : 'text-indigo-300 bg-indigo-500/20 border border-indigo-400/35'
+                    ? 'text-cyan-200 bg-cyan-500/20 border border-cyan-400/40'
+                    : 'text-indigo-200 bg-indigo-500/20 border border-indigo-400/40'
                 }`}>
                   {userRole === 'admin' ? 'SUPER ADMIN' : 'POLSEK'}
                 </span>
-                <p className="text-[10px] text-[#7F9FBF] truncate">{operatorRole.replace('Piket SPKT • ', '')}</p>
+                <p className="text-[10px] text-[#8EB0D0] truncate min-w-0" title={operatorRole}>
+                  {operatorRole.replace('Piket SPKT • ', '')}
+                </p>
               </div>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-[#6D8FAE] group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" />
+          <ChevronRight className="w-4 h-4 text-[#6D8FAE] group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
         </button>
 
         {/* Tombol Logout */}

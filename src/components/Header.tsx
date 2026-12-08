@@ -75,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-[#193A60] bg-[#0A1F38] text-cyan-200 hover:bg-[#102E50] transition-colors shrink-0 flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer"
+          className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-[#144365] bg-[#032A45] text-cyan-200 hover:bg-[#07385B] transition-colors shrink-0 flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer"
           title="Buka Menu Navigasi"
         >
           <Menu className="w-5 h-5 text-cyan-300" />
@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         {/* Real-time Clock (Desktop/Tablet) */}
-        <div className="hidden md:flex bg-[#0A1F38] border border-[#18395E] rounded-2xl px-3.5 py-1.5 items-center gap-2.5 shadow-inner">
+        <div className="hidden md:flex bg-[#032A45] border border-[#144365] rounded-2xl px-3.5 py-1.5 items-center gap-2.5 shadow-inner">
           <Clock className="w-4 h-4 text-cyan-400" />
           <div className="text-right">
             <div className="text-xs sm:text-sm font-bold text-white font-mono tracking-tight leading-none">
@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-amber-500/15 border-amber-400/45 text-amber-300 hover:bg-amber-500/25'
               : hasActiveAlarm
               ? 'bg-rose-500/20 border-rose-400/60 text-rose-300 hover:bg-rose-500/30 animate-pulse'
-              : 'bg-[#0A1F38] border-[#18395E] text-cyan-300 hover:bg-[#102E50] hover:border-cyan-400/40'
+              : 'bg-[#032A45] border-[#144365] text-cyan-300 hover:bg-[#07385B] hover:border-cyan-400/40'
           }`}
         >
           {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />}
@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
           className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border active:scale-95 cursor-pointer ${
             isUsbConnected
               ? 'bg-teal-500/15 text-teal-300 border-teal-400/50 hover:bg-teal-500/25 shadow-[0_0_14px_rgba(45,212,191,0.2)]'
-              : 'bg-[#0A1F38] hover:bg-[#102E50] text-[#A8C5E2] border-[#18395E] hover:border-cyan-400/40'
+              : 'bg-[#032A45] hover:bg-[#07385B] text-[#B8D4EE] border-[#144365] hover:border-cyan-400/40'
           }`}
           title={isUsbConnected ? 'Kabel USB ESP32 Terhubung & Siaga' : 'Klik untuk menyambungkan kabel USB ESP32'}
         >
@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={handleToggleFullscreen}
           title="Mode Layar Penuh"
-          className="hidden md:flex p-2.5 rounded-xl bg-[#0A1F38] border border-[#18395E] text-[#9AB8D6] hover:text-cyan-300 hover:bg-[#102E50] hover:border-cyan-400/40 transition-all cursor-pointer"
+          className="hidden md:flex p-2.5 rounded-xl bg-[#032A45] border border-[#144365] text-[#9AB8D6] hover:text-cyan-300 hover:bg-[#07385B] hover:border-cyan-400/40 transition-all cursor-pointer"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
         </button>

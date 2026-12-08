@@ -111,7 +111,7 @@ export const BankCard: React.FC<BankCardProps> = ({
 
   return (
     <div
-      className={`relative rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+      className={`relative h-full rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${
         isTriggered
           ? 'bg-gradient-to-br from-white via-rose-50 to-red-100 border-2 border-red-500 shadow-[0_14px_34px_rgba(220,38,38,0.28)]'
           : isOffline
@@ -131,17 +131,18 @@ export const BankCard: React.FC<BankCardProps> = ({
       )}
 
       {/* Main Content Area */}
-      <div className="p-4 sm:p-6">
-        {/* Baris Meta Atas: UID & Status & Aksi */}
-        <div className="flex items-center justify-between gap-1.5 mb-3 pb-2.5 border-b border-[#DCE8F6]">
-          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-            <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#0D2B4E] bg-gradient-to-r from-[#EAF3FD] to-[#DFF0FE] px-2 sm:px-2.5 py-0.5 rounded-lg border border-[#C5DCF2] shrink-0">
-              {deviceUid}
-            </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-500 truncate max-w-[90px] sm:max-w-none">
-              • {bank.code}
-            </span>
-          </div>
+      <div className="p-4 sm:p-5 lg:p-6 flex-1 flex flex-col justify-between">
+        <div>
+          {/* Baris Meta Atas: UID & Status & Aksi */}
+          <div className="flex items-center justify-between gap-1.5 mb-3 pb-2.5 border-b border-[#DCE8F6]">
+            <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#0D2B4E] bg-gradient-to-r from-[#EAF3FD] to-[#DFF0FE] px-2 sm:px-2.5 py-0.5 rounded-lg border border-[#C5DCF2] shrink-0">
+                {deviceUid}
+              </span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-500 truncate" title={bank.code}>
+                • {bank.code}
+              </span>
+            </div>
 
           {/* Status Indicator Pill & Action Buttons */}
           <div className="flex items-center gap-1 shrink-0">
@@ -241,29 +242,36 @@ export const BankCard: React.FC<BankCardProps> = ({
 
         {/* Detail Alamat & Kontak */}
         <div className="space-y-2.5 text-xs text-slate-600 pt-1">
-          <div className="flex items-start gap-2.5">
+          <div className="flex items-start gap-2.5 min-h-[2.5rem]">
             <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
             <span className="line-clamp-2 leading-relaxed">{bank.address}</span>
           </div>
 
           <div className="flex items-center gap-2.5">
             <Phone className="w-4 h-4 text-teal-600 shrink-0" />
-            <a
-              href={`tel:${bank.emergencyContact.split('/')[0].trim()}`}
-              className="font-mono font-bold text-teal-700 hover:text-cyan-700 hover:underline"
-              title="Klik untuk langsung memanggil kontak darurat"
-            >
-              {bank.emergencyContact}
-            </a>
+            {bank.emergencyContact && bank.emergencyContact.trim() !== '-' ? (
+              <a
+                href={`tel:${bank.emergencyContact.split('/')[0].trim()}`}
+                className="font-mono font-bold text-teal-700 hover:text-cyan-700 hover:underline truncate"
+                title="Klik untuk langsung memanggil kontak darurat"
+              >
+                {bank.emergencyContact}
+              </a>
+            ) : (
+              <span className="font-mono text-slate-400 italic">Kontak belum diisi</span>
+            )}
           </div>
 
-          <div className="flex items-center justify-between pt-2 border-t border-[#DCE8F6] text-[11px] text-slate-500">
-            <span className="flex items-center gap-1">
-              <UserCheck className="w-3.5 h-3.5 text-slate-400" />
-              Pimpinan: <strong className="text-[#0B223D]">{bank.branchManager}</strong>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#DCE8F6] text-[11px] text-slate-500">
+            <span className="flex items-center gap-1 min-w-0 truncate">
+              <UserCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="truncate">
+                Pimpinan: <strong className="text-[#0B223D]">{bank.branchManager}</strong>
+              </span>
             </span>
-            <span className="text-cyan-800 font-semibold">{bank.policeSector}</span>
+            <span className="text-cyan-800 font-semibold shrink-0">{bank.policeSector}</span>
           </div>
+        </div>
         </div>
 
         {/* Telemetry / Ping Bar */}
