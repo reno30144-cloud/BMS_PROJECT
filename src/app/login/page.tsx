@@ -146,34 +146,37 @@ export default function LoginPage() {
           priority
           className="object-cover object-center scale-[1.01]"
         />
-        {/* Efek kabur sisi kiri & kanan dengan warna Midnight Navy (#071320) seragam dengan Boot Splash */}
+        {/* Efek kabur tipis & pudar hanya sedikit di bagian pinggir kiri & kanan (#071320) */}
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-md bg-[#071320]/70"
+          className="hidden lg:block absolute inset-0 backdrop-blur-sm bg-[#071320]/30"
           style={{
-            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0) 60%)',
-            maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0) 60%)',
+            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 11%, rgba(0,0,0,0) 24%)',
+            maskImage: 'linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 11%, rgba(0,0,0,0) 24%)',
           }}
         />
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-md bg-[#071320]/65"
+          className="hidden lg:block absolute inset-0 backdrop-blur-sm bg-[#071320]/25"
           style={{
-            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0) 52%)',
-            maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 26%, rgba(0,0,0,0) 52%)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 9%, rgba(0,0,0,0) 20%)',
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 9%, rgba(0,0,0,0) 20%)',
           }}
         />
-        {/* Pendar aksen lembut kiri (amber) & kanan (biru) selaras dengan halaman splash (#071320) */}
-        <div className="hidden lg:block absolute top-1/3 left-16 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="hidden lg:block absolute bottom-1/4 right-16 w-80 h-80 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* Efek kabur Midnight Navy (#071320) untuk layar HP/Tablet */}
-        <div className="lg:hidden absolute inset-0 backdrop-blur-[5px] bg-[#071320]/65" />
+        {/* Vignette tipis khusus pinggir layar HP/Tablet */}
+        <div
+          className="lg:hidden absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(7,19,32,0.38) 0%, rgba(7,19,32,0.06) 24%, rgba(7,19,32,0.06) 76%, rgba(7,19,32,0.35) 100%)',
+          }}
+        />
 
-        {/* Gradasi vignette samping kiri & kanan (#071320) agar menyatu mulus sementara gedung tengah tetap jelas */}
+        {/* Gradasi pudar tipis hanya di tepi paling pinggir kiri & kanan (#071320) */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to right, rgba(7,19,32,0.88) 0%, rgba(7,19,32,0.52) 30%, rgba(7,19,32,0.08) 52%, rgba(7,19,32,0.38) 76%, rgba(7,19,32,0.82) 100%)',
+              'linear-gradient(to right, rgba(7,19,32,0.42) 0%, rgba(7,19,32,0.14) 12%, rgba(7,19,32,0) 24%, rgba(7,19,32,0) 80%, rgba(7,19,32,0.12) 91%, rgba(7,19,32,0.36) 100%)',
           }}
         />
       </div>
