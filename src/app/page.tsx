@@ -708,8 +708,8 @@ export default function DashboardPage() {
         />
 
         {/* Content View */}
-        <main className="flex-1 overflow-y-auto p-2.5 sm:p-5 lg:p-8 pb-24 lg:pb-8">
-          <div className="max-w-7xl mx-auto">
+        <main className={`flex-1 overflow-y-auto ${activeTab === 'map' ? 'p-2 sm:p-4 lg:p-5 pb-20 lg:pb-5' : 'p-2.5 sm:p-5 lg:p-8 pb-24 lg:pb-8'}`}>
+          <div className={activeTab === 'map' ? 'w-full max-w-none mx-auto' : 'max-w-7xl mx-auto'}>
             {/* Tab: Ruang Pantau */}
             {activeTab === 'monitoring' && (
               <div key="monitoring" className="animate-view-transition">
@@ -938,31 +938,31 @@ export default function DashboardPage() {
 
             {/* Tab: Peta GIS Radar */}
             {activeTab === 'map' && (
-              <div key="map" className="space-y-6 animate-view-transition">
-                {/* Header & Filter Peta */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-br from-[#0B213B] to-[#071527] p-6 rounded-3xl border border-[#18385E] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
+              <div key="map" className="space-y-3.5 animate-view-transition">
+                {/* Header & Filter Peta Ringkas agar Ruang Peta Maksimal */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-br from-[#0B213B] to-[#071527] px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border border-[#18385E] shadow-[0_14px_36px_rgba(0,0,0,0.45)]">
                   <div>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.2)] shrink-0">
-                        <MapIcon className="w-5 h-5 text-cyan-300" />
+                      <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.2)] shrink-0">
+                        <MapIcon className="w-4 h-4 text-cyan-300" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-white">Peta GIS Radar & Sebaran Bank Mitra</h3>
-                        <p className="text-xs text-[#85A6C7]">
+                        <h3 className="text-base sm:text-lg font-bold text-white leading-tight">Peta GIS Radar & Sebaran Bank Mitra</h3>
+                        <p className="text-[11px] sm:text-xs text-[#85A6C7]">
                           Monitoring geospasial titik lokasi teller bank dan rute armada respon cepat Polresta Bandar Lampung
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {/* Filter Status Bank di Peta */}
-                    <div className="flex items-center gap-1.5 p-1 bg-[#061324] rounded-full border border-[#17365B]">
+                    <div className="flex items-center gap-1 p-1 bg-[#061324] rounded-full border border-[#17365B]">
                       {(['ALL', 'TRIGGERED', 'STANDBY', 'OFFLINE'] as const).map((filter) => (
                         <button
                           key={filter}
                           onClick={() => setSelectedFilter(filter)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                          className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
                             selectedFilter === filter
                               ? 'bg-[#103459] text-cyan-200 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.2)] font-bold'
                               : 'text-[#7F9FBF] hover:text-white'
@@ -981,9 +981,10 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Komponen Peta GIS Interaktif */}
-                <div className="relative z-0 isolate bg-[#07172B] rounded-3xl border border-[#18385E] p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
+                {/* Komponen Peta GIS Interaktif (Diperbesar Lebar & Tinggi) */}
+                <div className="relative z-0 isolate bg-[#07172B] rounded-3xl border border-[#18385E] p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
                   <MapWrapper 
+                    height="clamp(650px, calc(100dvh - 185px), 980px)"
                     banks={filteredDevices.map((device) => ({
                       id: device.id,
                       name: device.bank?.name || 'Bank Tidak Diketahui',

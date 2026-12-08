@@ -23,7 +23,7 @@ const DynamicMapDashboard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="relative w-full h-[560px] rounded-2xl overflow-hidden border border-[#18385E] bg-[#051224] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
+      <div className="relative w-full h-[78vh] min-h-[640px] rounded-2xl overflow-hidden border border-[#18385E] bg-[#051224] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
         {/* Radar Pulse Effect */}
         <div className="relative flex items-center justify-center mb-5">
           <div className="w-16 h-16 rounded-full border border-cyan-400/30 animate-ping absolute" />

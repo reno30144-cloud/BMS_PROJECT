@@ -214,6 +214,27 @@ const AutoRouteController: React.FC<{
   const map = useMap();
 
   useEffect(() => {
+    const container = map.getContainer();
+    const refreshSize = () => {
+      try {
+        map.invalidateSize({ animate: false });
+      } catch {}
+    };
+
+    const timer = setTimeout(refreshSize, 120);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && container) {
+      observer = new ResizeObserver(refreshSize);
+      observer.observe(container);
+    }
+
+    return () => {
+      clearTimeout(timer);
+      if (observer) observer.disconnect();
+    };
+  }, [map]);
+
+  useEffect(() => {
     if (targetBank) {
       // Fokuskan kamera dan sesuaikan batas (fitBounds) agar Mako Polresta & Bank sasaran tampak sekaligus
       const bounds = L.latLngBounds([hqPosition, targetBank.position]);
@@ -239,7 +260,7 @@ interface MapDashboardProps {
 export const MapDashboard: React.FC<MapDashboardProps> = ({
   banks = DUMMY_BANKS,
   policeStations = INITIAL_POLSEKS,
-  height = '580px',
+  height = 'clamp(640px, 78vh, 940px)',
   className = '',
 }) => {
   const mapCenter = POLRESTA_HQ_POSITION;
