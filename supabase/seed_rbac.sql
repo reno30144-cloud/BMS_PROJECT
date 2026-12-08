@@ -182,37 +182,17 @@ select public.seed_bems_user(
   'Polsek Tanjung Karang Timur'
 );
 
--- 3. Polsek Kedaton
+-- 3. Polsek Labuhan Ratu
 select public.seed_bems_user(
-  'polsek.kedaton@polresta.id',
+  'polsek.labuhanratu@polresta.id',
   'Polresta123!',
-  'Piket Polsek Kedaton',
+  'Piket Polsek Labuhan Ratu',
   'polsek',
-  'polsek-kdt',
-  'Polsek Kedaton'
+  'polsek-labuhanratu',
+  'Polsek Labuhan Ratu'
 );
 
--- 4. Polsek Teluk Betung Selatan
-select public.seed_bems_user(
-  'polsek.tbs@polresta.id',
-  'Polresta123!',
-  'Piket Polsek Teluk Betung Selatan',
-  'polsek',
-  'polsek-tbs',
-  'Polsek Teluk Betung Selatan'
-);
-
--- 5. Polsek Teluk Betung Utara
-select public.seed_bems_user(
-  'polsek.tbu@polresta.id',
-  'Polresta123!',
-  'Piket Polsek Teluk Betung Utara',
-  'polsek',
-  'polsek-tbu',
-  'Polsek Teluk Betung Utara'
-);
-
--- 6. Polsek Sukarame
+-- 4. Polsek Sukarame
 select public.seed_bems_user(
   'polsek.sukarame@polresta.id',
   'Polresta123!',
@@ -222,7 +202,47 @@ select public.seed_bems_user(
   'Polsek Sukarame'
 );
 
--- 7. Polsek Kemiling
+-- 5. Polsek Panjang
+select public.seed_bems_user(
+  'polsek.panjang@polresta.id',
+  'Polresta123!',
+  'Piket Polsek Panjang',
+  'polsek',
+  'polsek-panjang',
+  'Polsek Panjang'
+);
+
+-- 6. Polsek Teluk Betung Utara
+select public.seed_bems_user(
+  'polsek.tbu@polresta.id',
+  'Polresta123!',
+  'Piket Polsek Teluk Betung Utara',
+  'polsek',
+  'polsek-tbu',
+  'Polsek Teluk Betung Utara'
+);
+
+-- 7. Polsek Bumi Waras
+select public.seed_bems_user(
+  'polsek.bumiwaras@polresta.id',
+  'Polresta123!',
+  'Piket Polsek Bumi Waras',
+  'polsek',
+  'polsek-bumiwaras',
+  'Polsek Bumi Waras'
+);
+
+-- 8. Polsek Teluk Betung Timur
+select public.seed_bems_user(
+  'polsek.tbt@polresta.id',
+  'Polresta123!',
+  'Piket Polsek Teluk Betung Timur',
+  'polsek',
+  'polsek-tbt',
+  'Polsek Teluk Betung Timur'
+);
+
+-- 9. Polsek Kemiling
 select public.seed_bems_user(
   'polsek.kemiling@polresta.id',
   'Polresta123!',
@@ -232,14 +252,24 @@ select public.seed_bems_user(
   'Polsek Kemiling'
 );
 
--- 8. Polsek Panjang
+-- 10. Polsek Tanjung Senang
 select public.seed_bems_user(
-  'polsek.panjang@polresta.id',
+  'polsek.tanjungsenang@polresta.id',
   'Polresta123!',
-  'Piket Polsek Panjang',
+  'Piket Polsek Tanjung Senang',
   'polsek',
-  'polsek-panjang',
-  'Polsek Panjang'
+  'polsek-tanjungsenang',
+  'Polsek Tanjung Senang'
+);
+
+-- 11. KSKP Panjang
+select public.seed_bems_user(
+  'kskp.panjang@polresta.id',
+  'Polresta123!',
+  'Piket KSKP Panjang',
+  'polsek',
+  'kskp-panjang',
+  'KSKP Panjang'
 );
 
 -- ==============================================================================
@@ -258,8 +288,8 @@ begin
   v_polsek_id := new.raw_user_meta_data->>'polsek_id';
   v_polsek_name := new.raw_user_meta_data->>'polsek_name';
 
-  -- Jika email diawali dengan polsek., otomatis assign role 'polsek'
-  if new.email like 'polsek.%' then
+  -- Jika email diawali dengan polsek. atau kskp., otomatis assign role 'polsek'
+  if new.email like 'polsek.%' or new.email like 'kskp.%' then
     v_role := 'polsek';
   end if;
 

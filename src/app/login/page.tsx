@@ -29,10 +29,12 @@ export default function LoginPage() {
 
     try {
       let isSuccess = false;
-      let resolvedProfile: { name: string; role: string; polsekId?: string | null } = {
+      let resolvedProfile: { email: string; name: string; role: string; polsekId?: string | null; polsekName?: string | null } = {
+        email: email.trim().toLowerCase() || 'admin@polresta.id',
         name: 'Admin Command Center SPKT',
         role: 'admin',
         polsekId: null,
+        polsekName: null,
       };
 
       // 1. Coba Otentikasi Cloud Supabase jika tersedia
@@ -74,9 +76,11 @@ export default function LoginPage() {
           // Set cookie sesi lokal agar middleware Next.js mengizinkan akses ke dashboard
           setAuthCookie(`bems-local-token-${matchedSeed.role}-${Date.now()}`);
           resolvedProfile = {
+            email: matchedSeed.email,
             name: matchedSeed.fullName || matchedSeed.name,
             role: matchedSeed.role,
             polsekId: matchedSeed.polsekId || null,
+            polsekName: matchedSeed.polsekName || null,
           };
         } else {
           setErrorMessage('Email atau kata sandi salah. Silakan periksa kembali kredensial Anda.');
@@ -88,12 +92,18 @@ export default function LoginPage() {
 
       // 3. Simpan data profil ke LocalStorage untuk UI Dashboard
       if (typeof window !== 'undefined') {
+        localStorage.setItem('bems_operator_email', resolvedProfile.email);
         localStorage.setItem('bems_operator_name', resolvedProfile.name);
         localStorage.setItem('bems_operator_role', resolvedProfile.role);
         if (resolvedProfile.polsekId) {
           localStorage.setItem('bems_operator_polsek_id', resolvedProfile.polsekId);
         } else {
           localStorage.removeItem('bems_operator_polsek_id');
+        }
+        if (resolvedProfile.polsekName) {
+          localStorage.setItem('bems_operator_polsek_name', resolvedProfile.polsekName);
+        } else {
+          localStorage.removeItem('bems_operator_polsek_name');
         }
       }
 
@@ -157,12 +167,12 @@ export default function LoginPage() {
 
       {/* Main Card Container */}
       <div
-        className={`w-full max-w-md relative z-10 transition-all duration-500 animate-card-entrance ${
+        className={`w-full max-w-lg relative z-10 transition-all duration-500 animate-card-entrance ${
           isShaking ? 'animate-shake-soft' : ''
         }`}
       >
         <div
-          className={`bg-[#102A43]/95 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-black/80 transition-all duration-500 ${
+          className={`bg-[#102A43]/95 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-9 shadow-2xl shadow-black/80 transition-all duration-500 ${
             isAuthorized ? 'border-emerald-500/40 shadow-emerald-950/40' : ''
           }`}
         >
@@ -321,9 +331,9 @@ export default function LoginPage() {
 
                 {/* Pilihan Cepat Akun Seeding Database (RBAC: Admin vs Polsek) */}
                 <div className="pt-1">
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5 text-amber-400" />
+                      <Shield className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       Pilih Akun Cepat (Uji Coba RBAC):
                     </span>
                     <span className="text-[10px] text-amber-300 font-mono">Default: Polresta123!</span>
@@ -340,9 +350,9 @@ export default function LoginPage() {
                             setEmail(acc.email);
                             setPassword('Polresta123!');
                           }}
-                          className={`text-[10px] font-medium px-2 py-1 rounded-lg border transition-all cursor-pointer ${
+                          className={`text-[10px] font-medium px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer active:scale-95 ${
                             isSelected
-                              ? 'bg-amber-500 text-slate-950 font-bold border-amber-300 shadow-xs scale-105'
+                              ? 'bg-amber-500 text-slate-950 font-bold border-amber-300 shadow-xs scale-[1.03]'
                               : isAdmin
                               ? 'bg-amber-500/15 text-amber-300 border-amber-400/30 hover:bg-amber-500/25'
                               : 'bg-white/10 text-blue-200 border-white/10 hover:bg-white/15'

@@ -72,13 +72,19 @@ export default function DashboardPage() {
   // Ambil email, data user, dan hak akses RBAC dari Supabase Auth & LocalStorage
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      const savedEmail = localStorage.getItem('bems_operator_email');
       const savedName = localStorage.getItem('bems_operator_name');
       const savedRole = localStorage.getItem('bems_operator_role');
+      const savedPolsekId = localStorage.getItem('bems_operator_polsek_id');
+      const savedPolsekName = localStorage.getItem('bems_operator_polsek_name');
       if (savedName && !savedName.toLowerCase().includes('bripka') && !savedName.toLowerCase().includes('dimas')) {
         setOperatorUser((prev) => ({
           ...prev,
+          email: savedEmail || prev.email,
           name: savedName,
           role: savedRole === 'polsek' ? 'polsek' : 'admin',
+          polsekId: savedPolsekId || undefined,
+          polsekName: savedPolsekName || undefined,
         }));
       }
     }

@@ -41,31 +41,13 @@ export const POLSEK_ACCOUNTS: SeedAccount[] = [
     polsekName: 'Polsek Tanjung Karang Timur',
   },
   {
-    email: 'polsek.kedaton@polresta.id',
-    fullName: 'Piket Polsek Kedaton',
-    name: 'Piket Polsek Kedaton',
+    email: 'polsek.labuhanratu@polresta.id',
+    fullName: 'Piket Polsek Labuhan Ratu',
+    name: 'Piket Polsek Labuhan Ratu',
     role: 'polsek',
     password: 'Polresta123!',
-    polsekId: 'polsek-kdt',
-    polsekName: 'Polsek Kedaton',
-  },
-  {
-    email: 'polsek.tbs@polresta.id',
-    fullName: 'Piket Polsek Teluk Betung Selatan',
-    name: 'Piket Polsek Teluk Betung Selatan',
-    role: 'polsek',
-    password: 'Polresta123!',
-    polsekId: 'polsek-tbs',
-    polsekName: 'Polsek Teluk Betung Selatan',
-  },
-  {
-    email: 'polsek.tbu@polresta.id',
-    fullName: 'Piket Polsek Teluk Betung Utara',
-    name: 'Piket Polsek Teluk Betung Utara',
-    role: 'polsek',
-    password: 'Polresta123!',
-    polsekId: 'polsek-tbu',
-    polsekName: 'Polsek Teluk Betung Utara',
+    polsekId: 'polsek-labuhanratu',
+    polsekName: 'Polsek Labuhan Ratu',
   },
   {
     email: 'polsek.sukarame@polresta.id',
@@ -77,6 +59,42 @@ export const POLSEK_ACCOUNTS: SeedAccount[] = [
     polsekName: 'Polsek Sukarame',
   },
   {
+    email: 'polsek.panjang@polresta.id',
+    fullName: 'Piket Polsek Panjang',
+    name: 'Piket Polsek Panjang',
+    role: 'polsek',
+    password: 'Polresta123!',
+    polsekId: 'polsek-panjang',
+    polsekName: 'Polsek Panjang',
+  },
+  {
+    email: 'polsek.tbu@polresta.id',
+    fullName: 'Piket Polsek Teluk Betung Utara',
+    name: 'Piket Polsek Teluk Betung Utara',
+    role: 'polsek',
+    password: 'Polresta123!',
+    polsekId: 'polsek-tbu',
+    polsekName: 'Polsek Teluk Betung Utara',
+  },
+  {
+    email: 'polsek.bumiwaras@polresta.id',
+    fullName: 'Piket Polsek Bumi Waras',
+    name: 'Piket Polsek Bumi Waras',
+    role: 'polsek',
+    password: 'Polresta123!',
+    polsekId: 'polsek-bumiwaras',
+    polsekName: 'Polsek Bumi Waras',
+  },
+  {
+    email: 'polsek.tbt@polresta.id',
+    fullName: 'Piket Polsek Teluk Betung Timur',
+    name: 'Piket Polsek Teluk Betung Timur',
+    role: 'polsek',
+    password: 'Polresta123!',
+    polsekId: 'polsek-tbt',
+    polsekName: 'Polsek Teluk Betung Timur',
+  },
+  {
     email: 'polsek.kemiling@polresta.id',
     fullName: 'Piket Polsek Kemiling',
     name: 'Piket Polsek Kemiling',
@@ -86,13 +104,22 @@ export const POLSEK_ACCOUNTS: SeedAccount[] = [
     polsekName: 'Polsek Kemiling',
   },
   {
-    email: 'polsek.panjang@polresta.id',
-    fullName: 'Piket Polsek Panjang',
-    name: 'Piket Polsek Panjang',
+    email: 'polsek.tanjungsenang@polresta.id',
+    fullName: 'Piket Polsek Tanjung Senang',
+    name: 'Piket Polsek Tanjung Senang',
     role: 'polsek',
     password: 'Polresta123!',
-    polsekId: 'polsek-panjang',
-    polsekName: 'Polsek Panjang',
+    polsekId: 'polsek-tanjungsenang',
+    polsekName: 'Polsek Tanjung Senang',
+  },
+  {
+    email: 'kskp.panjang@polresta.id',
+    fullName: 'Piket KSKP Panjang',
+    name: 'Piket KSKP Panjang',
+    role: 'polsek',
+    password: 'Polresta123!',
+    polsekId: 'kskp-panjang',
+    polsekName: 'KSKP Panjang',
   },
 ];
 
@@ -151,10 +178,11 @@ export function resolveUserProfile(user: any, profileRecord?: any): UserProfile 
   }
 
   // 3. Fallback deteksi cerdas berdasarkan email
-  if (email.startsWith('polsek.')) {
-    const slug = email.split('@')[0].replace('polsek.', '');
+  if (email.startsWith('polsek.') || email.startsWith('kskp.')) {
+    const slug = email.split('@')[0].replace(/^(polsek|kskp)\./, '');
     const matched = POLSEK_ACCOUNTS.find(
       (p) =>
+        p.email.toLowerCase() === email ||
         p.polsekId?.toLowerCase().includes(slug) ||
         p.email.toLowerCase().includes(slug) ||
         p.polsekName?.toLowerCase().includes(slug)
@@ -206,7 +234,11 @@ export async function verifyAdminRequest(req: Request): Promise<{ allowed: boole
     try {
       const { data: { user } } = await supabaseAdmin.auth.getUser(token);
       if (user) {
-        if (user.user_metadata?.role === 'polsek' || user.email?.toLowerCase().startsWith('polsek.')) {
+        if (
+          user.user_metadata?.role === 'polsek' ||
+          user.email?.toLowerCase().startsWith('polsek.') ||
+          user.email?.toLowerCase().startsWith('kskp.')
+        ) {
           return {
             allowed: false,
             message: 'Akses Ditolak: Akun Polsek tidak memiliki otoritas untuk menghapus data. Hubungi Admin SPKT.',
