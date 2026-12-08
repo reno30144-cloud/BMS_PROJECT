@@ -4,13 +4,16 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import {
+  ShieldCheck,
   Mail,
   Lock,
   Eye,
   EyeOff,
   AlertCircle,
+  ArrowRight,
   Loader2,
-  X,
+  Radio,
+  CheckCircle2,
 } from 'lucide-react';
 import { supabase, setAuthCookie } from '@/lib/supabase';
 
@@ -21,27 +24,37 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
-  const [modalMode, setModalMode] = useState<'forgot' | 'signup' | null>(null);
+  const [isShaking, setIsShaking] = useState(false);
+
+  // Transisi Otorisasi Komando setelah login berhasil
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [authProgress, setAuthProgress] = useState(0);
+  const [isTransitioningOut, setIsTransitioningOut] = useState(false);
+
+  const triggerShake = () => {
+    setIsShaking(true);
+    setTimeout(() => setIsShaking(false), 500);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
-    setInfoMessage(null);
 
     const trimmedId = identifier.trim();
     if (!trimmedId) {
-      setErrorMessage('Please enter your email address or username.');
+      setErrorMessage('Email atau username operator wajib diisi.');
+      triggerShake();
       return;
     }
     if (!password) {
-      setErrorMessage('Please enter your password.');
+      setErrorMessage('Kata sandi wajib diisi.');
+      triggerShake();
       return;
     }
     if (password.length < 6) {
-      setErrorMessage('Password must be at least 6 characters.');
+      setErrorMessage('Kata sandi minimal 6 karakter.');
+      triggerShake();
       return;
     }
 
@@ -62,8 +75,9 @@ export default function LoginPage() {
 
       if (!res.ok || !result?.success || !result?.session) {
         setErrorMessage(
-          result?.message || 'Invalid email or password. Please check your credentials.'
+          result?.message || 'Email atau kata sandi salah. Silakan periksa kembali kredensial Anda.'
         );
+        triggerShake();
         setIsLoading(false);
         return;
       }
@@ -95,46 +109,40 @@ export default function LoginPage() {
         });
       }
 
-      router.push('/');
-      router.refresh();
+      setIsAuthorized(true);
+      setIsLoading(false);
+
+      const startTime = Date.now();
+      const authDuration = 750;
+      const progressTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const currentProgress = Math.min(100, Math.round((elapsed / authDuration) * 100));
+        setAuthProgress(currentProgress);
+
+        if (currentProgress >= 100) {
+          clearInterval(progressTimer);
+          setTimeout(() => {
+            setIsTransitioningOut(true);
+            setTimeout(() => {
+              router.push('/');
+              router.refresh();
+            }, 300);
+          }, 120);
+        }
+      }, 25);
     } catch {
-      setErrorMessage('Unable to connect to authentication server. Please try again.');
+      setErrorMessage('Gagal terhubung ke server autentikasi. Periksa koneksi jaringan Anda.');
+      triggerShake();
       setIsLoading(false);
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setErrorMessage(null);
-    setInfoMessage(null);
-
-    if (!supabase) {
-      setErrorMessage('Google authentication is not configured on this server.');
-      return;
-    }
-
-    setIsGoogleLoading(true);
-    try {
-      const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: `${window.location.origin}/`,
-        },
-      });
-
-      if (error || !data?.url) {
-        setErrorMessage(
-          error?.message || 'Google login is currently unavailable. Please log in with your email and password.'
-        );
-        setIsGoogleLoading(false);
-      }
-    } catch {
-      setErrorMessage('Failed to start Google sign-in. Please use email and password.');
-      setIsGoogleLoading(false);
-    }
-  };
-
   return (
-    <div className="min-h-[100dvh] w-full relative overflow-hidden bg-[#071320] font-sans select-none flex flex-col">
+    <div
+      className={`min-h-[100dvh] w-full relative overflow-hidden bg-[#071320] font-sans select-none flex flex-col transition-all duration-500 ease-out ${
+        isTransitioningOut ? 'opacity-0 scale-105 blur-sm' : 'opacity-100 scale-100'
+      }`}
+    >
       {/* =====================================================================
           FULL-BLEED POLRESTA BANDAR LAMPUNG BUILDING BACKGROUND
          ===================================================================== */}
@@ -150,15 +158,19 @@ export default function LoginPage() {
         <div
           className="hidden lg:block absolute inset-0 backdrop-blur-[6px] bg-[#071320]/50"
           style={{
-            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
-            maskImage: 'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
+            maskImage:
+              'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
           }}
         />
         <div
           className="hidden lg:block absolute inset-0 backdrop-blur-[5px] bg-[#071320]/40"
           style={{
-            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
-            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
+            WebkitMaskImage:
+              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
+            maskImage:
+              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
           }}
         />
 
@@ -185,9 +197,9 @@ export default function LoginPage() {
           TWO-COLUMN RESPONSIVE CONTENT AREA
          ===================================================================== */}
       <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-5 py-6 sm:px-10 sm:py-10 lg:px-14 lg:py-10 flex flex-col lg:grid lg:grid-cols-12 lg:items-center gap-8 lg:gap-10">
-        {/* SISI KIRI: Brand Serif di Pojok Kiri Atas & Headline 2 Baris */}
+        {/* SISI KIRI: Logo Polri + Brand & Headline BMS */}
         <section className="lg:col-span-6 xl:col-span-7 flex flex-col justify-between lg:h-full lg:py-4">
-          {/* Pojok Kiri Atas: Logo Polri + BEMS Polresta & Polisi Bersama Masyarakat */}
+          {/* Pojok Kiri Atas: Logo Polri + BEMS Polresta Bandar Lampung & Polisi Bersama Masyarakat */}
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 shrink-0 flex items-center justify-center">
               <Image
@@ -196,14 +208,14 @@ export default function LoginPage() {
                 width={96}
                 height={96}
                 priority
-                className="w-full h-full object-contain filter drop-shadow-[0_3px_10px_rgba(25,22,20,0.5)]"
+                className="w-full h-full object-contain filter drop-shadow-[0_3px_10px_rgba(7,19,32,0.65)]"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl lg:text-[30px] xl:text-[34px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(25,22,20,0.5)]">
+              <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl lg:text-[30px] xl:text-[34px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(7,19,32,0.65)]">
                 BEMS Polresta Bandar Lampung
               </span>
-              <span className="text-xs sm:text-sm lg:text-base font-medium italic text-[#FFFFFF]/95 tracking-wide mt-0.5 drop-shadow-[0_1px_6px_rgba(25,22,20,0.5)]">
+              <span className="text-xs sm:text-sm lg:text-base font-medium italic text-[#FFFFFF]/95 tracking-wide mt-0.5 drop-shadow-[0_1px_6px_rgba(7,19,32,0.65)]">
                 Polisi Bersama Masyarakat
               </span>
             </div>
@@ -211,11 +223,11 @@ export default function LoginPage() {
 
           {/* Tengah-Kiri: Headline 2 Baris tentang BMS + Sub-headline */}
           <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-24 max-w-xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold text-[#FFFFFF] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(25,22,20,0.45)]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold text-[#FFFFFF] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(7,19,32,0.65)]">
               <span className="block">Bank Emergency</span>
               <span className="block">Monitoring System</span>
             </h1>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFFFFF]/95 font-normal leading-relaxed drop-shadow-[0_1px_6px_rgba(25,22,20,0.45)]">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFFFFF]/95 font-normal leading-relaxed drop-shadow-[0_1px_6px_rgba(7,19,32,0.65)]">
               Sistem pemantauan tombol darurat perbankan terintegrasi langsung dengan Ruang Komando SPKT Polresta Bandar Lampung.
             </p>
           </div>
@@ -223,220 +235,211 @@ export default function LoginPage() {
           <div className="hidden lg:block" />
         </section>
 
-        {/* SISI KANAN: Floating Warm Cream Login Card */}
+        {/* SISI KANAN: Kartu Login Navy & Amber (Tanpa Daftar Nama Polsek) */}
         <section className="lg:col-span-6 xl:col-span-5 flex items-center justify-center lg:justify-end">
-          <div className="w-full max-w-[440px] sm:max-w-[470px] bg-[#FAF3EB] rounded-[24px] shadow-[0_22px_55px_rgba(45,41,38,0.22)] px-6 py-8 sm:px-10 sm:py-11 lg:px-11 lg:py-12">
-            {/* Title Centered */}
-            <h2 className="text-xl sm:text-[26px] font-medium text-[#2D2926] text-center tracking-tight mb-7 sm:mb-8">
-              Log in to your account
-            </h2>
-
-            {/* Error Alert */}
-            {errorMessage && (
-              <div
-                role="alert"
-                className="mb-5 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2"
-              >
-                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{errorMessage}</span>
-              </div>
-            )}
-
-            {/* Info Alert */}
-            {infoMessage && (
-              <div className="mb-5 p-3 rounded-lg bg-[#569E1E]/10 border border-[#569E1E]/30 text-[#2D2926] text-xs leading-relaxed">
-                {infoMessage}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-              {/* Email Address Field */}
-              <div>
-                <label
-                  htmlFor="warm-login-email"
-                  className="block text-xs font-medium text-[#2D2926] mb-1.5"
-                >
-                  Email address
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                    <Mail className="w-4 h-4 text-[#2D2926]" strokeWidth={1.5} />
-                  </div>
-                  <input
-                    id="warm-login-email"
-                    type="text"
-                    inputMode="email"
-                    required
-                    autoComplete="username"
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="Enter your email"
-                    className="w-full h-11 sm:h-12 pl-10 pr-4 bg-[#FFFFFF] border border-[#E6DFD6] rounded-lg text-sm text-[#2D2926] placeholder-[#8C8580] focus:outline-none focus:border-[#569E1E] focus:ring-1 focus:ring-[#569E1E] transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Password Field */}
-              <div>
-                <label
-                  htmlFor="warm-login-password"
-                  className="block text-xs font-medium text-[#2D2926] mb-1.5"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                    <Lock className="w-4 h-4 text-[#2D2926]" strokeWidth={1.5} />
-                  </div>
-                  <input
-                    id="warm-login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full h-11 sm:h-12 pl-10 pr-11 bg-[#FFFFFF] border border-[#E6DFD6] rounded-lg text-sm text-[#2D2926] placeholder-[#8C8580] focus:outline-none focus:border-[#569E1E] focus:ring-1 focus:ring-[#569E1E] transition-colors"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#2D2926]/70 hover:text-[#2D2926] transition-colors cursor-pointer"
-                  >
-                    {showPassword ? (
-                      <Eye className="w-4 h-4" strokeWidth={1.5} />
-                    ) : (
-                      <EyeOff className="w-4 h-4" strokeWidth={1.5} />
-                    )}
-                  </button>
-                </div>
-
-                {/* Forgot your password? Right-aligned */}
-                <div className="flex justify-end mt-2">
-                  <button
-                    type="button"
-                    onClick={() => setModalMode('forgot')}
-                    className="text-xs font-medium text-[#2D2926] hover:text-[#569E1E] transition-colors cursor-pointer"
-                  >
-                    Forgot your password?
-                  </button>
-                </div>
-              </div>
-
-              {/* Primary Log in Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full h-11 sm:h-12 mt-2 bg-[#569E1E] hover:bg-[#468317] active:bg-[#3B7013] text-[#FFFFFF] text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#FFFFFF]" />
-                    <span>Logging in...</span>
-                  </>
-                ) : (
-                  <span>Log in</span>
-                )}
-              </button>
-            </form>
-
-            {/* Thin Divider with 'or' */}
-            <div className="relative my-5 sm:my-6 flex items-center">
-              <div className="flex-1 border-t border-[#DED6CC]" />
-              <span className="px-3 text-xs text-[#8C8580]">or</span>
-              <div className="flex-1 border-t border-[#DED6CC]" />
-            </div>
-
-            {/* Continue with Google Button */}
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={isGoogleLoading}
-              className="w-full h-11 sm:h-12 bg-[#FFFFFF] hover:bg-stone-50 border border-[#E6DFD6] rounded-lg text-sm font-medium text-[#2D2926] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-65 cursor-pointer"
+          <div
+            className={`w-full max-w-[440px] sm:max-w-[460px] transition-all duration-500 animate-card-entrance ${
+              isShaking ? 'animate-shake-soft' : ''
+            }`}
+          >
+            <div
+              className={`bg-[#102A43]/95 backdrop-blur-xl border border-white/10 rounded-3xl p-7 sm:p-9 lg:p-10 shadow-2xl shadow-black/80 transition-all duration-500 ${
+                isAuthorized ? 'border-emerald-500/40 shadow-emerald-950/40' : ''
+              }`}
             >
-              {isGoogleLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#2D2926]" />
-              ) : (
-                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-                  />
-                </svg>
-              )}
-              <span>Continue with Google</span>
-            </button>
+              {isAuthorized ? (
+                /* Transisi Otorisasi Komando */
+                <div className="flex flex-col items-center text-center py-4 animate-clearance-pop">
+                  <div className="relative w-24 h-24 mb-6 flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full border-2 border-emerald-400/40 animate-ping-slow" />
+                    <div className="absolute -inset-4 rounded-full bg-emerald-500/15 blur-2xl animate-pulse" />
+                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-900/40 border border-emerald-400/60 flex items-center justify-center shadow-xl shadow-emerald-500/25">
+                      <ShieldCheck className="w-10 h-10 text-emerald-400" />
+                    </div>
+                  </div>
 
-            {/* Bottom Footer Text */}
-            <p className="mt-6 sm:mt-7 text-center text-xs text-[#2D2926]">
-              Don&apos;t have an account?{' '}
-              <button
-                type="button"
-                onClick={() => setModalMode('signup')}
-                className="font-medium text-[#569E1E] hover:text-[#468317] hover:underline transition-colors cursor-pointer"
-              >
-                Sign in
-              </button>
-            </p>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-bold tracking-wider uppercase mb-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>AKSES DITERIMA • SPKT</span>
+                  </div>
+
+                  <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mb-1">
+                    OTORISASI KOMANDO
+                  </h2>
+                  <p className="text-xs text-blue-200/80 mb-6 font-mono truncate max-w-xs">
+                    {identifier.trim()}
+                  </p>
+
+                  <div className="w-full bg-[#0B1F33]/90 rounded-2xl p-4 border border-white/10 shadow-inner">
+                    <div className="flex justify-between items-center text-xs font-mono mb-2.5">
+                      <span className="text-emerald-400 flex items-center gap-2 font-medium">
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
+                        <span>Membuka Ruang Komando BEMS...</span>
+                      </span>
+                      <span className="font-bold text-white">{authProgress}%</span>
+                    </div>
+
+                    <div className="w-full bg-slate-900/90 rounded-full h-2.5 p-0.5 border border-white/10 overflow-hidden relative">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-all duration-75 ease-out relative"
+                        style={{ width: `${authProgress}%` }}
+                      >
+                        <div className="absolute right-0 top-0 bottom-0 w-2 bg-white rounded-full shadow-[0_0_8px_#ffffff]" />
+                      </div>
+                    </div>
+
+                    <p className="text-[10px] text-slate-400 mt-3 font-mono text-center">
+                      Protokol Keamanan Aktif • Terenkripsi TLS 256-Bit
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* Header Identitas BEMS & Polresta */}
+                  <div className="flex flex-col items-center text-center mb-8">
+                    <div className="w-36 h-22 mb-3 flex items-center justify-center group transition-transform relative">
+                      <Image
+                        src="/logo.png"
+                        alt="Logo Siger Polresta Bandar Lampung"
+                        width={144}
+                        height={88}
+                        priority
+                        className="w-full h-full object-contain filter drop-shadow-[0_8px_20px_rgba(251,191,36,0.35)] group-hover:scale-105 transition-transform"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="text-[11px] font-bold tracking-widest uppercase text-amber-400 bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-mono">
+                        BEMS COMMAND CENTER
+                      </span>
+                      <span className="flex items-center gap-1 text-[10px] text-amber-300 font-mono">
+                        <Radio className="w-3 h-3 text-amber-400 animate-pulse" />
+                        SIAGA 24/7
+                      </span>
+                    </div>
+
+                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                      POLRESTA BANDAR LAMPUNG
+                    </h2>
+                    <p className="text-xs text-blue-200/80 mt-1 font-medium">
+                      Sistem Pemantauan Darurat Bank &amp; Ruang Komando SPKT
+                    </p>
+                  </div>
+
+                  {/* Alert Box Error */}
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="mb-6 p-3.5 rounded-2xl bg-rose-950/50 border border-rose-600/50 text-rose-200 text-xs flex items-start gap-3 animate-in fade-in duration-200"
+                    >
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="flex-1 leading-relaxed font-medium">
+                        {errorMessage}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Form Login Operator (Tanpa Pilihan Akun Cepat / Nama Polsek) */}
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Email Operator Field */}
+                    <div>
+                      <label
+                        htmlFor="bems-login-email"
+                        className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider"
+                      >
+                        Email Operator
+                      </label>
+                      <div className="relative">
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                          <Mail className="w-4 h-4 text-slate-400" />
+                        </div>
+                        <input
+                          id="bems-login-email"
+                          type="text"
+                          inputMode="email"
+                          required
+                          autoComplete="username"
+                          value={identifier}
+                          onChange={(e) => setIdentifier(e.target.value)}
+                          placeholder="operator@polresta-balam.go.id"
+                          className="w-full pl-10 pr-4 py-3 bg-[#0B1F33]/80 border border-white/15 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Kata Sandi Field */}
+                    <div>
+                      <label
+                        htmlFor="bems-login-password"
+                        className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider"
+                      >
+                        Kata Sandi
+                      </label>
+                      <div className="relative">
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                          <Lock className="w-4 h-4 text-slate-400" />
+                        </div>
+                        <input
+                          id="bems-login-password"
+                          type={showPassword ? 'text' : 'password'}
+                          required
+                          autoComplete="current-password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder="••••••••••••"
+                          className="w-full pl-10 pr-11 py-3 bg-[#0B1F33]/80 border border-white/15 text-sm text-white placeholder-slate-500 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-sans"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" />
+                          ) : (
+                            <Eye className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Submit Button */}
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-full mt-3 py-3.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-amber-500/25 border border-amber-300 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99]"
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                          <span>Memverifikasi Akses...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Masuk ke Ruang Kendali</span>
+                          <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
+                        </>
+                      )}
+                    </button>
+                  </form>
+
+                  {/* Footer Security Badges */}
+                  <div className="mt-8 pt-5 border-t border-white/10 text-center space-y-2">
+                    <p className="text-[11px] text-blue-200/80 flex items-center justify-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      Akses Terenkripsi TLS 256-bit • Otentikasi Supabase
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      Khusus Anggota &amp; Operator Terdaftar SPKT Polresta Bandar Lampung
+                    </p>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </section>
       </main>
-
-      {/* =====================================================================
-          WARM MINIMALIST DIALOG (FORGOT PASSWORD / ACCOUNT ACCESS)
-         ===================================================================== */}
-      {modalMode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2926]/50 backdrop-blur-[2px]">
-          <div className="w-full max-w-md bg-[#FAF3EB] rounded-2xl border border-[#E6DFD6] shadow-2xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E6DFD6] flex items-center justify-between">
-              <h3 className="text-base font-medium text-[#2D2926]">
-                {modalMode === 'forgot' ? 'Reset your password' : 'Request Operator Account'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setModalMode(null)}
-                className="text-[#8C8580] hover:text-[#2D2926] cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-6 space-y-4 text-xs sm:text-sm text-[#2D2926]/85 leading-relaxed">
-              {modalMode === 'forgot' ? (
-                <p>
-                  To reset your operator password, please contact the SPKT Polresta Bandar Lampung administrator with your registered email or NRP.
-                </p>
-              ) : (
-                <p>
-                  Operator accounts are provisioned directly by the Command Center administrator. Please contact SPKT Polresta Bandar Lampung to register your access.
-                </p>
-              )}
-              <div className="flex justify-end pt-1">
-                <button
-                  type="button"
-                  onClick={() => setModalMode(null)}
-                  className="px-4 py-2 bg-[#569E1E] hover:bg-[#468317] text-[#FFFFFF] text-xs font-medium rounded-lg transition-colors cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
