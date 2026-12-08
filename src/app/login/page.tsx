@@ -238,16 +238,16 @@ export default function LoginPage() {
                ========================================================= */
             <>
               {/* Header Identitas BEMS & Polresta */}
-              <div className="flex flex-col items-center text-center mb-7">
-                <div className="relative w-28 h-20 mb-3 flex items-center justify-center group">
-                  <div className="absolute inset-2 bg-amber-400/15 rounded-full blur-xl group-hover:bg-amber-400/25 transition-all" />
+              <div className="flex flex-col items-center text-center mb-6">
+                <div className="relative w-48 h-28 sm:w-56 sm:h-32 mb-2.5 flex items-center justify-center group">
+                  <div className="absolute inset-3 bg-amber-400/20 rounded-full blur-2xl group-hover:bg-amber-400/30 transition-all" />
                   <Image
                     src="/logo.png"
                     alt="Logo Siger Polresta Bandar Lampung"
-                    width={112}
-                    height={80}
+                    width={224}
+                    height={128}
                     priority
-                    className="relative w-full h-full object-contain filter drop-shadow-[0_6px_16px_rgba(251,191,36,0.35)] group-hover:scale-105 transition-transform duration-300"
+                    className="relative w-full h-full object-contain filter drop-shadow-[0_10px_24px_rgba(251,191,36,0.45)] group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
 
