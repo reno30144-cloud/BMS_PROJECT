@@ -156,9 +156,19 @@ export default function LoginPage() {
       <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-5 py-6 sm:px-10 sm:py-10 lg:px-14 lg:py-10 flex flex-col lg:grid lg:grid-cols-12 lg:items-center gap-8 lg:gap-10">
         {/* SISI KIRI: Brand Serif di Pojok Kiri Atas & Headline 2 Baris */}
         <section className="lg:col-span-6 xl:col-span-7 flex flex-col justify-between lg:h-full lg:py-4">
-          {/* Pojok Kiri Atas: Nama Brand Font Serif Tebal Putih */}
-          <div>
-            <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl tracking-tight drop-shadow-[0_1px_4px_rgba(45,41,38,0.28)]">
+          {/* Pojok Kiri Atas: Logo Polri + Nama Brand Font Serif Tebal Putih */}
+          <div className="flex items-center gap-3.5 sm:gap-4">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-[74px] lg:h-[74px] shrink-0 flex items-center justify-center">
+              <Image
+                src="/polri-logo.png"
+                alt="Lambang Kepolisian Negara Republik Indonesia"
+                width={74}
+                height={74}
+                priority
+                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(25,22,20,0.45)]"
+              />
+            </div>
+            <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl lg:text-[28px] tracking-tight drop-shadow-[0_2px_8px_rgba(25,22,20,0.4)]">
               BEMS Polresta
             </span>
           </div>
