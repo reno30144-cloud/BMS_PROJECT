@@ -169,8 +169,8 @@ export default function LoginPage() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-bold text-[#FFFFFF] text-2xl sm:text-3xl lg:text-[34px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(25,22,20,0.5)]">
-                BEMS Polresta
+              <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl lg:text-[30px] xl:text-[34px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(25,22,20,0.5)]">
+                BEMS Polresta Bandar Lampung
               </span>
               <span className="text-xs sm:text-sm lg:text-base font-medium italic text-[#FFFFFF]/95 tracking-wide mt-0.5 drop-shadow-[0_1px_6px_rgba(25,22,20,0.5)]">
                 Polisi Bersama Masyarakat
