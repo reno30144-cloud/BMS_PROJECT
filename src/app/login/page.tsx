@@ -212,22 +212,23 @@ export default function LoginPage() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-bold text-[#FFFFFF] text-xl sm:text-2xl lg:text-[30px] xl:text-[34px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(7,19,32,0.65)]">
-                BEMS Polresta Bandar Lampung
+              <span className="font-sans font-extrabold uppercase text-lg sm:text-2xl lg:text-[26px] xl:text-[30px] leading-tight tracking-tight drop-shadow-[0_2px_10px_rgba(7,19,32,0.8)]">
+                <span className="text-amber-400">BEMS</span>{' '}
+                <span className="text-white">POLRESTA BANDAR LAMPUNG</span>
               </span>
-              <span className="text-xs sm:text-sm lg:text-base font-medium italic text-[#FFFFFF]/95 tracking-wide mt-0.5 drop-shadow-[0_1px_6px_rgba(7,19,32,0.65)]">
+              <span className="text-xs sm:text-sm lg:text-[15px] font-semibold uppercase tracking-[0.12em] text-amber-200/90 mt-1 drop-shadow-[0_1px_6px_rgba(7,19,32,0.8)]">
                 Polisi Bersama Masyarakat
               </span>
             </div>
           </div>
 
-          {/* Tengah-Kiri: Headline 2 Baris tentang BMS + Sub-headline */}
-          <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-24 max-w-xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-bold text-[#FFFFFF] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(7,19,32,0.65)]">
-              <span className="block">Bank Emergency</span>
-              <span className="block">Monitoring System</span>
+          {/* Tengah-Kiri: Headline 2 Baris Dual-Tone Amber & Putih tentang BMS + Sub-headline */}
+          <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-24 max-w-2xl">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold uppercase leading-[1.08] tracking-tight drop-shadow-[0_3px_14px_rgba(7,19,32,0.8)]">
+              <span className="block text-amber-400">BANK EMERGENCY</span>
+              <span className="block text-white">MONITORING SYSTEM.</span>
             </h1>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFFFFF]/95 font-normal leading-relaxed drop-shadow-[0_1px_6px_rgba(7,19,32,0.65)]">
+            <p className="mt-3.5 sm:mt-4 max-w-xl text-sm sm:text-base lg:text-lg text-blue-100/95 font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(7,19,32,0.8)]">
               Sistem pemantauan tombol darurat perbankan terintegrasi langsung dengan Ruang Komando SPKT Polresta Bandar Lampung.
             </p>
           </div>
@@ -307,8 +308,9 @@ export default function LoginPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-2xl sm:text-[28px] font-black text-white tracking-tight leading-tight">
-                      POLRESTA BANDAR LAMPUNG
+                    <h2 className="text-2xl sm:text-[28px] font-extrabold uppercase tracking-tight leading-tight">
+                      <span className="text-amber-400">POLRESTA</span>{' '}
+                      <span className="text-white">BANDAR LAMPUNG</span>
                     </h2>
                     <p className="text-xs sm:text-sm text-blue-200/85 mt-1.5 font-medium">
                       Sistem Pemantauan Darurat Bank &amp; Ruang Komando SPKT
