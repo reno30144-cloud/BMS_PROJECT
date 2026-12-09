@@ -720,9 +720,9 @@ export default function DashboardPage() {
                       <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 border border-amber-400/35">
                         <Cable className="w-5 h-5" />
                       </div>
-                      <div className="text-xs sm:text-[13px] leading-relaxed">
+                      <div className="text-sm sm:text-[15px] leading-relaxed">
                         <span className="font-bold text-amber-300">Status Alat Fisik ESP32:</span>{' '}
-                        <span className="text-slate-200">
+                        <span className="text-slate-100">
                           Setelah cabut-pasang kabel USB / upload Arduino, klik tombol di samping agar browser mendengarkan port COM8 dan popup merah otomatis muncul saat tombol ditekan.
                         </span>
                       </div>
@@ -730,7 +730,7 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={handleConnectUsbGlobal}
-                      className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 border border-amber-300 shrink-0 flex items-center gap-2 justify-center cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-sm font-black transition-all shadow-lg shadow-amber-500/20 border border-amber-300 shrink-0 flex items-center gap-2 justify-center cursor-pointer"
                     >
                       <Cable className="w-4 h-4 text-slate-950" />
                       <span>Sambungkan COM8</span>
@@ -771,11 +771,11 @@ export default function DashboardPage() {
                             </div>
 
                             {primaryTriggered && (
-                              <div className="text-xs">
-                                <h4 className="font-extrabold text-sm sm:text-base text-white truncate">
+                              <div className="text-sm">
+                                <h4 className="font-extrabold text-base sm:text-lg text-white truncate">
                                   {primaryTriggered.bank.name} • {primaryTriggered.bank.branchName}
                                 </h4>
-                                <p className="text-red-100 text-[11px] sm:text-xs font-medium line-clamp-1 mt-0.5">
+                                <p className="text-red-100 text-xs sm:text-sm font-medium line-clamp-1 mt-0.5">
                                   {primaryTriggered.bank.address}
                                 </p>
                               </div>
@@ -783,17 +783,17 @@ export default function DashboardPage() {
 
                             {/* Telepon darurat & estimasi jarak */}
                             {primaryTriggered && (
-                              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs pt-0.5">
+                              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm pt-0.5">
                                 <a
                                   href={`tel:${primaryTriggered.bank.emergencyContact.split('/')[0].trim()}`}
-                                  className="inline-flex items-center gap-1 font-mono font-bold text-emerald-800 bg-white hover:bg-emerald-50 px-2.5 py-0.5 rounded-lg shadow-xs text-[11px]"
+                                  className="inline-flex items-center gap-1 font-mono font-bold text-emerald-800 bg-white hover:bg-emerald-50 px-3 py-1 rounded-lg shadow-xs text-xs sm:text-sm"
                                   title="Panggil langsung kontak darurat bank"
                                 >
-                                  <PhoneCall className="w-3 h-3 text-emerald-600" />
+                                  <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
                                   <span>{primaryTriggered.bank.emergencyContact}</span>
                                 </a>
-                                <span className="text-red-100 font-mono font-semibold flex items-center gap-1 text-[11px]">
-                                  <Car className="w-3 h-3 text-white" />
+                                <span className="text-red-100 font-mono font-semibold flex items-center gap-1 text-xs sm:text-sm">
+                                  <Car className="w-3.5 h-3.5 text-white" />
                                   <span>{roadDistKm} km (~{etaMinutes} min)</span>
                                 </span>
                               </div>
@@ -859,25 +859,25 @@ export default function DashboardPage() {
                 {/* Filter & Search Bar */}
                 <div className="space-y-3 mb-4 sm:mb-6">
                   {/* Baris 1: Pencarian & Tambah Bank */}
-                  <div className="flex items-center gap-2 sm:gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 text-xs sm:text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner transition-all"
+                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/20 text-sm sm:text-base text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner transition-all"
                       />
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
                       onClick={() => setIsAddBankOpen(true)}
-                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer shrink-0"
+                      className="flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm sm:text-base font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
-                      <PlusCircle className="w-4 h-4 text-slate-950" />
+                      <PlusCircle className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950" />
                       <span className="hidden xs:inline">Tambah Bank</span>
                       <span className="xs:hidden">+ Bank</span>
                     </button>
@@ -885,15 +885,15 @@ export default function DashboardPage() {
 
                   {/* Baris 2: Filter Chips Horizontal Scrollable */}
                   <div className="flex items-center gap-2 overflow-x-auto w-full pb-0.5 no-scrollbar">
-                    <span className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
-                      <Filter className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-xs sm:text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5 mr-1 shrink-0">
+                      <Filter className="w-4 h-4 text-amber-400" />
                       Filter:
                     </span>
                     {(['ALL', 'STANDBY', 'TRIGGERED', 'OFFLINE'] as const).map((filterKey) => (
                       <button
                         key={filterKey}
                         onClick={() => setSelectedFilter(filterKey)}
-                        className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
                             ? 'bg-amber-500 text-slate-950 border border-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.28)] font-black'
                             : 'bg-[#091B2E] border border-white/20 text-slate-200 hover:text-white hover:border-amber-400/50 hover:bg-[#0D253E]'
@@ -914,8 +914,8 @@ export default function DashboardPage() {
                 {/* Grid Kartu Bank */}
                 {filteredDevices.length === 0 ? (
                   <div className="bg-gradient-to-br from-[#0B2038] via-[#091B2E] to-[#061322] rounded-3xl p-8 sm:p-12 text-center border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-                    <p className="text-base font-bold text-white">Tidak ada data bank yang cocok</p>
-                    <p className="text-xs sm:text-sm text-slate-200 mt-1">
+                    <p className="text-lg font-bold text-white">Tidak ada data bank yang cocok</p>
+                    <p className="text-sm sm:text-base text-slate-200 mt-1">
                       Coba ubah filter status atau kata kunci pencarian Anda.
                     </p>
                   </div>
@@ -951,10 +951,10 @@ export default function DashboardPage() {
                         <MapIcon className="w-4 h-4 text-amber-400" />
                       </div>
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+                        <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                           <span className="text-amber-300">Peta GIS Radar</span> &amp; Sebaran Bank Mitra
                         </h3>
-                        <p className="text-xs sm:text-[13px] text-slate-200 mt-0.5">
+                        <p className="text-xs sm:text-sm text-slate-200 mt-0.5">
                           Monitoring geospasial titik lokasi teller bank dan rute armada respon cepat Polresta Bandar Lampung
                         </p>
                       </div>
@@ -968,7 +968,7 @@ export default function DashboardPage() {
                         <button
                           key={filter}
                           onClick={() => setSelectedFilter(filter)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                             selectedFilter === filter
                               ? 'bg-amber-500 text-slate-950 shadow-sm font-black'
                               : 'text-slate-200 hover:text-white'

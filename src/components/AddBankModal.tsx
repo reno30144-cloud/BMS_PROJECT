@@ -280,12 +280,12 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   BEMS
                 </span>
               </div>
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                 {entityType === 'BANK'
                   ? 'Tambah Bank Mitra & Perangkat IoT'
                   : 'Tambah Kantor Polsek (Server Wilayah)'}
               </h3>
-              <p className="text-xs text-slate-200">
+              <p className="text-xs sm:text-sm text-slate-200">
                 {entityType === 'BANK'
                   ? 'Hubungkan unit cabang perbankan dengan modul alarm teller ESP32-C3'
                   : 'Daftarkan simpul server pengendali Polsek untuk pengawasan wilayah'}
@@ -377,7 +377,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Nama Bank <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -386,13 +386,13 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.name}
                     onChange={handleBankChange}
                     placeholder="Contoh: Bank Mandiri / BRI / BCA"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Kantor Cabang / Unit <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -401,14 +401,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.branch}
                     onChange={handleBankChange}
                     placeholder="Contoh: KC Kedaton / KCP Antasari"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Kontak Darurat Cabang <span className="text-rose-400">*</span>
                 </label>
                 <div className="relative">
@@ -419,14 +419,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.phone}
                     onChange={handleBankChange}
                     placeholder="Contoh: 0721-701234 / 0812-7890-1234"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Alamat Lengkap Kantor <span className="text-rose-400">*</span>
                 </label>
                 <textarea
@@ -435,7 +435,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   onChange={handleBankChange}
                   rows={2}
                   placeholder="Contoh: Jl. Teuku Umar No. 88, Kedaton, Kota Bandar Lampung"
-                  className="w-full px-3.5 py-2 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
               </div>
@@ -457,7 +457,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Latitude (Lintang) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -468,14 +468,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={bankForm.latitude}
                       onChange={handleBankCoordinateChange}
                       placeholder="-5.421690"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Longitude (Bujur) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -486,7 +486,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={bankForm.longitude}
                       onChange={handleBankCoordinateChange}
                       placeholder="105.253298"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -554,7 +554,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Device UID (ID Alat / MAC) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -575,7 +575,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Status Default Perangkat
                   </label>
                   <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#061322] border border-white/20 text-xs text-slate-200">
@@ -598,14 +598,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl border border-white/15 text-xs sm:text-sm font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -652,7 +652,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Nama Polsek <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -661,7 +661,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   value={polsekForm.name}
                   onChange={handlePolsekChange}
                   placeholder="Contoh: Polsek Tanjung Karang Barat"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
                 <p className="text-[10px] text-blue-200/70 mt-1">
@@ -670,7 +670,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Alamat Lengkap Kantor Polsek <span className="text-rose-400">*</span>
                 </label>
                 <textarea
@@ -679,7 +679,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   onChange={handlePolsekChange}
                   rows={2}
                   placeholder="Contoh: Jl. Imam Bonjol No. 12, Kel. Gedong Air, Kec. Tanjung Karang Barat, Kota Bandar Lampung"
-                  className="w-full px-3.5 py-2 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
               </div>
@@ -701,7 +701,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Latitude (Lintang) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -712,14 +712,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={polsekForm.latitude}
                       onChange={handlePolsekCoordinateChange}
                       placeholder="-5.401200"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                     Longitude (Bujur) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -730,7 +730,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={polsekForm.longitude}
                       onChange={handlePolsekCoordinateChange}
                       placeholder="105.242500"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -846,14 +846,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl border border-white/15 text-xs sm:text-sm font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

@@ -106,8 +106,8 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
               <Cpu className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Simulator Modul Perangkat IoT ESP32-C3</h3>
-              <p className="text-xs text-slate-200">Uji fungsional transmisi sinyal dan latensi penerimaan</p>
+              <h3 className="text-base sm:text-lg font-bold text-white">Simulator Modul Perangkat IoT ESP32-C3</h3>
+              <p className="text-xs sm:text-sm text-slate-200">Uji fungsional transmisi sinyal dan latensi penerimaan</p>
             </div>
           </div>
           <button
@@ -122,13 +122,13 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
         <div className="p-6 space-y-5 overflow-y-auto flex-1">
           {/* Device Selector */}
           <div>
-            <label className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2">
+            <label className="block text-xs sm:text-sm font-bold text-slate-200 uppercase tracking-wider mb-2">
               Pilih Unit Perangkat / Bank Target:
             </label>
             <select
               value={selectedUid}
               onChange={(e) => setSelectedUid(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-white/15 text-sm font-semibold text-white bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-2xs"
+              className="w-full px-4 py-3 rounded-xl border border-white/20 text-sm sm:text-base font-semibold text-white bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-2xs"
             >
               {devices.map((d) => (
                 <option key={d.deviceUid} value={d.deviceUid}>
@@ -150,7 +150,7 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold text-white">
+                  <h4 className="text-sm font-bold text-white">
                     {isUsbConnected ? 'Kabel USB ESP32 Terhubung' : 'Gunakan Tombol Fisik (Kabel USB COM8)'}
                   </h4>
                   <span
@@ -159,7 +159,7 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
                     }`}
                   ></span>
                 </div>
-                <p className="text-xs text-slate-200 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-200 mt-0.5">
                   {isUsbConnected
                     ? 'Tersambung di COM8! Tekan tombol fisik di board ESP32 Anda sekarang.'
                     : 'Sambungkan browser langsung ke kabel USB tanpa perlu Wi-Fi atau hotspot.'}
@@ -170,7 +170,7 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
             <button
               type="button"
               onClick={onConnectUsb}
-              className={`px-4 py-2.5 rounded-xl text-xs font-black transition-all shrink-0 flex items-center gap-2 justify-center cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all shrink-0 flex items-center gap-2 justify-center cursor-pointer ${
                 isUsbConnected
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md'
                   : 'bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-300 shadow-lg shadow-amber-500/20'
@@ -252,11 +252,11 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
               disabled={isLoading}
               className="bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white p-4 rounded-2xl flex flex-col items-center justify-center gap-1.5 shadow-lg shadow-red-600/25 font-bold transition-all hover:scale-[1.02] active:scale-[0.98] border border-red-400/40 cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-sm sm:text-base">
                 <AlertTriangle className="w-5 h-5" />
                 <span>Tekan Tombol Darurat</span>
               </div>
-              <span className="text-[11px] font-normal text-rose-100">
+              <span className="text-xs font-normal text-rose-100">
                 Kirim HTTP POST Panic Trigger
               </span>
             </button>
@@ -266,11 +266,11 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
               disabled={isLoading}
               className="bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 p-4 rounded-2xl flex flex-col items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 font-black transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-sm sm:text-base">
                 <Radio className="w-5 h-5 text-slate-950" />
                 <span>Kirim Ping Detak Jantung</span>
               </div>
-              <span className="text-[11px] font-semibold text-slate-900/80">
+              <span className="text-xs font-semibold text-slate-900/85">
                 Kirim Heartbeat Berkala 5 Menit
               </span>
             </button>

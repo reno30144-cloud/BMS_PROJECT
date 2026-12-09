@@ -87,16 +87,16 @@ export const Header: React.FC<HeaderProps> = ({
           className="lg:hidden h-9 w-9 sm:h-11 sm:w-11 object-contain filter drop-shadow-[0_2px_8px_rgba(251,191,36,0.28)] shrink-0 transition-transform duration-200"
         />
         <div className="min-w-0" title="BEMS: Bank Emergency Monitoring System - Polresta Bandar Lampung">
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <h2 className="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight truncate">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <h2 className="text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight truncate">
               <span className="text-amber-300">BEMS</span>{' '}
               <span className="text-white">Polresta</span>
             </h2>
-            <span className="hidden sm:inline-block bg-amber-500/20 text-amber-200 text-xs font-bold px-2.5 sm:px-3 py-0.5 rounded-full border border-amber-400/45 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
+            <span className="hidden sm:inline-block bg-amber-500/20 text-amber-200 text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full border border-amber-400/45 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
               Live Feed
             </span>
           </div>
-          <p className="text-[11px] sm:text-xs text-slate-200 font-medium truncate flex items-center gap-1.5 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-200 font-medium truncate flex items-center gap-1.5 mt-0.5">
             <span className="font-semibold text-amber-200">Bank Emergency Monitoring</span>
             <span className="hidden md:inline text-white/40">•</span>
             <span className="hidden md:inline text-slate-200">SPKT Polresta BDL</span>
@@ -116,13 +116,13 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         {/* Real-time Clock (Desktop/Tablet) */}
-        <div className="hidden md:flex bg-[#061322] border border-white/15 rounded-2xl px-3.5 py-1.5 items-center gap-2.5 shadow-inner">
-          <Clock className="w-4 h-4 text-amber-400" />
+        <div className="hidden md:flex bg-[#061322] border border-white/15 rounded-2xl px-4 py-2 items-center gap-2.5 shadow-inner">
+          <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
           <div className="text-right">
-            <div className="text-xs sm:text-sm font-bold text-white font-mono tracking-tight leading-none">
+            <div className="text-sm sm:text-base font-bold text-white font-mono tracking-tight leading-none">
               {timeStr || '--:--:-- WIB'}
             </div>
-            <div className="text-[11px] text-slate-300 font-medium mt-0.5">
+            <div className="text-xs text-slate-300 font-medium mt-0.5">
               {dateStr || '...'}
             </div>
           </div>
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* USB Hardware Serial Status Button (Desktop/Tablet) */}
         <button
           onClick={onConnectUsb || onOpenSimulator}
-          className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border active:scale-95 cursor-pointer ${
+          className={`hidden sm:flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border active:scale-95 cursor-pointer ${
             isUsbConnected
               ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/50 hover:bg-emerald-500/25 shadow-[0_0_14px_rgba(52,211,153,0.2)]'
               : 'bg-[#061322] hover:bg-[#0D253E] text-slate-100 border-white/20 hover:border-amber-400/50'

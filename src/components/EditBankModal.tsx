@@ -190,13 +190,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
               <Edit3 className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
                 <span>Edit Data Bank Mitra</span>
-                <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-400/35 font-mono font-bold">
+                <span className="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-400/35 font-mono font-bold">
                   {device.deviceUid}
                 </span>
               </h3>
-              <p className="text-xs text-slate-200">
+              <p className="text-xs sm:text-sm text-slate-200">
                 Ubah informasi bank, kontak darurat teller, alamat, dan koordinat GPS
               </p>
             </div>
@@ -231,7 +231,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
           {/* Section: Identitas Bank */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-200 mb-1">
+              <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
                 Nama Bank <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
@@ -243,13 +243,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Contoh: BANK MANDIRI"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-200 mb-1">
+              <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
                 Nama Kantor Cabang <span className="text-rose-400">*</span>
               </label>
               <input
@@ -259,13 +259,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.branch}
                 onChange={handleChange}
                 placeholder="Contoh: KCP Tanjungkarang Kartini"
-                className="w-full px-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                className="w-full px-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-200 mb-1">
+            <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
               UID Hardware Panic Button <span className="text-rose-400">*</span>
             </label>
             <div className="relative">
@@ -277,7 +277,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.deviceUid}
                 onChange={handleChange}
                 placeholder="Contoh: ESPC32-B"
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono uppercase font-bold text-amber-300"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono uppercase font-bold text-amber-300"
               />
             </div>
           </div>
@@ -285,7 +285,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
           {/* Section: Kontak & Wilayah */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-200 mb-1">
+              <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
                 Nomor Telepon Darurat <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
@@ -297,13 +297,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="0857xxxxxxxx / 0721-xxxx"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-200 mb-1">
+              <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
                 Pimpinan Cabang
               </label>
               <div className="relative">
@@ -314,13 +314,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.branchManager}
                   onChange={handleChange}
                   placeholder="Nama Pimpinan"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-200 mb-1">
+              <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
                 Wilayah Polsek
               </label>
               <div className="relative">
@@ -331,7 +331,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.policeSector}
                   onChange={handleChange}
                   placeholder="Polsek Wilayah"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
@@ -339,7 +339,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
 
           {/* Section: Alamat Lengkap */}
           <div>
-            <label className="block text-xs font-bold text-slate-200 mb-1">
+            <label className="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
               Alamat Lengkap Kantor Bank <span className="text-rose-400">*</span>
             </label>
             <div className="relative">
@@ -351,7 +351,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.address}
                 onChange={handleChange}
                 placeholder="Jl. Kartini No. 79, Tanjung Karang, Bandar Lampung..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 leading-relaxed"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 leading-relaxed"
               />
             </div>
           </div>
@@ -454,14 +454,14 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] border border-white/15 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-100 hover:text-white bg-[#061322] hover:bg-[#102A45] border border-white/20 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl text-xs font-black text-slate-950 bg-amber-500 hover:bg-amber-400 border border-amber-300 flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black text-slate-950 bg-amber-500 hover:bg-amber-400 border border-amber-300 flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

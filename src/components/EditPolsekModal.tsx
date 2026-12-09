@@ -170,10 +170,10 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                   BEMS
                 </span>
               </div>
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                 Edit Data {polsek.name}
               </h3>
-              <p className="text-xs text-slate-200">
+              <p className="text-xs sm:text-sm text-slate-200">
                 Perbarui identitas dan titik koordinat server pengendali wilayah
               </p>
             </div>
@@ -220,7 +220,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                 Nama Polsek <span className="text-rose-400">*</span>
               </label>
               <input
@@ -229,13 +229,13 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Contoh: Polsek Tanjung Karang Barat"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-semibold"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-semibold"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+              <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                 Alamat Lengkap Kantor Polsek <span className="text-rose-400">*</span>
               </label>
               <textarea
@@ -244,7 +244,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                 onChange={handleChange}
                 rows={2}
                 placeholder="Contoh: Jl. Imam Bonjol No. 12, Kel. Gedong Air, Kota Bandar Lampung"
-                className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                 required
               />
             </div>
@@ -266,7 +266,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Latitude (Lintang) <span className="text-rose-400">*</span>
                 </label>
                 <div className="relative">
@@ -277,14 +277,14 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                     value={form.latitude}
                     onChange={handleCoordinateChange}
                     placeholder="-5.401200"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-200 mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
                   Longitude (Bujur) <span className="text-rose-400">*</span>
                 </label>
                 <div className="relative">
@@ -295,7 +295,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                     value={form.longitude}
                     onChange={handleCoordinateChange}
                     placeholder="105.242500"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-sm font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -365,14 +365,14 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-sm font-semibold text-slate-100 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 active:scale-95 border border-amber-300 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
