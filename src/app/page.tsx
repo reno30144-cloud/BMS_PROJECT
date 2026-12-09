@@ -68,10 +68,16 @@ export default function DashboardPage() {
   const [lastAlertedTriggerTime, setLastAlertedTriggerTime] = useState<string | null>(null);
   const [dismissedIncidentTime, setDismissedIncidentTime] = useState<string | null>(null);
 
-  // Kunci penahan pemulihan status & cache signature agar polling 1.5s tidak memicu re-render berulang saat data tetap sama
+  // Kunci penahan pemulihan status & cache signature agar polling 1.5s tidak memicu kedipan / render berulang
   const recentlyResetUidsRef = React.useRef<{ [uid: string]: number }>({});
+  const recentlyTriggeredUidsRef = React.useRef<{ [uid: string]: { until: number; triggeredAt: string } }>({});
   const resolvedTriggerTimesRef = React.useRef<Set<string>>(new Set());
+  const lastAlertedUidRef = React.useRef<string | null>(null);
+  const dismissedAlertUidRef = React.useRef<string | null>(null);
   const isFetchingStatusRef = React.useRef<boolean>(false);
+  const mutationEpochRef = React.useRef<number>(0);
+  const requestSeqRef = React.useRef<number>(0);
+  const latestAppliedSeqRef = React.useRef<number>(0);
   const lastDevicesSigRef = React.useRef<string>('');
   const lastLogsSigRef = React.useRef<string>('');
   const lastPolsekSigRef = React.useRef<string>('');
@@ -180,10 +186,12 @@ export default function DashboardPage() {
     }
   }, []);
 
-  // Fetch device & polsek states from server API secara paralel tanpa memicu re-render jika data identik
+  // Fetch device & polsek states from server API secara paralel tanpa memicu kedipan atau race condition
   const fetchStatus = useCallback(async (force = false) => {
     if (isFetchingStatusRef.current && !force) return;
     isFetchingStatusRef.current = true;
+    const reqSeq = ++requestSeqRef.current;
+    const startEpoch = mutationEpochRef.current;
     try {
       const ts = Date.now();
       const [res, polsekRes] = await Promise.all([
@@ -199,6 +207,12 @@ export default function DashboardPage() {
         }).catch(() => null),
       ]);
 
+      // Abaikan respons polling basi yang dimulai sebelum trigger/reset terbaru atau datang terlambat (out-of-order)
+      if (startEpoch !== mutationEpochRef.current || reqSeq < latestAppliedSeqRef.current) {
+        return;
+      }
+      latestAppliedSeqRef.current = reqSeq;
+
       if (res.status === 401 && typeof window !== 'undefined') {
         clearAuthCookie();
         router.replace('/login');
@@ -209,12 +223,28 @@ export default function DashboardPage() {
         const json = await res.json();
         if (json.data?.devices) {
           const now = Date.now();
-          // Terapkan optimistic lock untuk mencegah race condition polling saat baru saja di-reset
+          // Terapkan optimistic lock dua arah (reset & trigger) agar status tidak berkedip hilang-muncul saat polling
           const incomingDevices: Device[] = json.data.devices.map((d: Device) => {
-            const until = recentlyResetUidsRef.current[d.deviceUid.toLowerCase()] || 0;
-            if (until > now && d.status === 'TRIGGERED') {
+            const uidKey = d.deviceUid.toLowerCase();
+            const resetUntil = recentlyResetUidsRef.current[uidKey] || 0;
+            if (resetUntil > now && d.status === 'TRIGGERED') {
               return { ...d, status: 'STANDBY' as const };
             }
+
+            const trigLock = recentlyTriggeredUidsRef.current[uidKey];
+            if (trigLock && trigLock.until > now) {
+              if (d.status === 'TRIGGERED') {
+                // Server DB sudah mengonfirmasi status TRIGGERED -> lepas proteksi optimistic
+                delete recentlyTriggeredUidsRef.current[uidKey];
+                return d;
+              }
+              return {
+                ...d,
+                status: 'TRIGGERED' as const,
+                lastTriggeredAt: d.lastTriggeredAt || trigLock.triggeredAt,
+              };
+            }
+
             return d;
           });
 
@@ -239,6 +269,8 @@ export default function DashboardPage() {
 
             if (serverTriggered.length === 0) {
               alarmAudio.stop();
+              lastAlertedUidRef.current = null;
+              dismissedAlertUidRef.current = null;
               setIsEmergencyAlertOpen(false);
               setEmergencyAlertTargetDevice(null);
               setResetTargetDevice(null);
@@ -381,20 +413,29 @@ export default function DashboardPage() {
         (triggeredDev as DeviceWithMeta).updatedAt ||
         `${triggeredDev.deviceUid}-active`;
       const isResolved = resolvedTriggerTimesRef.current.has(triggerTime);
+      const isDismissed =
+        triggerTime === dismissedIncidentTime ||
+        dismissedAlertUidRef.current === triggeredDev.deviceUid.toLowerCase();
       // Buka panel peringatan darurat, otomatis pindah ke Peta GIS Radar & pastikan titik bahaya terlihat
-      if (!isResolved && triggerTime !== lastAlertedTriggerTime && triggerTime !== dismissedIncidentTime) {
+      if (!isResolved && !isDismissed && triggerTime !== lastAlertedTriggerTime) {
+        const isNewAlertUid = lastAlertedUidRef.current !== triggeredDev.deviceUid;
+        lastAlertedUidRef.current = triggeredDev.deviceUid;
         queueMicrotask(() => {
           setEmergencyAlertTargetDevice(triggeredDev);
           setIsEmergencyAlertOpen(true);
           setLastAlertedTriggerTime(triggerTime);
-          setActiveTab('map');
-          setSearchQuery('');
-          setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
+          if (isNewAlertUid) {
+            setActiveTab('map');
+            setSearchQuery('');
+            setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
+          }
         });
       }
     } else {
       // Jika TIDAK ADA perangkat yang berstatus TRIGGERED (karena sudah diselesaikan oleh admin/polsek manapun)
       // Otomatis tutup popup darurat di semua layar client
+      lastAlertedUidRef.current = null;
+      dismissedAlertUidRef.current = null;
       queueMicrotask(() => {
         setIsEmergencyAlertOpen(false);
         setEmergencyAlertTargetDevice(null);
@@ -408,10 +449,7 @@ export default function DashboardPage() {
     const startTime = performance.now();
     const cleanUid = (deviceUid || '').trim().toLowerCase();
 
-    // Hapus proteksi reset sebelumnya karena ada pemicu darurat baru yang sah
-    delete recentlyResetUidsRef.current[cleanUid];
-
-    // Debounce 2500ms per UID: Cegah trigger dobel jika tertekan 2 kali atau masuk via USB dan Wi-Fi bersamaan
+    // Debounce 2500ms per UID: Cegah trigger dobel jika tertekan berulang atau masuk via USB dan Wi-Fi bersamaan
     const now = Date.now();
     const lastTime = lastTriggeredTimestampRef.current[cleanUid] || 0;
     if (now - lastTime < 2500) {
@@ -420,16 +458,30 @@ export default function DashboardPage() {
     }
     lastTriggeredTimestampRef.current[cleanUid] = now;
 
-    // 1. Identifikasi target perangkat yang mengalami situasi darurat
+    // Identifikasi target perangkat dan naikkan epoch mutasi agar polling in-flight sebelumnya dibatalkan
+    mutationEpochRef.current += 1;
+    delete recentlyResetUidsRef.current[cleanUid];
+
     const target =
       devicesRef.current.find((d) => d.deviceUid.toLowerCase() === cleanUid) ||
       INITIAL_DEVICES.find((d) => d.deviceUid.toLowerCase() === cleanUid) ||
       devicesRef.current[0] ||
       INITIAL_DEVICES[0];
 
+    const triggerIso = new Date().toISOString();
+    const canonicalUidKey = target.deviceUid.toLowerCase();
+    delete recentlyResetUidsRef.current[canonicalUidKey];
+    lastAlertedUidRef.current = target.deviceUid;
+    dismissedAlertUidRef.current = null;
+
+    // Kunci proteksi trigger 12 detik agar polling sebelum DB commit tidak menghapus status TRIGGERED
+    recentlyTriggeredUidsRef.current[canonicalUidKey] = {
+      until: now + 12000,
+      triggeredAt: triggerIso,
+    };
+
     // 2. KUNCI UID ke activeEmergencyUids secara instan & sinkron agar sirine TIDAK PERNAH BERHENTI sebelum admin me-reset
-    const targetUid = target.deviceUid.toLowerCase();
-    if (!activeEmergencyUidsRef.current.some((u) => u.toLowerCase() === targetUid)) {
+    if (!activeEmergencyUidsRef.current.some((u) => u.toLowerCase() === canonicalUidKey)) {
       const updated = [...activeEmergencyUidsRef.current, target.deviceUid];
       activeEmergencyUidsRef.current = updated;
       setActiveEmergencyUids(updated);
@@ -438,12 +490,10 @@ export default function DashboardPage() {
     // 3. BUNYIKAN SIRINE KERAS SECARA INSTAN TANPA JEDA
     alarmAudio.start();
 
-    const triggerIso = new Date().toISOString();
-
     // 4. Update status devices seketika di local state
     setDevices((prev) =>
       prev.map((d) =>
-        d.deviceUid.toLowerCase() === target.deviceUid.toLowerCase()
+        d.deviceUid.toLowerCase() === canonicalUidKey
           ? { ...d, status: 'TRIGGERED' as const, lastTriggeredAt: triggerIso }
           : d
       )
@@ -458,9 +508,9 @@ export default function DashboardPage() {
     setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
     setActiveTab('map');
 
-    // 5. Kirim sinyal ke server backend di background
+    // 5. Kirim sinyal ke server backend secara andal sebelum sinkronisasi ulang
     try {
-      await fetch('/api/v1/emergency/trigger', {
+      const triggerRes = await fetch('/api/v1/emergency/trigger', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -468,13 +518,15 @@ export default function DashboardPage() {
         },
         body: JSON.stringify({ device_uid: target.deviceUid }),
       });
+
+      if (triggerRes.ok) {
+        void fetchStatus(true);
+      }
     } catch (err) {
       console.warn('Network notice during trigger:', err);
     }
 
     const endTime = performance.now();
-    void fetchStatus(true);
-
     return Math.round(endTime - startTime);
   };
 
@@ -627,8 +679,12 @@ export default function DashboardPage() {
     const cleanUid = (deviceUid || '').trim().toLowerCase();
     const now = Date.now();
 
-    // 1. Kunci proteksi UID ini selama 5 detik dari polling server basi (stale in-flight polling)
-    recentlyResetUidsRef.current[cleanUid] = now + 5000;
+    // 1. Batalkan proteksi trigger & polling basi sebelum reset, lalu pasang kunci reset 8 detik
+    mutationEpochRef.current += 1;
+    delete recentlyTriggeredUidsRef.current[cleanUid];
+    lastAlertedUidRef.current = null;
+    dismissedAlertUidRef.current = null;
+    recentlyResetUidsRef.current[cleanUid] = now + 8000;
 
     // 2. Tandai timestamp pemicu darurat saat ini sebagai sudah diselesaikan agar popup TIDAK PERNAH memantul / muncul lagi
     const currentDev = devicesRef.current.find((d) => d.deviceUid.toLowerCase() === cleanUid);
@@ -1158,6 +1214,9 @@ export default function DashboardPage() {
                             isOpen={true}
                             onClose={() => {
                               setIsEmergencyAlertOpen(false);
+                              if (emergencyAlertTargetDevice?.deviceUid) {
+                                dismissedAlertUidRef.current = emergencyAlertTargetDevice.deviceUid.toLowerCase();
+                              }
                               const currentTriggerTime =
                                 emergencyAlertTargetDevice?.lastTriggeredAt ||
                                 (emergencyAlertTargetDevice as DeviceWithMeta | null)?.updatedAt ||
@@ -1260,6 +1319,9 @@ export default function DashboardPage() {
         isOpen={isEmergencyAlertOpen && activeTab !== 'map'}
         onClose={() => {
           setIsEmergencyAlertOpen(false);
+          if (emergencyAlertTargetDevice?.deviceUid) {
+            dismissedAlertUidRef.current = emergencyAlertTargetDevice.deviceUid.toLowerCase();
+          }
           const currentTriggerTime =
             emergencyAlertTargetDevice?.lastTriggeredAt ||
             (emergencyAlertTargetDevice as DeviceWithMeta | null)?.updatedAt ||
