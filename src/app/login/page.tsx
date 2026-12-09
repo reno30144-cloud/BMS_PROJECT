@@ -14,11 +14,6 @@ import {
   Loader2,
   Radio,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Play,
-  Pause,
-  Image as ImageIcon,
 } from 'lucide-react';
 import { supabase, setAuthCookie } from '@/lib/supabase';
 
@@ -27,19 +22,16 @@ const LOGIN_BACKGROUNDS = [
     id: 'command-center',
     src: '/login-bg-command.jpg',
     title: 'Ruang Komando BMS',
-    subtitle: 'Pusat Dispatch & Radar Node Bandar Lampung',
   },
   {
     id: 'diorama-3d',
     src: '/login-bg-diorama.jpg',
     title: 'Kota 3D Bandar Lampung',
-    subtitle: 'Visualisasi Tugu Adipura, Siger & Titik Bank',
   },
   {
     id: 'mako-polresta',
     src: '/polresta-building-bg.jpg',
     title: 'Mako Polresta BDL',
-    subtitle: 'Gedung Kepolisian Resor Kota Bandar Lampung',
   },
 ] as const;
 
@@ -47,7 +39,6 @@ export default function LoginPage() {
   const router = useRouter();
 
   const [activeBgIndex, setActiveBgIndex] = useState(0);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const rafRef = React.useRef<number | null>(null);
 
@@ -55,27 +46,13 @@ export default function LoginPage() {
     router.prefetch('/');
   }, [router]);
 
-  // Muat pilihan background tersimpan (opsional jika pernah dipilih manual)
+  // Auto-rotasi background terus-menerus setiap 5.5 detik
   React.useEffect(() => {
-    try {
-      const savedIdx = localStorage.getItem('bems_login_bg_index');
-      if (savedIdx !== null) {
-        const parsed = Number(savedIdx);
-        if (!Number.isNaN(parsed) && parsed >= 0 && parsed < LOGIN_BACKGROUNDS.length) {
-          setActiveBgIndex(parsed);
-        }
-      }
-    } catch {}
-  }, []);
-
-  // Auto-rotasi background yang mulus setiap 5.5 detik
-  React.useEffect(() => {
-    if (!isAutoPlay) return;
     const timer = setInterval(() => {
       setActiveBgIndex((prev) => (prev + 1) % LOGIN_BACKGROUNDS.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [isAutoPlay]);
+  }, [activeBgIndex]);
 
   // Navigasi keyboard panah kiri/kanan (saat tidak sedang mengetik di kolom input)
   React.useEffect(() => {
@@ -94,19 +71,6 @@ export default function LoginPage() {
 
   const handleSelectBg = (index: number) => {
     setActiveBgIndex(index);
-    try {
-      localStorage.setItem('bems_login_bg_index', String(index));
-    } catch {}
-  };
-
-  const handlePrevBg = () => {
-    const nextIdx = (activeBgIndex - 1 + LOGIN_BACKGROUNDS.length) % LOGIN_BACKGROUNDS.length;
-    handleSelectBg(nextIdx);
-  };
-
-  const handleNextBg = () => {
-    const nextIdx = (activeBgIndex + 1) % LOGIN_BACKGROUNDS.length;
-    handleSelectBg(nextIdx);
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -266,16 +230,20 @@ export default function LoginPage() {
         {LOGIN_BACKGROUNDS.map((bg, idx) => {
           const isActive = idx === activeBgIndex;
           return (
-            <Image
+            <div
               key={bg.id}
-              src={bg.src}
-              alt={bg.title}
-              fill
-              priority
-              className={`object-cover object-center transition-all duration-700 ease-out ${
-                isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.03] pointer-events-none'
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
-            />
+            >
+              <Image
+                src={bg.src}
+                alt={bg.title}
+                fill
+                priority
+                className="object-cover object-center animate-login-kenburns"
+              />
+            </div>
           );
         })}
         {/* Efek kabur & rona Midnight Navy (#071320) seimbang di belakang area tulisan kiri & tepi kanan */}
@@ -357,97 +325,32 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Kontrol Interaktif Pergantian Latar Belakang */}
-          <div className="mt-4 lg:mt-0 w-full max-w-xl">
-            <div className="bg-[#091B2E]/90 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.55)]">
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
-                    <ImageIcon className="w-4 h-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-white truncate">
-                      {LOGIN_BACKGROUNDS[activeBgIndex].title}
-                    </p>
-                    <p className="text-[11px] text-slate-300 truncate">
-                      {LOGIN_BACKGROUNDS[activeBgIndex].subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tombol Navigasi Slide & Auto-Play */}
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handlePrevBg}
-                    className="p-1.5 rounded-lg bg-[#061322] hover:bg-[#102A45] text-slate-200 hover:text-amber-300 border border-white/15 hover:border-amber-400/50 transition-all cursor-pointer active:scale-90"
-                    title="Latar Sebelumnya (Panah Kiri)"
-                    aria-label="Latar Sebelumnya"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsAutoPlay((prev) => !prev)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all flex items-center gap-1 cursor-pointer active:scale-95 ${
-                      isAutoPlay
-                        ? 'bg-amber-500/20 text-amber-200 border-amber-400/45 hover:bg-amber-500/30'
-                        : 'bg-[#061322] text-slate-300 border-white/15 hover:text-white'
-                    }`}
-                    title={isAutoPlay ? 'Jeda pergantian otomatis' : 'Putar pergantian otomatis'}
-                  >
-                    {isAutoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                    <span>{isAutoPlay ? 'Auto' : 'Jeda'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNextBg}
-                    className="p-1.5 rounded-lg bg-[#061322] hover:bg-[#102A45] text-slate-200 hover:text-amber-300 border border-white/15 hover:border-amber-400/50 transition-all cursor-pointer active:scale-90"
-                    title="Latar Berikutnya (Panah Kanan)"
-                    aria-label="Latar Berikutnya"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Pilihan Thumbnail & Indikator Cepat */}
-              <div className="grid grid-cols-3 gap-2">
-                {LOGIN_BACKGROUNDS.map((bg, idx) => {
-                  const isActive = idx === activeBgIndex;
-                  return (
-                    <button
-                      key={bg.id}
-                      type="button"
-                      onClick={() => handleSelectBg(idx)}
-                      className={`group relative rounded-xl overflow-hidden border text-left transition-all duration-150 cursor-pointer active:scale-[0.97] ${
-                        isActive
-                          ? 'border-amber-400 ring-2 ring-amber-400/60 shadow-[0_0_14px_rgba(245,158,11,0.3)]'
-                          : 'border-white/15 hover:border-amber-400/50 opacity-80 hover:opacity-100'
-                      }`}
-                    >
-                      <div className="relative h-12 sm:h-14 w-full bg-[#061322]">
-                        <Image
-                          src={bg.src}
-                          alt={bg.title}
-                          fill
-                          sizes="160px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-200"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#071320]/90 via-[#071320]/30 to-transparent" />
-                        <span
-                          className={`absolute bottom-1 left-1.5 right-1.5 text-[10px] sm:text-[11px] font-bold truncate ${
-                            isActive ? 'text-amber-300' : 'text-slate-100'
-                          }`}
-                        >
-                          {idx + 1}. {bg.title}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Indikator Garis Minimal untuk Latar Bergerak Otomatis */}
+          <div className="mt-6 lg:mt-0 flex items-center gap-2.5" aria-label="Pilih Latar Belakang">
+            {LOGIN_BACKGROUNDS.map((bg, idx) => {
+              const isActive = idx === activeBgIndex;
+              return (
+                <button
+                  key={bg.id}
+                  type="button"
+                  onClick={() => handleSelectBg(idx)}
+                  title={bg.title}
+                  aria-label={`Latar ${idx + 1}: ${bg.title}`}
+                  className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'w-14 sm:w-16 bg-white/25 shadow-[0_0_10px_rgba(245,158,11,0.35)]'
+                      : 'w-7 sm:w-9 bg-white/25 hover:bg-white/45 hover:w-11'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      key={`line-${activeBgIndex}`}
+                      className="absolute inset-y-0 left-0 rounded-full bg-amber-400 animate-line-progress"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </section>
 
