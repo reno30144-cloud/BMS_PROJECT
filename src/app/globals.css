@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #011b32;
-  --foreground: #e6f1ff;
+  --background: #071320;
+  --foreground: #f8fafc;
 }
 
 body {
@@ -22,16 +22,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #022036;
+  background: #061322;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0e436d;
+  background: #173556;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
+  background: #f59e0b;
 }
 
 /* Leaflet Custom Styling for BEMS Command Center */

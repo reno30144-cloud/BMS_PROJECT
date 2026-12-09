@@ -655,10 +655,10 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#011B32] text-slate-100 overflow-hidden font-sans animate-view-transition"
+      className="relative flex h-screen sm:h-screen min-h-[100dvh] max-h-[100dvh] bg-[#071320] text-slate-100 overflow-hidden font-sans animate-view-transition"
       style={{
         backgroundImage:
-          'radial-gradient(ellipse at 14% 6%, rgba(6, 59, 89, 0.85) 0%, rgba(2, 40, 63, 0.92) 38%, #011B32 72%, #031F34 100%)',
+          'radial-gradient(ellipse at 14% 6%, rgba(16, 42, 67, 0.85) 0%, rgba(9, 27, 46, 0.92) 40%, #071320 75%, #050E18 100%)',
       }}
     >
       {/* Fullscreen Red Strobe Flashing Emergency Alert (Layar Berkedip Merah Darurat) */}
@@ -715,14 +715,14 @@ export default function DashboardPage() {
               <div key="monitoring" className="animate-view-transition">
                 {/* USB Reconnect Helper Alert if not connected (Khusus Desktop/Laptop) */}
                 {!isUsbConnected && (
-                  <div className="hidden md:flex mb-4 sm:mb-5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-3xl bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] text-[#0B223D] flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/90 shadow-[0_12px_30px_rgba(8,25,48,0.18)]">
+                  <div className="hidden md:flex mb-4 sm:mb-5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-3xl bg-gradient-to-br from-[#0B2038] via-[#091B2E] to-[#061322] text-white flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-50 to-cyan-100 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200/80 shadow-2xs">
+                      <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 border border-amber-400/35">
                         <Cable className="w-5 h-5" />
                       </div>
                       <div className="text-xs">
-                        <span className="font-bold text-[#0B223D]">Status Alat Fisik ESP32:</span>{' '}
-                        <span className="text-slate-600">
+                        <span className="font-bold text-amber-400">Status Alat Fisik ESP32:</span>{' '}
+                        <span className="text-blue-100/85">
                           Setelah cabut-pasang kabel USB / upload Arduino, klik tombol di samping agar browser mendengarkan port COM8 dan popup merah otomatis muncul saat tombol ditekan.
                         </span>
                       </div>
@@ -730,9 +730,9 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={handleConnectUsbGlobal}
-                      className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0F2C4D] to-[#194A7A] hover:from-[#153A63] hover:to-[#1E5992] active:scale-95 text-white text-xs font-bold transition-all shadow-md shrink-0 flex items-center gap-2 justify-center cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 border border-amber-300 shrink-0 flex items-center gap-2 justify-center cursor-pointer"
                     >
-                      <Cable className="w-4 h-4 text-cyan-300" />
+                      <Cable className="w-4 h-4 text-slate-950" />
                       <span>Sambungkan COM8</span>
                     </button>
                   </div>
@@ -861,23 +861,23 @@ export default function DashboardPage() {
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 text-[#70A3C4] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#124264] text-xs text-white placeholder-[#6899BA] bg-[#02243B]/90 focus:bg-[#042E4B] focus:outline-hidden focus:ring-2 focus:ring-cyan-400/35 focus:border-cyan-400/60 shadow-inner transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner transition-all"
                       />
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
                       onClick={() => setIsAddBankOpen(true)}
-                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold transition-all shadow-[0_0_18px_rgba(6,182,212,0.32)] active:scale-95 whitespace-nowrap border border-cyan-300/30 cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
-                      <PlusCircle className="w-3.5 h-3.5 text-white" />
+                      <PlusCircle className="w-3.5 h-3.5 text-slate-950" />
                       <span className="hidden xs:inline">Tambah Bank</span>
                       <span className="xs:hidden">+ Bank</span>
                     </button>
@@ -885,8 +885,8 @@ export default function DashboardPage() {
 
                   {/* Baris 2: Filter Chips Horizontal Scrollable */}
                   <div className="flex items-center gap-2 overflow-x-auto w-full pb-0.5 no-scrollbar">
-                    <span className="text-[10px] sm:text-xs font-bold text-[#6E90B2] uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
-                      <Filter className="w-3 h-3 text-cyan-400" />
+                    <span className="text-[10px] sm:text-xs font-bold text-blue-200/75 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0">
+                      <Filter className="w-3 h-3 text-amber-400" />
                       Filter:
                     </span>
                     {(['ALL', 'STANDBY', 'TRIGGERED', 'OFFLINE'] as const).map((filterKey) => (
@@ -895,8 +895,8 @@ export default function DashboardPage() {
                         onClick={() => setSelectedFilter(filterKey)}
                         className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           selectedFilter === filterKey
-                            ? 'bg-[#0C3F63] text-cyan-200 border border-cyan-400/70 shadow-[0_0_15px_rgba(34,211,238,0.24)] font-bold'
-                            : 'bg-[#02233A]/90 border border-[#144365] text-[#88B4D4] hover:text-white hover:border-cyan-400/45 hover:bg-[#063250]'
+                            ? 'bg-amber-500 text-slate-950 border border-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.28)] font-black'
+                            : 'bg-[#091B2E] border border-white/15 text-blue-200/80 hover:text-white hover:border-amber-400/50 hover:bg-[#0D253E]'
                         }`}
                       >
                         {filterKey === 'ALL'
@@ -913,9 +913,9 @@ export default function DashboardPage() {
 
                 {/* Grid Kartu Bank */}
                 {filteredDevices.length === 0 ? (
-                  <div className="bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl p-8 sm:p-12 text-center border border-white/90 shadow-[0_14px_34px_rgba(8,25,48,0.18)]">
-                    <p className="text-sm font-semibold text-[#0B223D]">Tidak ada data bank yang cocok</p>
-                    <p className="text-xs text-slate-500 mt-1">
+                  <div className="bg-gradient-to-br from-[#0B2038] via-[#091B2E] to-[#061322] rounded-3xl p-8 sm:p-12 text-center border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+                    <p className="text-sm font-semibold text-white">Tidak ada data bank yang cocok</p>
+                    <p className="text-xs text-blue-200/75 mt-1">
                       Coba ubah filter status atau kata kunci pencarian Anda.
                     </p>
                   </div>
@@ -944,15 +944,17 @@ export default function DashboardPage() {
             {activeTab === 'map' && (
               <div key="map" className="space-y-3.5 animate-view-transition">
                 {/* Header & Filter Peta Ringkas agar Ruang Peta Maksimal */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] px-4 py-3.5 sm:px-5 sm:py-4 rounded-3xl border border-white/90 shadow-[0_14px_34px_rgba(8,25,48,0.18)]">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-br from-[#0B2038] via-[#091B2E] to-[#061322] px-4 py-3.5 sm:px-5 sm:py-4 rounded-3xl border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
                   <div>
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-50 to-sky-100 border border-cyan-200 flex items-center justify-center text-cyan-700 shadow-2xs shrink-0">
-                        <MapIcon className="w-4 h-4 text-cyan-700" />
+                      <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400 shrink-0">
+                        <MapIcon className="w-4 h-4 text-amber-400" />
                       </div>
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold text-[#0B223D] leading-tight">Peta GIS Radar & Sebaran Bank Mitra</h3>
-                        <p className="text-[11px] sm:text-xs text-slate-600">
+                        <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
+                          <span className="text-amber-400">Peta GIS Radar</span> &amp; Sebaran Bank Mitra
+                        </h3>
+                        <p className="text-[11px] sm:text-xs text-blue-200/80">
                           Monitoring geospasial titik lokasi teller bank dan rute armada respon cepat Polresta Bandar Lampung
                         </p>
                       </div>
@@ -961,15 +963,15 @@ export default function DashboardPage() {
 
                   <div className="flex flex-wrap items-center gap-2.5">
                     {/* Filter Status Bank di Peta */}
-                    <div className="flex items-center gap-1 p-1 bg-[#E5EFFA] rounded-full border border-[#C9DCF0]">
+                    <div className="flex items-center gap-1 p-1 bg-[#061322] rounded-full border border-white/15">
                       {(['ALL', 'TRIGGERED', 'STANDBY', 'OFFLINE'] as const).map((filter) => (
                         <button
                           key={filter}
                           onClick={() => setSelectedFilter(filter)}
                           className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
                             selectedFilter === filter
-                              ? 'bg-gradient-to-r from-[#0B2442] to-[#144070] text-white shadow-sm font-bold'
-                              : 'text-slate-600 hover:text-[#0B223D]'
+                              ? 'bg-amber-500 text-slate-950 shadow-sm font-black'
+                              : 'text-blue-200/80 hover:text-white'
                           }`}
                         >
                           {filter === 'ALL'
@@ -986,7 +988,7 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Komponen Peta GIS Interaktif (Diperbesar Lebar & Tinggi) */}
-                <div className="relative z-0 isolate bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl border border-white/90 p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(8,25,48,0.22)] overflow-hidden" style={{ isolation: 'isolate' }}>
+                <div className="relative z-0 isolate bg-[#091B2E] rounded-3xl border border-white/15 p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
                   <MapWrapper 
                     height="clamp(650px, calc(100dvh - 185px), 980px)"
                     banks={filteredDevices.map((device) => ({
@@ -1110,12 +1112,12 @@ export default function DashboardPage() {
       />
 
       {/* Mobile Bottom Navigation Bar (Khusus Smartphone / Layar < lg) */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022137]/95 backdrop-blur-md border-t border-[#113D5E] text-white px-2 py-1.5 shadow-[0_-8px_28px_rgba(0,0,0,0.65)] flex items-center justify-around select-none">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#091B2E]/95 backdrop-blur-md border-t border-white/15 text-white px-2 py-1.5 shadow-[0_-8px_28px_rgba(0,0,0,0.65)] flex items-center justify-around select-none">
         <button
           type="button"
           onClick={() => setActiveTab('monitoring')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] relative active:scale-95 ${
-            activeTab === 'monitoring' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
+            activeTab === 'monitoring' ? 'text-amber-400 font-bold bg-amber-500/15' : 'text-blue-200/70 hover:text-white'
           }`}
         >
           <div className="relative">
@@ -1134,7 +1136,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('map')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'map' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
+            activeTab === 'map' ? 'text-amber-400 font-bold bg-amber-500/15' : 'text-blue-200/70 hover:text-white'
           }`}
         >
           <MapIcon className="w-5 h-5" />
@@ -1145,7 +1147,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('banks')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'banks' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
+            activeTab === 'banks' ? 'text-amber-400 font-bold bg-amber-500/15' : 'text-blue-200/70 hover:text-white'
           }`}
         >
           <Building2 className="w-5 h-5" />
@@ -1156,7 +1158,7 @@ export default function DashboardPage() {
           type="button"
           onClick={() => setActiveTab('polsek')}
           className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[54px] active:scale-95 ${
-            activeTab === 'polsek' ? 'text-cyan-300 font-bold bg-cyan-500/10' : 'text-[#7F9FBF] hover:text-white'
+            activeTab === 'polsek' ? 'text-amber-400 font-bold bg-amber-500/15' : 'text-blue-200/70 hover:text-white'
           }`}
         >
           <ShieldCheck className="w-5 h-5" />
@@ -1166,7 +1168,7 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
-          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[#7F9FBF] hover:text-white transition-all cursor-pointer min-w-[54px] active:scale-95"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-blue-200/70 hover:text-white transition-all cursor-pointer min-w-[54px] active:scale-95"
         >
           <Menu className="w-5 h-5" />
           <span className="text-[10px] tracking-tight mt-0.5">Menu</span>

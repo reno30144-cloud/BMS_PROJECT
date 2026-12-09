@@ -89,24 +89,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   const renderContent = (isMobileView: boolean) => (
-    <div className="flex flex-col h-full justify-between bg-gradient-to-b from-[#02283F] via-[#011B32] to-[#02172A] text-white select-none">
+    <div className="flex flex-col h-full justify-between bg-gradient-to-b from-[#091B2E] via-[#071525] to-[#06111E] text-white select-none">
       {/* Bagian Atas: Header Brand & Navigasi (Bisa scroll jika layar pendek) */}
       <div className="flex-1 min-h-0 overflow-y-auto">
         {/* Header Identitas Institusi Polresta */}
-        <div className="p-5 border-b border-[#113D5E] bg-[#022137]/85">
+        <div className="p-5 border-b border-white/10 bg-[#061322]/90">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
               {/* Lambang Polri Polresta */}
               <img
                 src="/polri-logo.png"
                 alt="Lambang Polri Polresta Bandar Lampung"
-                className="h-14 w-14 object-contain shrink-0 transition-transform duration-200 hover:scale-105 drop-shadow-[0_2px_10px_rgba(34,211,238,0.22)] cursor-pointer"
+                className="h-14 w-14 object-contain shrink-0 transition-transform duration-200 hover:scale-105 drop-shadow-[0_2px_10px_rgba(251,191,36,0.3)] cursor-pointer"
               />
 
               <div className="min-w-0">
                 {/* Badge BEMS */}
                 <div className="flex items-center gap-1.5 mb-1">
-                  <span className="text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-2.5 py-0.5 rounded-full font-mono shadow-[0_0_12px_rgba(6,182,212,0.35)]">
+                  <span className="text-[10px] font-black tracking-widest uppercase bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full font-mono shadow-[0_0_12px_rgba(245,158,11,0.35)]">
                     BEMS
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <h1 className="text-lg font-black text-white tracking-wider leading-none truncate">
                   POLRESTA
                 </h1>
-                <p className="text-xs font-semibold text-cyan-300 tracking-wide truncate mt-1">
+                <p className="text-xs font-semibold text-amber-400 tracking-wide truncate mt-1">
                   Bandar Lampung
                 </p>
               </div>
@@ -125,7 +125,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="p-2 rounded-xl text-[#8EB0D0] hover:text-white hover:bg-[#0F2A4A] min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-[#18385E]"
+                className="p-2 rounded-xl text-blue-200/80 hover:text-white hover:bg-[#0E2744] min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/15"
                 title="Tutup Menu Navigasi"
               >
                 <X className="w-5 h-5" />
@@ -134,17 +134,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Status Kesiagaan 24/7 & Posko */}
-          <div className="mt-4 pt-3 border-t border-[#113D5E] flex items-center justify-between text-[11px]">
-            <span className="flex items-center gap-2 text-[#A7C4E0]">
+          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span className="flex items-center gap-2 text-blue-100/90">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
               </span>
-              <span className="font-semibold text-[#B8D2EA] tracking-wide">
+              <span className="font-semibold text-blue-100/90 tracking-wide">
                 {userRole === 'admin' ? 'Command Center SPKT' : 'Node Polsek Wilayah'}
               </span>
             </span>
-            <span className="text-[10px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-0.5 rounded-full font-mono tracking-wider shadow-[0_0_10px_rgba(34,211,238,0.15)]">
+            <span className="text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-full font-mono tracking-wider shadow-[0_0_10px_rgba(245,158,11,0.15)]">
               24/7 SIAGA
             </span>
           </div>
@@ -166,14 +166,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm transition-all duration-200 cursor-pointer group active:scale-[0.98] ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#0C3F63] to-[#082B47] text-white font-bold border border-cyan-400/50 shadow-[0_0_20px_rgba(34,211,238,0.18)]'
-                    : 'text-[#89AECB] hover:text-white hover:bg-[#052E4A]/80 border border-transparent hover:border-[#144365]'
+                    ? 'bg-gradient-to-r from-[#112B48] to-[#0B1F36] text-white font-bold border border-amber-400/55 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
+                    : 'text-blue-200/75 hover:text-white hover:bg-[#0D233B]/80 border border-transparent hover:border-white/15'
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <Icon
                     className={`w-5 h-5 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
-                      isActive ? 'text-cyan-400 stroke-[2.4]' : 'text-[#6D8FAE] group-hover:text-cyan-300 stroke-[2]'
+                      isActive ? 'text-amber-400 stroke-[2.4]' : 'text-blue-200/60 group-hover:text-amber-300 stroke-[2]'
                     }`}
                   />
                   <span className={`truncate ${isActive ? 'font-bold text-white' : 'font-medium'}`}>
@@ -193,15 +193,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span
                       className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full ${
                         isActive
-                          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
-                          : 'bg-[#0D2542] text-[#8EB0D0] border border-[#193A60]'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                          : 'bg-[#061322] text-blue-200/80 border border-white/15'
                       }`}
                     >
                       {item.badge}
                     </span>
                   )}
                   {isActive && !item.badge && (
-                    <ChevronRight className="w-4 h-4 text-cyan-400 stroke-[2.5]" />
+                    <ChevronRight className="w-4 h-4 text-amber-400 stroke-[2.5]" />
                   )}
                 </div>
               </button>
@@ -211,54 +211,54 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bagian Bawah: Profil Operator & Status Konektivitas */}
-      <div className="shrink-0 p-4 border-t border-[#113D5E] bg-[#02192C]/95 backdrop-blur-xs">
+      <div className="shrink-0 p-4 border-t border-white/10 bg-[#061322]/95 backdrop-blur-xs">
         {/* Tombol Profil Operator */}
         <button
           onClick={() => setIsProfileOpen(true)}
           type="button"
-          className="w-full text-left p-2.5 bg-gradient-to-br from-[#042D4B] to-[#022036] hover:from-[#06385C] hover:to-[#032842] rounded-2xl border border-[#144365] hover:border-cyan-400/45 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between gap-2 shadow-md active:scale-[0.98]"
+          className="w-full text-left p-2.5 bg-[#091B2E] hover:bg-[#0D253E] rounded-2xl border border-white/15 hover:border-amber-400/45 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between gap-2 shadow-md active:scale-[0.98]"
           title="Klik untuk melihat Profil & Tentang Sistem"
         >
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            {/* Avatar Lingkaran Cyan-Blue */}
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center font-extrabold text-xs shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.3)] border border-cyan-300/60 group-hover:scale-105 transition-transform">
+            {/* Avatar Lingkaran Amber Gold */}
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center font-black text-xs shrink-0 shadow-[0_0_12px_rgba(245,158,11,0.3)] border border-amber-300/70 group-hover:scale-105 transition-transform">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <p className="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition-colors" title={operatorName}>
+                <p className="text-xs font-bold text-white truncate group-hover:text-amber-300 transition-colors" title={operatorName}>
                   {operatorName}
                 </p>
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
               </div>
               <div className="flex items-center gap-1.5 mt-1 min-w-0">
                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
                   userRole === 'admin'
-                    ? 'text-cyan-200 bg-cyan-500/20 border border-cyan-400/40'
-                    : 'text-indigo-200 bg-indigo-500/20 border border-indigo-400/40'
+                    ? 'text-amber-300 bg-amber-500/20 border border-amber-400/40'
+                    : 'text-blue-200 bg-blue-500/20 border border-blue-400/40'
                 }`}>
                   {userRole === 'admin' ? 'SUPER ADMIN' : 'POLSEK'}
                 </span>
-                <p className="text-[10px] text-[#8EB0D0] truncate min-w-0" title={operatorRole}>
+                <p className="text-[10px] text-blue-200/75 truncate min-w-0" title={operatorRole}>
                   {operatorRole.replace('Piket SPKT • ', '')}
                 </p>
               </div>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-[#6D8FAE] group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all shrink-0" />
         </button>
 
         {/* Tombol Logout */}
         <LogoutButton variant="sidebar" className="mb-3 rounded-xl" />
 
         {/* Telemetry Status Bar */}
-        <div className="flex items-center justify-between text-[11px] text-[#7F9FBF] px-1 pt-0.5">
-          <span className="flex items-center gap-1.5 text-[#9AB8D6] font-medium">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+        <div className="flex items-center justify-between text-[11px] text-blue-200/75 px-1 pt-0.5">
+          <span className="flex items-center gap-1.5 text-blue-100/90 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
             <span>Server Realtime</span>
           </span>
-          <span className="text-teal-300 font-mono text-[10px] font-bold flex items-center gap-1.5 bg-teal-500/15 px-2 py-0.5 rounded-full border border-teal-400/35 shadow-[0_0_10px_rgba(45,212,191,0.15)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+          <span className="text-emerald-300 font-mono text-[10px] font-bold flex items-center gap-1.5 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-400/35 shadow-[0_0_10px_rgba(52,211,153,0.15)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             TERKONEKSI
           </span>
         </div>
@@ -269,7 +269,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-72 h-full bg-[#011B32] text-white flex-col border-r border-[#0F3959] shrink-0 select-none shadow-[8px_0_32px_rgba(0,0,0,0.4)] z-30 relative overflow-hidden">
+      <aside className="hidden lg:flex w-72 h-full bg-[#071320] text-white flex-col border-r border-white/10 shrink-0 select-none shadow-[8px_0_32px_rgba(0,0,0,0.45)] z-30 relative overflow-hidden">
         {renderContent(false)}
       </aside>
 

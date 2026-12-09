@@ -176,23 +176,23 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07182E]/70 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl w-full max-w-xl shadow-2xl border border-white/90 overflow-hidden text-[#0B223D] animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
+        className="bg-[#091B2E] rounded-3xl w-full max-w-xl shadow-2xl border border-white/15 overflow-hidden text-white animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Modal */}
-        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-[#09203B] to-[#123963] text-white shrink-0">
+        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#061322] text-white shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-md">
-              <Edit3 className="w-5 h-5 text-cyan-300" />
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-md">
+              <Edit3 className="w-5 h-5 text-amber-400" />
             </div>
             <div>
               <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
                 <span>Edit Data Bank Mitra</span>
-                <span className="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full border border-cyan-400/35 font-mono font-bold">
+                <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-400/35 font-mono font-bold">
                   {device.deviceUid}
                 </span>
               </h3>
@@ -215,15 +215,15 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
           {/* Banner Error / Sukses */}
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+            <div className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-teal-600" />
+            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -231,8 +231,8 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
           {/* Section: Identitas Bank */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-[#1D3E63] mb-1">
-                Nama Bank <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-200 mb-1">
+                Nama Bank <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
                 <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -243,14 +243,14 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Contoh: BANK MANDIRI"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 font-semibold"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#1D3E63] mb-1">
-                Nama Kantor Cabang <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-200 mb-1">
+                Nama Kantor Cabang <span className="text-rose-400">*</span>
               </label>
               <input
                 type="text"
@@ -259,14 +259,14 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.branch}
                 onChange={handleChange}
                 placeholder="Contoh: KCP Tanjungkarang Kartini"
-                className="w-full px-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50"
+                className="w-full px-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1D3E63] mb-1">
-              UID Hardware Panic Button <span className="text-red-500">*</span>
+            <label className="block text-xs font-bold text-slate-200 mb-1">
+              UID Hardware Panic Button <span className="text-rose-400">*</span>
             </label>
             <div className="relative">
               <Cpu className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -277,7 +277,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.deviceUid}
                 onChange={handleChange}
                 placeholder="Contoh: ESPC32-B"
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 font-mono uppercase font-bold text-cyan-800"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono uppercase font-bold text-amber-300"
               />
             </div>
           </div>
@@ -285,8 +285,8 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
           {/* Section: Kontak & Wilayah */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-[#1D3E63] mb-1">
-                Nomor Telepon Darurat <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-200 mb-1">
+                Nomor Telepon Darurat <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -297,13 +297,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="0857xxxxxxxx / 0721-xxxx"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 font-mono"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#1D3E63] mb-1">
+              <label className="block text-xs font-bold text-slate-200 mb-1">
                 Pimpinan Cabang
               </label>
               <div className="relative">
@@ -314,13 +314,13 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.branchManager}
                   onChange={handleChange}
                   placeholder="Nama Pimpinan"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#1D3E63] mb-1">
+              <label className="block text-xs font-bold text-slate-200 mb-1">
                 Wilayah Polsek
               </label>
               <div className="relative">
@@ -331,7 +331,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.policeSector}
                   onChange={handleChange}
                   placeholder="Polsek Wilayah"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
@@ -339,8 +339,8 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
 
           {/* Section: Alamat Lengkap */}
           <div>
-            <label className="block text-xs font-bold text-[#1D3E63] mb-1">
-              Alamat Lengkap Kantor Bank <span className="text-red-500">*</span>
+            <label className="block text-xs font-bold text-slate-200 mb-1">
+              Alamat Lengkap Kantor Bank <span className="text-rose-400">*</span>
             </label>
             <div className="relative">
               <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -351,50 +351,50 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.address}
                 onChange={handleChange}
                 placeholder="Jl. Kartini No. 79, Tanjung Karang, Bandar Lampung..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#C8DCF0] text-xs text-[#0B223D] placeholder-slate-400 bg-white/95 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-cyan-400/50 leading-relaxed"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 leading-relaxed"
               />
             </div>
           </div>
 
           {/* Section: Titik Koordinat GPS */}
-          <div className="p-4 rounded-2xl bg-white/80 border border-[#D4E3F3] space-y-3">
+          <div className="p-4 rounded-2xl bg-[#061322] border border-white/15 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#0B223D] flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-cyan-700" />
-                <span>Titik Koordinat GPS (Latitude & Longitude)</span>
+              <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-amber-400" />
+                <span>Titik Koordinat GPS (Latitude &amp; Longitude)</span>
               </span>
-              <span className="text-[10px] text-slate-500">Peta & Navigasi Polisi</span>
+              <span className="text-[10px] text-blue-200/75">Peta &amp; Navigasi Polisi</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-[#1D3E63] mb-1">Latitude</label>
+                <label className="block text-[11px] font-semibold text-slate-200 mb-1">Latitude</label>
                 <input
                   type="text"
                   name="latitude"
                   value={form.latitude}
                   onChange={handleCoordinateChange}
                   placeholder="-5.421690"
-                  className="w-full px-3 py-1.5 rounded-lg border border-[#C8DCF0] text-xs font-mono text-[#0B223D] bg-white focus:ring-2 focus:ring-cyan-400/50 focus:outline-hidden"
+                  className="w-full px-3 py-1.5 rounded-lg border border-white/15 text-xs font-mono text-white bg-[#091B2E] focus:ring-2 focus:ring-amber-400 focus:border-amber-400 focus:outline-hidden"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#1D3E63] mb-1">Longitude</label>
+                <label className="block text-[11px] font-semibold text-slate-200 mb-1">Longitude</label>
                 <input
                   type="text"
                   name="longitude"
                   value={form.longitude}
                   onChange={handleCoordinateChange}
                   placeholder="105.253298"
-                  className="w-full px-3 py-1.5 rounded-lg border border-[#C8DCF0] text-xs font-mono text-[#0B223D] bg-white focus:ring-2 focus:ring-cyan-400/50 focus:outline-hidden"
+                  className="w-full px-3 py-1.5 rounded-lg border border-white/15 text-xs font-mono text-white bg-[#091B2E] focus:ring-2 focus:ring-amber-400 focus:border-amber-400 focus:outline-hidden"
                 />
               </div>
             </div>
 
             {/* Panduan Akurasi */}
-            <div className="bg-gradient-to-r from-sky-50 to-cyan-50 border border-cyan-200 rounded-xl p-2.5 text-xs text-[#0B223D] space-y-1">
+            <div className="bg-[#091B2E] border border-amber-400/30 rounded-xl p-2.5 text-xs text-blue-100/90 space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-cyan-800 text-[10px] flex items-center gap-1">
+                <span className="font-bold text-amber-300 text-[10px] flex items-center gap-1">
                   <span>🎯</span> Cara Pin 100% Tepat di Google Maps:
                 </span>
                 <a
@@ -403,45 +403,45 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-cyan-800 hover:text-cyan-950 font-bold text-[10px] bg-white px-2.5 py-0.5 rounded-full border border-cyan-200 hover:border-cyan-400 transition-colors"
+                  className="inline-flex items-center gap-1 text-slate-950 hover:bg-amber-400 font-bold text-[10px] bg-amber-500 px-2.5 py-0.5 rounded-full border border-amber-300 transition-colors"
                 >
                   <ExternalLink className="w-2.5 h-2.5" />
                   Buka Maps
                 </a>
               </div>
-              <p className="text-[10px] text-slate-600 leading-relaxed">
-                <strong>Klik kanan</strong> tepat di atap gedung bank &gt; klik angka koordinat untuk copy (contoh: <code className="bg-white text-cyan-800 px-1 py-0.2 rounded font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong>paste langsung</strong> ke kolom Latitude di atas.
+              <p className="text-[10px] text-blue-200/80 leading-relaxed">
+                <strong className="text-white">Klik kanan</strong> tepat di atap gedung bank &gt; klik angka koordinat untuk copy (contoh: <code className="bg-[#061322] text-amber-300 px-1 py-0.2 rounded font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
               </p>
             </div>
 
             {/* Quick Presets */}
-            <div className="pt-2 border-t border-[#D5E4F3] flex flex-wrap items-center gap-1.5 text-[10px]">
-              <span className="text-slate-500 font-semibold mr-1">Preset Cepat:</span>
+            <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5 text-[10px]">
+              <span className="text-blue-200/75 font-semibold mr-1">Preset Cepat:</span>
               <button
                 type="button"
                 onClick={() => handleApplyPreset('-5.414800', '105.254800')}
-                className="px-2.5 py-0.5 rounded-full bg-white hover:bg-cyan-50 border border-[#C8DCF0] hover:border-cyan-400 text-[#0B223D] cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full bg-[#091B2E] hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/50 text-blue-100 hover:text-amber-300 cursor-pointer"
               >
                 Tj. Karang Kartini
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPreset('-5.419800', '105.258500')}
-                className="px-2.5 py-0.5 rounded-full bg-white hover:bg-cyan-50 border border-[#C8DCF0] hover:border-cyan-400 text-[#0B223D] cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full bg-[#091B2E] hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/50 text-blue-100 hover:text-amber-300 cursor-pointer"
               >
                 Raden Intan
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPreset('-5.448500', '105.266200')}
-                className="px-2.5 py-0.5 rounded-full bg-white hover:bg-cyan-50 border border-[#C8DCF0] hover:border-cyan-400 text-[#0B223D] cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full bg-[#091B2E] hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/50 text-blue-100 hover:text-amber-300 cursor-pointer"
               >
                 Teluk Betung
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPreset('-5.385200', '105.260500')}
-                className="px-2.5 py-0.5 rounded-full bg-white hover:bg-cyan-50 border border-[#C8DCF0] hover:border-cyan-400 text-[#0B223D] cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full bg-[#091B2E] hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/50 text-blue-100 hover:text-amber-300 cursor-pointer"
               >
                 Kedaton
               </button>
@@ -449,28 +449,28 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
           </div>
 
           {/* Action Footer */}
-          <div className="pt-4 border-t border-[#D5E4F3] flex items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#0B223D] bg-white hover:bg-[#EAF3FC] border border-[#C8DCF0] transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] border border-white/15 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#0F2C4D] to-[#194A7A] hover:from-[#153A63] hover:to-[#1E5992] border border-[#1F5387] flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl text-xs font-black text-slate-950 bg-amber-500 hover:bg-amber-400 border border-amber-300 flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-cyan-300" />
+                  <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
                   <span>Menyimpan Perubahan...</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-cyan-300" />
+                  <CheckCircle2 className="w-4 h-4 text-slate-950" />
                   <span>Simpan Perubahan</span>
                 </>
               )}

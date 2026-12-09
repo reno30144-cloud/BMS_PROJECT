@@ -63,17 +63,17 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07182E]/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-gradient-to-br from-white via-[#F6FAFF] to-[#E6F0FC] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-white/90 text-[#0B223D] animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-[#091B2E] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-white/15 text-white animate-in zoom-in-95 duration-200">
         {/* Header Modal */}
-        <div className="bg-gradient-to-r from-[#09203B] to-[#123963] text-white p-6 flex items-center justify-between border-b border-white/10">
+        <div className="bg-[#061322] text-white p-6 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-red-500/20 flex items-center justify-center border border-red-400/40 text-red-300">
-              <ShieldAlert className="w-6 h-6 text-red-300" />
+            <div className="w-11 h-11 rounded-2xl bg-rose-500/20 flex items-center justify-center border border-rose-400/40 text-rose-400">
+              <ShieldAlert className="w-6 h-6 text-rose-400" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold tracking-widest uppercase text-red-300">
+                <span className="text-xs font-bold tracking-widest uppercase text-rose-300">
                   KONFIRMASI PENGHAPUSAN
                 </span>
               </div>
@@ -94,8 +94,8 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
         {/* Konten & Peringatan */}
         <div className="p-6 space-y-5">
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-700">
-              <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-500/40 flex items-start gap-2.5 text-xs text-rose-200">
+              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <p className="font-bold">Gagal Menghapus</p>
                 <p className="mt-0.5">{errorMsg}</p>
@@ -104,8 +104,8 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
           )}
 
           {successMsg && (
-            <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-200 flex items-start gap-2.5 text-xs text-teal-800">
-              <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-start gap-2.5 text-xs text-emerald-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <p className="font-bold">Berhasil Dihapus</p>
                 <p className="mt-0.5">{successMsg}</p>
@@ -114,29 +114,29 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
           )}
 
           {/* Kartu Ringkasan Polsek yang Akan Dihapus */}
-          <div className="p-4 rounded-2xl bg-white/85 border border-[#D4E3F3] space-y-2 shadow-2xs">
+          <div className="p-4 rounded-2xl bg-[#061322] border border-white/15 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold text-[#0D2B4E] bg-[#EAF3FD] px-2 py-0.5 rounded border border-[#C5DCF2]">
+              <span className="text-[10px] font-mono font-bold text-amber-300 bg-[#091B2E] px-2 py-0.5 rounded border border-amber-400/35">
                 {polsek.code || 'POLSEK-NODE'}
               </span>
-              <span className="flex items-center gap-1 text-[10px] font-bold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-200">
-                <Server className="w-3 h-3 text-cyan-600" />
+              <span className="flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-400/35">
+                <Server className="w-3 h-3 text-amber-400" />
                 SIMPUL SERVER
               </span>
             </div>
-            <h4 className="text-base font-bold text-[#0B223D] leading-snug">
+            <h4 className="text-base font-bold text-white leading-snug">
               {polsek.name}
             </h4>
-            <div className="flex items-start gap-1.5 text-xs text-slate-600">
-              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-1.5 text-xs text-blue-200/80">
+              <MapPin className="w-3.5 h-3.5 text-amber-400/80 shrink-0 mt-0.5" />
               <span className="leading-relaxed">{polsek.address}</span>
             </div>
           </div>
 
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 text-xs text-red-900 flex items-start gap-3">
-            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+          <div className="bg-rose-950/60 border border-rose-500/40 rounded-2xl p-3.5 text-xs text-rose-100 flex items-start gap-3">
+            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              Tindakan ini akan <strong>menghapus simpul server</strong> dari sistem BEMS dan menghilangkan penanda radar lokasi Polsek pada peta GIS Polresta.
+              Tindakan ini akan <strong className="text-white">menghapus simpul server</strong> dari sistem BEMS dan menghilangkan penanda radar lokasi Polsek pada peta GIS Polresta.
             </p>
           </div>
 
@@ -146,7 +146,7 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              className="px-5 py-2.5 rounded-full border border-[#C8DCF0] text-xs font-semibold text-slate-600 hover:text-[#0B223D] hover:bg-white transition-colors disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
             >
               Batal
             </button>
@@ -154,7 +154,7 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
               type="button"
               onClick={handleDelete}
               disabled={isDeleting}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg disabled:opacity-50 active:scale-95 cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-md hover:shadow-lg disabled:opacity-50 active:scale-95 cursor-pointer"
             >
               {isDeleting ? (
                 <>
