@@ -16,7 +16,7 @@ import { alarmAudio } from '@/lib/audio-alert';
 import { supabase, isSupabaseConfigured, clearAuthCookie } from '@/lib/supabase';
 import { INITIAL_DEVICES } from '@/lib/demo-data';
 import { INITIAL_POLSEKS } from '@/lib/polsek-store';
-import { AlertTriangle, Filter, Search, Radio, LayoutGrid, Map as MapIcon, PlusCircle, Cable, Navigation, PhoneCall, ExternalLink, Car, Volume2, ShieldCheck, Menu, Building2, History } from 'lucide-react';
+import { AlertTriangle, Filter, Search, Radio, LayoutGrid, Map as MapIcon, PlusCircle, Cable, Navigation, PhoneCall, ExternalLink, Car, Volume2, ShieldCheck, Menu, Building2, History, X } from 'lucide-react';
 import { MapWrapper } from '@/components/MapWrapper';
 import { AddBankModal } from '@/components/AddBankModal';
 import { EmergencyAlertModal } from '@/components/EmergencyAlertModal';
@@ -40,9 +40,13 @@ export default function DashboardPage() {
   const [lastAlertedTriggerTime, setLastAlertedTriggerTime] = useState<string | null>(null);
   const [dismissedIncidentTime, setDismissedIncidentTime] = useState<string | null>(null);
 
-  // Kunci penahan pemulihan status: Mencegah race condition polling saat admin baru saja me-reset insiden
+  // Kunci penahan pemulihan status & cache signature agar polling 1.5s tidak memicu re-render berulang saat data tetap sama
   const recentlyResetUidsRef = React.useRef<{ [uid: string]: number }>({});
   const resolvedTriggerTimesRef = React.useRef<Set<string>>(new Set());
+  const isFetchingStatusRef = React.useRef<boolean>(false);
+  const lastDevicesSigRef = React.useRef<string>('');
+  const lastLogsSigRef = React.useRef<string>('');
+  const lastPolsekSigRef = React.useRef<string>('');
 
   // Kunci Status Darurat Aktif: Sirine TIDAK AKAN PERNAH BERHENTI sebelum admin menekan Reset
   const [activeEmergencyUids, setActiveEmergencyUids] = useState<string[]>([]);
@@ -142,21 +146,31 @@ export default function DashboardPage() {
     }
   }, []);
 
-  // Fetch device states from server API
-  const fetchStatus = useCallback(async () => {
+  // Fetch device & polsek states from server API secara paralel tanpa memicu re-render jika data identik
+  const fetchStatus = useCallback(async (force = false) => {
+    if (isFetchingStatusRef.current && !force) return;
+    isFetchingStatusRef.current = true;
     try {
-      const res = await fetch(`/api/v1/devices?_t=${Date.now()}`, {
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'Pragma': 'no-cache',
-        },
-      });
+      const ts = Date.now();
+      const [res, polsekRes] = await Promise.all([
+        fetch(`/api/v1/devices?_t=${ts}`, {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache',
+          },
+        }),
+        fetch(`/api/v1/polsek?_t=${ts}`, {
+          cache: 'no-store',
+        }).catch(() => null),
+      ]);
+
       if (res.status === 401 && typeof window !== 'undefined') {
         clearAuthCookie();
         window.location.href = '/login';
         return;
       }
+
       if (res.ok) {
         const json = await res.json();
         if (json.data?.devices) {
@@ -170,61 +184,79 @@ export default function DashboardPage() {
             return d;
           });
 
-          // Sinkronkan daftar perangkat yang berstatus TRIGGERED langsung dari server
-          const serverTriggered = incomingDevices
-            .filter((d) => d.status === 'TRIGGERED')
-            .map((d) => d.deviceUid);
+          const devicesSig = JSON.stringify(incomingDevices);
+          if (force || devicesSig !== lastDevicesSigRef.current) {
+            lastDevicesSigRef.current = devicesSig;
 
-          // Update activeEmergencyUids langsung mengikuti server
-          activeEmergencyUidsRef.current = serverTriggered;
-          setActiveEmergencyUids(serverTriggered);
+            // Sinkronkan daftar perangkat yang berstatus TRIGGERED langsung dari server
+            const serverTriggered = incomingDevices
+              .filter((d) => d.status === 'TRIGGERED')
+              .map((d) => d.deviceUid);
 
-          // Update state devices langsung dari server
-          setDevices(incomingDevices);
+            activeEmergencyUidsRef.current = serverTriggered;
+            setActiveEmergencyUids(serverTriggered);
+            setDevices(incomingDevices);
 
-          // Simpan ke cache lokal agar refresh berikutnya langsung instan sinkron
-          if (typeof window !== 'undefined') {
-            try {
-              localStorage.setItem('bems_cached_devices', JSON.stringify(incomingDevices));
-            } catch {}
-          }
+            if (typeof window !== 'undefined') {
+              try {
+                localStorage.setItem('bems_cached_devices', devicesSig);
+              } catch {}
+            }
 
-          // Jika SEMUA perangkat di server sudah berstatus STANDBY:
-          // Otomatis matikan sirine dan tutup popup darurat di seluruh layar client yang sedang terbuka
-          if (serverTriggered.length === 0) {
-            alarmAudio.stop();
-            setIsEmergencyAlertOpen(false);
-            setEmergencyAlertTargetDevice(null);
-            setResetTargetDevice(null);
+            if (serverTriggered.length === 0) {
+              alarmAudio.stop();
+              setIsEmergencyAlertOpen(false);
+              setEmergencyAlertTargetDevice(null);
+              setResetTargetDevice(null);
+            }
           }
         }
         if (json.data?.logs) {
-          setLogs(json.data.logs);
+          const logsSig = JSON.stringify(json.data.logs);
+          if (force || logsSig !== lastLogsSigRef.current) {
+            lastLogsSigRef.current = logsSig;
+            setLogs(json.data.logs);
+          }
         }
       }
 
-      // Ambil daftar simpul server kantor polsek dari API
-      try {
-        const polsekRes = await fetch(`/api/v1/polsek?_t=${Date.now()}`, {
-          cache: 'no-store',
-        });
-        if (polsekRes.ok) {
-          const polsekJson = await polsekRes.json();
-          if (polsekJson.data && Array.isArray(polsekJson.data)) {
+      if (polsekRes && polsekRes.ok) {
+        const polsekJson = await polsekRes.json();
+        if (polsekJson.data && Array.isArray(polsekJson.data)) {
+          const polsekSig = JSON.stringify(polsekJson.data);
+          if (force || polsekSig !== lastPolsekSigRef.current) {
+            lastPolsekSigRef.current = polsekSig;
             setPoliceStations(polsekJson.data);
           }
         }
-      } catch {
-        // Fallback tetap menggunakan data polsek yang sudah ada
       }
     } catch {
       // Fallback gracefully to existing state in case of network glitch
+    } finally {
+      isFetchingStatusRef.current = false;
     }
+  }, []);
+
+  // Preload komponen MapDashboard & GeoJSON saat idle agar klik tab Peta GIS Radar instan
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const warmupTimer = setTimeout(() => {
+      void import('@/components/MapDashboard').catch(() => {});
+      if (!(window as any).__bemsBandarLampungGeoJson) {
+        fetch('/bandarlampung.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data) (window as any).__bemsBandarLampungGeoJson = data;
+          })
+          .catch(() => {});
+      }
+    }, 350);
+    return () => clearTimeout(warmupTimer);
   }, []);
 
   // Supabase Realtime WebSocket subscription & Periodik Polling
   useEffect(() => {
-    fetchStatus();
+    fetchStatus(true);
 
     // 1. WebSocket Realtime Supabase (untuk update sub-detik jika didukung)
     const client = supabase;
@@ -391,7 +423,7 @@ export default function DashboardPage() {
     }
 
     const endTime = performance.now();
-    await fetchStatus();
+    void fetchStatus(true);
 
     return Math.round(endTime - startTime);
   };
@@ -586,8 +618,8 @@ export default function DashboardPage() {
       }
     }
 
-    // 8. Kirim sinyal reset ke backend
-    await fetch('/api/v1/emergency/reset', {
+    // 8. Kirim sinyal reset ke backend secara non-blocking agar UI langsung bebas jeda
+    void fetch('/api/v1/emergency/reset', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -597,8 +629,9 @@ export default function DashboardPage() {
         operator_name: operatorName,
         resolution_notes: notes,
       }),
-    });
-    await fetchStatus();
+    })
+      .then(() => fetchStatus(true))
+      .catch(() => {});
   };
 
   // Membersihkan seluruh jejak audit log insiden (Khusus Super Admin SPKT)
@@ -861,14 +894,24 @@ export default function DashboardPage() {
                   {/* Baris 1: Pencarian & Tambah Bank */}
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Cari bank, cabang, alamat..."
-                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/20 text-sm sm:text-base text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner transition-all"
+                        className="w-full pl-11 pr-10 py-3 rounded-xl border border-white/20 text-sm sm:text-base text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner transition-all"
                       />
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer active:scale-90"
+                          title="Bersihkan pencarian"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}

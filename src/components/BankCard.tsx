@@ -54,7 +54,7 @@ export const BankCard: React.FC<BankCardProps> = ({
     try {
       await onSimulateTrigger(deviceUid);
     } finally {
-      setTimeout(() => setIsTriggering(false), 2500);
+      setTimeout(() => setIsTriggering(false), 450);
     }
   };
 
@@ -111,12 +111,12 @@ export const BankCard: React.FC<BankCardProps> = ({
 
   return (
     <div
-      className={`relative h-full rounded-3xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+      className={`relative h-full rounded-3xl transition-all duration-150 flex flex-col justify-between overflow-hidden ${
         isTriggered
           ? 'bg-gradient-to-br from-rose-950/95 via-[#220B13] to-[#13060B] border-2 border-red-500 shadow-[0_14px_34px_rgba(220,38,38,0.35)]'
           : isOffline
-          ? 'bg-gradient-to-br from-[#0B1E33] via-[#091B2E] to-[#061322] border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:border-amber-400/40'
-          : 'bg-gradient-to-br from-[#0D233B] via-[#091B2E] to-[#061322] border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50'
+          ? 'bg-gradient-to-br from-[#0B1E33] via-[#091B2E] to-[#061322] border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:border-amber-400/50 hover:shadow-[0_18px_38px_rgba(245,158,11,0.16)]'
+          : 'bg-gradient-to-br from-[#0D233B] via-[#091B2E] to-[#061322] border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(245,158,11,0.2)] hover:border-amber-400/60'
       }`}
     >
       {/* Top Banner Ribbon for Triggered state */}

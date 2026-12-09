@@ -20,6 +20,10 @@ import { supabase, setAuthCookie } from '@/lib/supabase';
 export default function LoginPage() {
   const router = useRouter();
 
+  React.useEffect(() => {
+    router.prefetch('/');
+  }, [router]);
+
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -103,17 +107,25 @@ export default function LoginPage() {
       setAuthCookie(result.session.access_token, result.session.expires_in ?? 60 * 60 * 24 * 7);
 
       if (supabase && result.session.refresh_token) {
-        await supabase.auth.setSession({
-          access_token: result.session.access_token,
-          refresh_token: result.session.refresh_token,
-        });
+        void supabase.auth
+          .setSession({
+            access_token: result.session.access_token,
+            refresh_token: result.session.refresh_token,
+          })
+          .catch(() => {});
+      }
+
+      if (typeof window !== 'undefined') {
+        try {
+          sessionStorage.setItem('bems_boot_shown', 'true');
+        } catch {}
       }
 
       setIsAuthorized(true);
       setIsLoading(false);
 
       const startTime = Date.now();
-      const authDuration = 750;
+      const authDuration = 220;
       const progressTimer = setInterval(() => {
         const elapsed = Date.now() - startTime;
         const currentProgress = Math.min(100, Math.round((elapsed / authDuration) * 100));
@@ -121,15 +133,10 @@ export default function LoginPage() {
 
         if (currentProgress >= 100) {
           clearInterval(progressTimer);
-          setTimeout(() => {
-            setIsTransitioningOut(true);
-            setTimeout(() => {
-              router.push('/');
-              router.refresh();
-            }, 300);
-          }, 120);
+          setIsTransitioningOut(true);
+          router.push('/');
         }
-      }, 25);
+      }, 20);
     } catch {
       setErrorMessage('Gagal terhubung ke server autentikasi. Periksa koneksi jaringan Anda.');
       triggerShake();

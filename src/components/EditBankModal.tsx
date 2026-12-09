@@ -81,6 +81,14 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
     }
   }, [device, isOpen]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen && !isSubmitting) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isSubmitting, onClose]);
+
   if (!isOpen || !device) return null;
 
   const handleChange = (

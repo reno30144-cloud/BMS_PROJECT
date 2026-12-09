@@ -81,7 +81,7 @@ export const SystemBootSplash: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
 
     const startTime = Date.now();
-    const duration = 1350; // ms
+    const duration = 420; // ms - boot cepat & responsif
 
     const timer = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -101,14 +101,12 @@ export const SystemBootSplash: React.FC = () => {
 
       if (rawProgress >= 100) {
         clearInterval(timer);
+        setIsExiting(true);
         setTimeout(() => {
-          setIsExiting(true);
-          setTimeout(() => {
-            setIsComplete(true);
-          }, 600);
-        }, 180);
+          setIsComplete(true);
+        }, 220);
       }
-    }, 25);
+    }, 20);
 
     return () => {
       clearInterval(timer);
@@ -124,7 +122,7 @@ export const SystemBootSplash: React.FC = () => {
   return (
     <div
       onClick={finishFast}
-      className={`fixed inset-0 z-[99999] bg-[#071320] flex flex-col items-center justify-center p-4 select-none cursor-pointer overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[99999] bg-[#071320] flex flex-col items-center justify-center p-4 select-none cursor-pointer overflow-hidden transition-all duration-200 ease-out ${
         isExiting
           ? 'opacity-0 scale-105 pointer-events-none blur-sm'
           : 'opacity-100 scale-100'

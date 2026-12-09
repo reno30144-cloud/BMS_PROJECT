@@ -23,28 +23,28 @@ const DynamicMapDashboard = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="relative w-full h-[78vh] min-h-[640px] rounded-2xl overflow-hidden border border-[#18385E] bg-[#051224] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
+      <div className="relative w-full h-[78vh] min-h-[640px] rounded-2xl overflow-hidden border border-white/15 bg-[#071320] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
         {/* Radar Pulse Effect */}
         <div className="relative flex items-center justify-center mb-5">
-          <div className="w-16 h-16 rounded-full border border-cyan-400/30 animate-ping absolute" />
-          <div className="w-12 h-12 rounded-full border-2 border-cyan-500/20 border-t-cyan-400 animate-spin" />
-          <div className="w-8 h-8 rounded-full bg-cyan-500/15 flex items-center justify-center absolute">
-            <Radio className="w-4 h-4 text-cyan-400" />
+          <div className="w-16 h-16 rounded-full border border-amber-400/35 animate-ping absolute" />
+          <div className="w-12 h-12 rounded-full border-2 border-amber-500/20 border-t-amber-400 animate-spin" />
+          <div className="w-8 h-8 rounded-full bg-amber-500/15 flex items-center justify-center absolute">
+            <Radio className="w-4 h-4 text-amber-400" />
           </div>
         </div>
 
         {/* Loading Texts */}
-        <h3 className="text-base font-semibold text-white tracking-wide">
+        <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
           Memuat Peta Pemantauan BEMS...
         </h3>
-        <p className="text-xs text-[#85A6C7] max-w-sm mt-1.5 leading-relaxed">
-          Menginisialisasi modul GIS, batas wilayah kecamatan Bandar Lampung, dan telemetri lokasi perbankan & polsek.
+        <p className="text-xs sm:text-sm text-slate-200 max-w-sm mt-1.5 leading-relaxed">
+          Menginisialisasi modul GIS, batas wilayah kecamatan Bandar Lampung, dan telemetri lokasi perbankan &amp; polsek.
         </p>
 
         {/* Skeleton Shimmer Pill */}
-        <div className="mt-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A1F38] border border-cyan-400/30 text-[11px] text-cyan-300 font-mono">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-          Menyiapkan Map Engine (Client-Side Only)
+        <div className="mt-4 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091B2E] border border-amber-400/40 text-xs text-amber-200 font-mono">
+          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+          Menyiapkan Map Engine...
         </div>
       </div>
     ),

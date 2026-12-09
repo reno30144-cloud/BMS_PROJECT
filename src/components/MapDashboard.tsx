@@ -267,8 +267,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
   const zoomLevel = 12;
 
   // State untuk data batas GeoJSON & interaksi poligon kecamatan
-  const [geoData, setGeoData] = useState<any>(null);
-  const [isLoadingGeo, setIsLoadingGeo] = useState<boolean>(true);
+  const [geoData, setGeoData] = useState<any>(() =>
+    typeof window !== 'undefined' ? (window as any).__bemsBandarLampungGeoJson || null : null
+  );
+  const [isLoadingGeo, setIsLoadingGeo] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? !(window as any).__bemsBandarLampungGeoJson : true
+  );
   const [selectedKecamatan, setSelectedKecamatan] = useState<string | null>(null);
   const selectedKecamatanRef = React.useRef<string | null>(null);
   const geoJsonLayerRef = React.useRef<L.GeoJSON | null>(null);
@@ -315,8 +319,14 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
     };
   }, [activeRouteTarget]);
 
-  // Ambil data batas wilayah dari /bandarlampung.json (folder public)
+  // Ambil data batas wilayah dari /bandarlampung.json (dengan cache memori agar instan saat pindah tab)
   useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).__bemsBandarLampungGeoJson) {
+      setGeoData((window as any).__bemsBandarLampungGeoJson);
+      setIsLoadingGeo(false);
+      return;
+    }
+
     let isMounted = true;
 
     fetch('/bandarlampung.json')
@@ -325,6 +335,9 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
         return res.json();
       })
       .then((data) => {
+        if (typeof window !== 'undefined') {
+          (window as any).__bemsBandarLampungGeoJson = data;
+        }
         if (isMounted) {
           setGeoData(data);
           setIsLoadingGeo(false);

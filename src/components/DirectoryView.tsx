@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Building2, MapPin, Phone, UserCheck, Shield, Edit3 } from 'lucide-react';
+import { Search, Building2, MapPin, Phone, UserCheck, Shield, Edit3, X } from 'lucide-react';
 import { Device, PoliceStation } from '@/types/bems';
 import { EditBankModal } from '@/components/EditBankModal';
 
@@ -49,14 +49,24 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
 
         {/* Kolom Pencarian */}
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari bank, cabang, alamat, UID..."
-            className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
+            className="w-full pl-11 pr-10 py-3 rounded-xl border border-white/20 text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer active:scale-90"
+              title="Bersihkan pencarian"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -76,7 +86,7 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
           {filteredBanks.map((d) => (
             <div
               key={d.id}
-              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50 transition-all flex flex-col justify-between"
+              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_42px_rgba(245,158,11,0.2)] hover:border-amber-400/60 transition-all duration-150 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">

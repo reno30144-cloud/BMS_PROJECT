@@ -75,6 +75,14 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
     return () => clearInterval(timer);
   }, [device?.lastTriggeredAt]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !device) return null;
 
   // Koordinat bank & kalkulasi rute dari Mako Polresta
@@ -93,9 +101,15 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={onClose}
+    >
       {/* Outer Tactical Alert Modal Card */}
-      <div className="relative w-full max-w-2xl bg-[#091B2E] rounded-3xl shadow-2xl border-2 border-red-500 overflow-hidden transform animate-in zoom-in-95 duration-200 text-white max-h-[92dvh] flex flex-col">
+      <div
+        className="relative w-full max-w-2xl bg-[#091B2E] rounded-3xl shadow-2xl border-2 border-red-500 overflow-hidden transform animate-in zoom-in-95 duration-150 text-white max-h-[92dvh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Top Header: Solid Police Red Alert */}
         <div className="relative bg-red-600 text-white p-4 sm:p-6 border-b border-red-700 overflow-hidden shrink-0">

@@ -60,6 +60,14 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
     }
   }, [polsek]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen && !isSubmitting) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isSubmitting, onClose]);
+
   if (!isOpen || !polsek) return null;
 
   const handleChange = (
@@ -153,8 +161,16 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto">
-      <div className="bg-[#091B2E] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-white/15 text-white animate-in zoom-in-95 duration-200 my-8">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto"
+      onClick={() => {
+        if (!isSubmitting) onClose();
+      }}
+    >
+      <div
+        className="bg-[#091B2E] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-white/15 text-white animate-in zoom-in-95 duration-150 my-8"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header Modal - Midnight Navy & Amber Gold */}
         <div className="bg-[#061322] text-white p-6 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-3">

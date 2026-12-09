@@ -46,6 +46,14 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
     }
   }, [devices, selectedUid]);
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const currentDevice = devices.find((d) => d.deviceUid === selectedUid) || devices[0];
@@ -97,8 +105,14 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[#091B2E] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/15 animate-in zoom-in-95 duration-200 text-white max-h-[92dvh] flex flex-col">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={onClose}
+    >
+      <div
+        className="bg-[#091B2E] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/15 animate-in zoom-in-95 duration-150 text-white max-h-[92dvh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="bg-[#061322] text-white p-6 flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">

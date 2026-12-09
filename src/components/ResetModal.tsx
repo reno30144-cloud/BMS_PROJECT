@@ -29,6 +29,14 @@ export const ResetModal: React.FC<ResetModalProps> = ({
     }
   }, [defaultOperatorName]);
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen && !isSubmitting) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isSubmitting, onClose]);
+
   if (!isOpen || !device) return null;
 
   const quickTemplates = [
@@ -49,8 +57,16 @@ export const ResetModal: React.FC<ResetModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[#091B2E] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/15 animate-in zoom-in-95 duration-200 max-h-[92dvh] flex flex-col text-white">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={() => {
+        if (!isSubmitting) onClose();
+      }}
+    >
+      <div
+        className="bg-[#091B2E] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/15 animate-in zoom-in-95 duration-150 max-h-[92dvh] flex flex-col text-white"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Modal Header */}
         <div className="bg-[#061322] text-white p-4 sm:p-6 flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">

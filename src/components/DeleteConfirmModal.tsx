@@ -32,6 +32,14 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen && !isDeleting) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isDeleting, onClose]);
+
   if (!isOpen || !device) return null;
 
   const bankName = device.bank?.name || 'Bank Mitra';
@@ -78,8 +86,16 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[#091B2E] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-rose-500/40 text-white animate-in zoom-in-95 duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={() => {
+        if (!isDeleting) onClose();
+      }}
+    >
+      <div
+        className="bg-[#091B2E] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-rose-500/40 text-white animate-in zoom-in-95 duration-150"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header Peringatan Bahaya / Destructive Action */}
         <div className="bg-gradient-to-r from-red-600 to-rose-700 text-white p-5 flex items-center justify-between border-b border-red-500/40">
           <div className="flex items-center gap-3">

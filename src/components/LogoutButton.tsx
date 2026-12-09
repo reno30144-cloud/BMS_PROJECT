@@ -26,33 +26,27 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [showExitOverlay, setShowExitOverlay] = useState(false);
 
-  const handleLogout = async () => {
+  const handleLogout = () => {
     setIsLoading(true);
     setShowExitOverlay(true);
 
+    // 1. Bersihkan cookie sesi lokal & status boot seketika
+    clearAuthCookie();
     try {
-      // 1. Panggil fungsi signOut dari Supabase jika client aktif
-      if (supabase) {
-        await supabase.auth.signOut();
-      }
-    } catch (err) {
-      console.error('Logout error:', err);
-    } finally {
-      // 2. Bersihkan cookie sesi lokal secara eksplisit
-      clearAuthCookie();
+      sessionStorage.removeItem('bems_boot_shown');
+    } catch {}
 
-      // Hapus status boot agar sesi berikutnya tetap fresh
-      try {
-        sessionStorage.removeItem('bems_boot_shown');
-      } catch {}
-
-      // Berikan jeda transisi halus 600ms sebelum beralih ke login
-      setTimeout(() => {
-        router.push('/login');
-        router.refresh();
-        setIsLoading(false);
-      }, 600);
+    // 2. Jalankan signOut Supabase non-blocking agar perpindahan ke /login langsung instan
+    if (supabase) {
+      void supabase.auth.signOut().catch((err) => {
+        console.error('Logout error:', err);
+      });
     }
+
+    setTimeout(() => {
+      router.push('/login');
+      setIsLoading(false);
+    }, 160);
   };
 
   return (

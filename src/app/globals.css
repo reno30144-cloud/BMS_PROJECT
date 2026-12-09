@@ -128,7 +128,7 @@ body {
 }
 
 .animate-view-transition {
-  animation: viewFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: viewFadeIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Radar Sweep Animation for Command Center Intro */

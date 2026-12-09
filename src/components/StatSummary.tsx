@@ -30,7 +30,7 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
       {/* Total Card (Midnight Navy & Amber Gold Card) */}
       <div
         onClick={() => onSelectFilter('ALL')}
-        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_rgba(245,158,11,0.16)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all duration-150 cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(245,158,11,0.22)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.97] ${
           selectedFilter === 'ALL'
             ? 'ring-2 ring-amber-400 border-amber-400/70 shadow-[0_14px_34px_rgba(245,158,11,0.22)]'
             : 'border-white/20 hover:border-amber-400/50'
@@ -61,7 +61,7 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
       {/* Standby Card (Midnight Navy & Emerald Card) */}
       <div
         onClick={() => onSelectFilter('STANDBY')}
-        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_rgba(16,185,129,0.16)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all duration-150 cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(16,185,129,0.22)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.97] ${
           selectedFilter === 'STANDBY'
             ? 'ring-2 ring-emerald-400 border-emerald-400/70 shadow-[0_14px_34px_rgba(16,185,129,0.22)]'
             : 'border-white/20 hover:border-emerald-400/50'
@@ -95,7 +95,7 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
       {/* Triggered Card */}
       <div
         onClick={() => onSelectFilter('TRIGGERED')}
-        className={`p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`p-4 sm:p-5 rounded-3xl border transition-all duration-150 cursor-pointer min-h-[116px] sm:min-h-[136px] flex flex-col justify-between hover:-translate-y-0.5 active:scale-[0.97] ${
           triggeredCount > 0
             ? 'bg-gradient-to-br from-rose-950/95 via-[#220B13] to-[#13060B] border-red-500 ring-2 ring-red-500 shadow-[0_14px_34px_rgba(220,38,38,0.35)] animate-pulse'
             : selectedFilter === 'TRIGGERED'
@@ -135,7 +135,7 @@ export const StatSummary: React.FC<StatSummaryProps> = ({
       {/* Offline Card */}
       <div
         onClick={() => onSelectFilter('OFFLINE')}
-        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_40px_rgba(148,163,184,0.14)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.98] ${
+        className={`bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-4 sm:p-5 rounded-3xl border transition-all duration-150 cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(148,163,184,0.2)] min-h-[116px] sm:min-h-[136px] flex flex-col justify-between active:scale-[0.97] ${
           selectedFilter === 'OFFLINE'
             ? 'ring-2 ring-slate-300 border-slate-300/70 shadow-[0_14px_34px_rgba(148,163,184,0.22)]'
             : 'border-white/20 hover:border-slate-300/50'

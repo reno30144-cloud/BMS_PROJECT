@@ -30,6 +30,14 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen && !isDeleting) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, isDeleting, onClose]);
+
   if (!isOpen || !polsek) return null;
 
   const handleDelete = async () => {
@@ -63,8 +71,16 @@ export const DeletePolsekModal: React.FC<DeletePolsekModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[#091B2E] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-white/15 text-white animate-in zoom-in-95 duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={() => {
+        if (!isDeleting) onClose();
+      }}
+    >
+      <div
+        className="bg-[#091B2E] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-white/15 text-white animate-in zoom-in-95 duration-150"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header Modal */}
         <div className="bg-[#061322] text-white p-6 flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-3">
