@@ -248,9 +248,72 @@ export function extractRequestToken(req: Request): string | null {
   return null;
 }
 
+type CachedAuthEntry = {
+  user: AuthUserLike;
+  role: UserRole;
+  expiresAt: number;
+};
+
+const AUTH_CACHE_TTL_MS = 60_000;
+const globalForAuthCache = globalThis as unknown as {
+  __bemsTokenAuthCache?: Map<string, CachedAuthEntry>;
+  __bemsPendingTokenChecks?: Map<string, Promise<{ authenticated: boolean; status: number; user?: AuthUserLike; role?: UserRole; message?: string }>>;
+};
+
+const tokenAuthCache =
+  globalForAuthCache.__bemsTokenAuthCache || new Map<string, CachedAuthEntry>();
+const pendingTokenChecks =
+  globalForAuthCache.__bemsPendingTokenChecks ||
+  new Map<string, Promise<{ authenticated: boolean; status: number; user?: AuthUserLike; role?: UserRole; message?: string }>>();
+
+if (!globalForAuthCache.__bemsTokenAuthCache) {
+  globalForAuthCache.__bemsTokenAuthCache = tokenAuthCache;
+}
+if (!globalForAuthCache.__bemsPendingTokenChecks) {
+  globalForAuthCache.__bemsPendingTokenChecks = pendingTokenChecks;
+}
+
+function getJwtExpMs(token: string): number {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return Date.now() + AUTH_CACHE_TTL_MS;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const payload = JSON.parse(Buffer.from(padded, 'base64').toString('utf8')) as { exp?: number };
+    if (typeof payload.exp === 'number') {
+      return Math.min(payload.exp * 1000, Date.now() + AUTH_CACHE_TTL_MS);
+    }
+  } catch {}
+  return Date.now() + AUTH_CACHE_TTL_MS;
+}
+
+/**
+ * Simpan sesi terverifikasi ke cache memori server agar endpoint dashboard (/api/v1/devices, /api/v1/polsek)
+ * langsung merespons dalam < 1ms setelah login tanpa mengulang autentikasi Supabase.
+ */
+export function primeVerifiedTokenCache(
+  token: string,
+  user: AuthUserLike,
+  role: UserRole,
+  expiresInSeconds?: number
+): void {
+  if (!token) return;
+  if (tokenAuthCache.size > 500) {
+    tokenAuthCache.clear();
+  }
+  const ttlMs = typeof expiresInSeconds === 'number'
+    ? Math.min(expiresInSeconds * 1000, AUTH_CACHE_TTL_MS)
+    : AUTH_CACHE_TTL_MS;
+  tokenAuthCache.set(token, {
+    user,
+    role,
+    expiresAt: Math.min(getJwtExpMs(token), Date.now() + ttlMs),
+  });
+}
+
 /**
  * Validasi sesi operator terautentikasi langsung terhadap Supabase Auth database.
- * Mencegah akses API tanpa login atau menggunakan cookie/token palsu.
+ * Menggunakan cache TTL 60 detik & deduplikasi in-flight untuk mempercepat dashboard & polling.
  */
 export async function verifyAuthenticatedRequest(req: Request): Promise<{
   authenticated: boolean;
@@ -276,46 +339,73 @@ export async function verifyAuthenticatedRequest(req: Request): Promise<{
     };
   }
 
-  try {
-    const {
-      data: { user },
-      error,
-    } = await supabaseAdmin.auth.getUser(token);
-
-    if (error || !user) {
-      return {
-        authenticated: false,
-        status: 401,
-        message: 'Sesi login tidak valid atau telah berakhir. Silakan login ulang.',
-      };
-    }
-
-    let profileRecord = null;
-    try {
-      const { data: prof } = await supabaseAdmin
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .maybeSingle();
-      profileRecord = prof;
-    } catch {
-      // Abaikan jika tabel profiles belum ada
-    }
-
-    const resolved = resolveUserProfile(user, profileRecord);
+  const cached = tokenAuthCache.get(token);
+  if (cached && cached.expiresAt > Date.now()) {
     return {
       authenticated: true,
       status: 200,
-      user,
-      role: resolved.role,
-    };
-  } catch {
-    return {
-      authenticated: false,
-      status: 401,
-      message: 'Gagal memverifikasi sesi login.',
+      user: cached.user,
+      role: cached.role,
     };
   }
+
+  const inFlight = pendingTokenChecks.get(token);
+  if (inFlight) {
+    return inFlight;
+  }
+
+  const verifyPromise = (async () => {
+    try {
+      const {
+        data: { user },
+        error,
+      } = await supabaseAdmin!.auth.getUser(token);
+
+      if (error || !user) {
+        tokenAuthCache.delete(token);
+        return {
+          authenticated: false,
+          status: 401,
+          message: 'Sesi login tidak valid atau telah berakhir. Silakan login ulang.',
+        };
+      }
+
+      const metaRole = user.user_metadata?.role;
+      let profileRecord = null;
+      if (metaRole !== 'admin' && metaRole !== 'polsek') {
+        try {
+          const { data: prof } = await supabaseAdmin!
+            .from('profiles')
+            .select('role')
+            .eq('id', user.id)
+            .maybeSingle();
+          profileRecord = prof;
+        } catch {
+          // Abaikan jika tabel profiles belum ada
+        }
+      }
+
+      const resolved = resolveUserProfile(user, profileRecord);
+      primeVerifiedTokenCache(token, user, resolved.role);
+      return {
+        authenticated: true,
+        status: 200,
+        user,
+        role: resolved.role,
+      };
+    } catch {
+      return {
+        authenticated: false,
+        status: 401,
+        message: 'Gagal memverifikasi sesi login.',
+      };
+    } finally {
+      pendingTokenChecks.delete(token);
+    }
+  })();
+
+  pendingTokenChecks.set(token, verifyPromise);
+  return verifyPromise;
 }
 
 /**

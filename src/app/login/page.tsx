@@ -41,12 +41,10 @@ export default function LoginPage() {
   const [activeBgIndex, setActiveBgIndex] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const rafRef = React.useRef<number | null>(null);
-  const progressTimerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
   React.useEffect(() => {
     router.prefetch('/');
     return () => {
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [router]);
@@ -105,7 +103,6 @@ export default function LoginPage() {
   // Transisi Otorisasi Komando setelah login berhasil
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [authProgress, setAuthProgress] = useState(0);
-  const [isTransitioningOut, setIsTransitioningOut] = useState(false);
 
   const triggerShake = () => {
     setIsShaking(true);
@@ -193,31 +190,17 @@ export default function LoginPage() {
       }
 
       setIsAuthorized(true);
+      setAuthProgress(100);
       setIsLoading(false);
 
-      const startTime = Date.now();
-      const authDuration = 220;
       const targetRedirect = (() => {
         if (typeof window === 'undefined') return '/';
         const param = new URLSearchParams(window.location.search).get('redirect');
         return param && param.startsWith('/') && !param.startsWith('//') ? param : '/';
       })();
 
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-      progressTimerRef.current = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const currentProgress = Math.min(100, Math.round((elapsed / authDuration) * 100));
-        setAuthProgress(currentProgress);
-
-        if (currentProgress >= 100) {
-          if (progressTimerRef.current) {
-            clearInterval(progressTimerRef.current);
-            progressTimerRef.current = null;
-          }
-          setIsTransitioningOut(true);
-          router.push(targetRedirect);
-        }
-      }, 20);
+      // Navigasi langsung ke dashboard tanpa jeda buatan
+      router.replace(targetRedirect);
     } catch {
       setErrorMessage('Gagal terhubung ke server autentikasi. Periksa koneksi jaringan Anda.');
       triggerShake();
@@ -229,9 +212,7 @@ export default function LoginPage() {
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`min-h-[100dvh] w-full relative overflow-hidden bg-[#071320] font-sans select-none flex flex-col transition-all duration-500 ease-out ${
-        isTransitioningOut ? 'opacity-0 scale-105 blur-sm' : 'opacity-100 scale-100'
-      }`}
+      className="min-h-[100dvh] w-full relative overflow-hidden bg-[#071320] font-sans select-none flex flex-col transition-all duration-300 ease-out"
     >
       {/* =====================================================================
           INTERACTIVE MULTI-SCENE FULL-BLEED BACKGROUND WITH PARALLAX

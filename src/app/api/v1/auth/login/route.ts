@@ -3,10 +3,20 @@ export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
-import { resolveUserProfile } from '@/lib/rbac';
+import { resolveUserProfile, primeVerifiedTokenCache } from '@/lib/rbac';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+
+// Reuse satu client Supabase non-persisten agar login lebih cepat tanpa alokasi berulang
+const authClient = isSupabaseConfigured && supabaseUrl && supabaseAnonKey
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    })
+  : null;
 
 export async function GET() {
   return NextResponse.json(
@@ -95,7 +105,7 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!isSupabaseConfigured || !supabaseUrl || !supabaseAnonKey) {
+    if (!isSupabaseConfigured || !authClient) {
       return NextResponse.json(
         { success: false, message: 'Layanan database autentikasi belum terkonfigurasi pada server.' },
         { status: 503 }
@@ -103,14 +113,6 @@ export async function POST(req: Request) {
     }
 
     const resolvedEmail = await resolveLoginEmail(identifier);
-
-    // Gunakan client Supabase non-persisten khusus untuk verifikasi kredensial ke database
-    const authClient = createClient(supabaseUrl, supabaseAnonKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
 
     const { data, error } = await authClient.auth.signInWithPassword({
       email: resolvedEmail,
@@ -128,9 +130,10 @@ export async function POST(req: Request) {
       );
     }
 
-    // Ambil profil lengkap dari tabel public.profiles di database jika tersedia
+    // Gunakan user_metadata terlebih dahulu; hanya query tabel profiles jika metadata belum lengkap
     let profileRecord = null;
-    if (supabaseAdmin) {
+    const meta = data.user.user_metadata || {};
+    if (supabaseAdmin && (!meta.role || (!meta.full_name && !meta.name))) {
       try {
         const { data: prof } = await supabaseAdmin
           .from('profiles')
@@ -145,7 +148,15 @@ export async function POST(req: Request) {
 
     const profile = resolveUserProfile(data.user, profileRecord);
 
-    return NextResponse.json({
+    // Prime cache token API agar request dashboard (/api/v1/devices & /api/v1/polsek) langsung instan
+    primeVerifiedTokenCache(
+      data.session.access_token,
+      data.user,
+      profile.role,
+      data.session.expires_in
+    );
+
+    const response = NextResponse.json({
       success: true,
       session: {
         access_token: data.session.access_token,
@@ -154,6 +165,14 @@ export async function POST(req: Request) {
       },
       profile,
     });
+
+    response.cookies.set('sb-access-token', data.session.access_token, {
+      path: '/',
+      maxAge: data.session.expires_in ?? 60 * 60 * 24 * 7,
+      sameSite: 'lax',
+    });
+
+    return response;
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Gagal menghubungi server autentikasi.';
     return NextResponse.json(

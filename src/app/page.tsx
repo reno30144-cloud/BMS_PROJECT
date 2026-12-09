@@ -163,7 +163,11 @@ export default function DashboardPage() {
       }
     };
 
-    fetchOperatorData();
+    // Tunda sinkronisasi sesi latar belakang agar tidak berebut bandwidth dengan fetch data dashboard awal
+    const idleSyncTimer = setTimeout(() => {
+      void fetchOperatorData();
+    }, 600);
+    return () => clearTimeout(idleSyncTimer);
   }, []);
 
   // Hydrate devices dari cache localStorage saat pertama kali render di browser
