@@ -8,16 +8,13 @@ import {
   Mail,
   BadgeCheck,
   Building,
-  Clock,
   Radio,
   Info,
-  LogOut,
   Edit3,
   Check,
   Cpu,
   Wifi,
   Code2,
-  MapPin,
   Calendar,
   Layers,
   Sparkles,
@@ -51,19 +48,24 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   const [currentSessionTime, setCurrentSessionTime] = useState('');
 
   useEffect(() => {
-    setNameInput(operatorName);
+    queueMicrotask(() => {
+      setNameInput(operatorName);
+    });
   }, [operatorName]);
 
   useEffect(() => {
-    const now = new Date();
-    setCurrentSessionTime(
-      now.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      }) + ` • ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`
-    );
+    if (!isOpen) return;
+    queueMicrotask(() => {
+      const now = new Date();
+      setCurrentSessionTime(
+        now.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }) + ` • ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`
+      );
+    });
   }, [isOpen]);
 
   // Handle ESC key to close modal

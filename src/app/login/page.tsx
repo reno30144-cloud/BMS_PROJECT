@@ -41,9 +41,14 @@ export default function LoginPage() {
   const [activeBgIndex, setActiveBgIndex] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const rafRef = React.useRef<number | null>(null);
+  const progressTimerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
   React.useEffect(() => {
     router.prefetch('/');
+    return () => {
+      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, [router]);
 
   // Auto-rotasi background terus-menerus setiap 5.5 detik
@@ -52,7 +57,7 @@ export default function LoginPage() {
       setActiveBgIndex((prev) => (prev + 1) % LOGIN_BACKGROUNDS.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [activeBgIndex]);
+  }, []);
 
   // Navigasi keyboard panah kiri/kanan (saat tidak sedang mengetik di kolom input)
   React.useEffect(() => {
@@ -192,15 +197,25 @@ export default function LoginPage() {
 
       const startTime = Date.now();
       const authDuration = 220;
-      const progressTimer = setInterval(() => {
+      const targetRedirect = (() => {
+        if (typeof window === 'undefined') return '/';
+        const param = new URLSearchParams(window.location.search).get('redirect');
+        return param && param.startsWith('/') && !param.startsWith('//') ? param : '/';
+      })();
+
+      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+      progressTimerRef.current = setInterval(() => {
         const elapsed = Date.now() - startTime;
         const currentProgress = Math.min(100, Math.round((elapsed / authDuration) * 100));
         setAuthProgress(currentProgress);
 
         if (currentProgress >= 100) {
-          clearInterval(progressTimer);
+          if (progressTimerRef.current) {
+            clearInterval(progressTimerRef.current);
+            progressTimerRef.current = null;
+          }
           setIsTransitioningOut(true);
-          router.push('/');
+          router.push(targetRedirect);
         }
       }, 20);
     } catch {

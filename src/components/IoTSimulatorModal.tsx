@@ -25,7 +25,6 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
   onClose,
   onTrigger,
   onHeartbeat,
-  onEmergencyTriggered,
   isUsbConnected = false,
   onConnectUsb,
   buttonCount = 0,
@@ -33,18 +32,14 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
   lastRawData = '-',
   onResetButtonCount,
 }) => {
-  const [selectedUid, setSelectedUid] = useState<string>(devices[0]?.deviceUid || '');
+  const [selectedUidState, setSelectedUidState] = useState<string>(devices[0]?.deviceUid || '');
   const [isLoading, setIsLoading] = useState(false);
   const [lastLatency, setLastLatency] = useState<number | null>(null);
   const [logMessage, setLogMessage] = useState<string>('Simulator siap dioperasikan.');
   const [copied, setCopied] = useState(false);
 
-  // Perbarui default selectedUid jika devices berubah
-  React.useEffect(() => {
-    if (!selectedUid && devices.length > 0) {
-      setSelectedUid(devices[0].deviceUid);
-    }
-  }, [devices, selectedUid]);
+  const selectedUid = selectedUidState || devices[0]?.deviceUid || '';
+  const setSelectedUid = setSelectedUidState;
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -55,8 +50,6 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
-  const currentDevice = devices.find((d) => d.deviceUid === selectedUid) || devices[0];
 
   const handleSimulateTrigger = async () => {
     if (!selectedUid) return;

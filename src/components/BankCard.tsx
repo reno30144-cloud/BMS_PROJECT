@@ -15,7 +15,6 @@ import {
   Navigation,
   ExternalLink,
   Car,
-  Flame,
   Edit3,
 } from 'lucide-react';
 import { Device } from '@/types/bems';
@@ -43,10 +42,20 @@ export const BankCard: React.FC<BankCardProps> = ({
   const { bank, status, lastHeartbeatAt, lastTriggeredAt, deviceUid, rssi, batteryLevel } = device;
 
   const [relativeTime, setRelativeTime] = useState<string>('Memeriksa...');
-  const [exactTriggerTime, setExactTriggerTime] = useState<string>('-');
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isTriggering, setIsTriggering] = useState(false);
+
+  const exactTriggerTime = React.useMemo(() => {
+    if (!lastTriggeredAt) return '-';
+    return (
+      new Date(lastTriggeredAt).toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      }) + ' WIB'
+    );
+  }, [lastTriggeredAt]);
 
   const handleSimulateClick = async () => {
     if (isTriggering || status === 'TRIGGERED') return;
@@ -82,20 +91,6 @@ export const BankCard: React.FC<BankCardProps> = ({
     const interval = setInterval(updateRelative, 5000);
     return () => clearInterval(interval);
   }, [lastHeartbeatAt]);
-
-  useEffect(() => {
-    if (!lastTriggeredAt) {
-      setExactTriggerTime('-');
-      return;
-    }
-    setExactTriggerTime(
-      new Date(lastTriggeredAt).toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      }) + ' WIB'
-    );
-  }, [lastTriggeredAt]);
 
   const isTriggered = status === 'TRIGGERED';
   const isOffline = status === 'OFFLINE';
@@ -206,7 +201,7 @@ export const BankCard: React.FC<BankCardProps> = ({
                 alt="Logo Bank"
                 className={`w-full h-full object-contain filter transition-all ${
                   isTriggered
-                    ? 'hue-rotate(145deg) saturate(2) drop-shadow-[0_0_10px_rgba(239,68,68,0.8)] animate-pulse'
+                    ? 'hue-rotate-[145deg] saturate-200 drop-shadow-[0_0_10px_rgba(239,68,68,0.8)] animate-pulse'
                     : ''
                 }`}
               />
@@ -285,13 +280,13 @@ export const BankCard: React.FC<BankCardProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            {rssi && (
+            {typeof rssi === 'number' && !Number.isNaN(rssi) && (
               <span className="flex items-center gap-1 text-slate-100 font-mono" title={`Kekuatan Sinyal Wi-Fi: ${rssi} dBm`}>
                 <Wifi className="w-4 h-4 text-amber-300" />
                 {rssi} dBm
               </span>
             )}
-            {batteryLevel && (
+            {typeof batteryLevel === 'number' && batteryLevel > 0 && (
               <span className="flex items-center gap-1 text-slate-100 font-mono" title={`Kapasitas Daya Alat: ${batteryLevel}%`}>
                 <BatteryCharging className="w-4 h-4 text-emerald-400" />
                 {batteryLevel}%
@@ -366,7 +361,6 @@ export const BankCard: React.FC<BankCardProps> = ({
           isOpen={isDeleteModalOpen}
           onClose={() => setIsDeleteModalOpen(false)}
           onRefresh={onRefresh}
-          onSuccess={onRefresh}
         />
       )}
     </div>

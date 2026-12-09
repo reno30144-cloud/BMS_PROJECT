@@ -3,7 +3,7 @@ export const revalidate = 0;
 
 import { NextResponse } from 'next/server';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
-import { polsekStore, INITIAL_POLSEKS } from '@/lib/polsek-store';
+import { polsekStore } from '@/lib/polsek-store';
 import { PoliceStation } from '@/types/bems';
 import { verifyAdminRequest, verifyAuthenticatedRequest } from '@/lib/rbac';
 
@@ -27,12 +27,20 @@ export async function GET(req: Request) {
           .eq('branch_name', 'SERVER_POLSEK');
 
         if (!error && dbPolseks) {
-          const mapped: PoliceStation[] = dbPolseks.map((b: any) => ({
+          const mapped: PoliceStation[] = dbPolseks.map((b: {
+            id: string;
+            name: string;
+            address: string;
+            latitude?: string | number | null;
+            longitude?: string | number | null;
+            code?: string;
+            created_at?: string;
+          }) => ({
             id: b.id,
             name: b.name,
             address: b.address,
-            latitude: b.latitude ? parseFloat(b.latitude) : -5.4012,
-            longitude: b.longitude ? parseFloat(b.longitude) : 105.2425,
+            latitude: b.latitude !== undefined && b.latitude !== null ? parseFloat(String(b.latitude)) : -5.4012,
+            longitude: b.longitude !== undefined && b.longitude !== null ? parseFloat(String(b.longitude)) : 105.2425,
             code: b.code,
             isServerNode: true,
             createdAt: b.created_at,
@@ -97,10 +105,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const lat = latitude ? parseFloat(latitude) : -5.4012;
-    const lng = longitude ? parseFloat(longitude) : 105.2425;
+    const lat = latitude !== undefined && latitude !== '' ? parseFloat(String(latitude)) : -5.4012;
+    const lng = longitude !== undefined && longitude !== '' ? parseFloat(String(longitude)) : 105.2425;
 
-    if (isNaN(lat) || isNaN(lng)) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
       return NextResponse.json(
         { success: false, message: 'Koordinat Latitude dan Longitude harus berupa angka yang valid.' },
         { status: 400 }
@@ -113,29 +121,27 @@ export async function POST(req: Request) {
     const cleanCode = `POLSEK-${(cleanName.replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || 'POL').toUpperCase()}-${Date.now().toString().slice(-4)}`;
 
     if (isSupabaseConfigured && supabaseAdmin) {
-      try {
-        const { data: dbData, error: dbErr } = await supabaseAdmin
-          .from('banks')
-          .insert({
-            name: cleanName,
-            branch_name: 'SERVER_POLSEK',
-            code: cleanCode,
-            address: cleanAddress,
-            emergency_contact: '110',
-            latitude: lat,
-            longitude: lng,
-          })
-          .select('id, created_at')
-          .single();
+      const { data: dbData, error: dbErr } = await supabaseAdmin
+        .from('banks')
+        .insert({
+          name: cleanName,
+          branch_name: 'SERVER_POLSEK',
+          code: cleanCode,
+          address: cleanAddress,
+          emergency_contact: '110',
+          latitude: lat,
+          longitude: lng,
+        })
+        .select('id, created_at')
+        .single();
 
-        if (!dbErr && dbData) {
-          polsekId = dbData.id;
-        } else if (dbErr) {
-          console.warn('Gagal menyimpan polsek ke Supabase:', dbErr.message);
-        }
-      } catch (err) {
-        console.warn('Error Supabase insert polsek:', err);
+      if (dbErr || !dbData) {
+        return NextResponse.json(
+          { success: false, message: `Gagal menyimpan kantor polsek ke database: ${dbErr?.message || 'Unknown error'}` },
+          { status: 400 }
+        );
       }
+      polsekId = dbData.id;
     }
 
     const newPolsek: PoliceStation = {
@@ -199,10 +205,10 @@ export async function PUT(req: Request) {
       );
     }
 
-    const lat = latitude ? parseFloat(latitude) : -5.4012;
-    const lng = longitude ? parseFloat(longitude) : 105.2425;
+    const lat = latitude !== undefined && latitude !== '' ? parseFloat(String(latitude)) : -5.4012;
+    const lng = longitude !== undefined && longitude !== '' ? parseFloat(String(longitude)) : 105.2425;
 
-    if (isNaN(lat) || isNaN(lng)) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
       return NextResponse.json(
         { success: false, message: 'Koordinat Latitude dan Longitude harus berupa angka yang valid.' },
         { status: 400 }
@@ -213,18 +219,21 @@ export async function PUT(req: Request) {
     const cleanAddress = address.trim();
 
     if (isSupabaseConfigured && supabaseAdmin) {
-      try {
-        await supabaseAdmin
-          .from('banks')
-          .update({
-            name: cleanName,
-            address: cleanAddress,
-            latitude: lat,
-            longitude: lng,
-          })
-          .eq('id', id);
-      } catch (err) {
-        console.warn('Gagal update polsek di Supabase:', err);
+      const { error: dbErr } = await supabaseAdmin
+        .from('banks')
+        .update({
+          name: cleanName,
+          address: cleanAddress,
+          latitude: lat,
+          longitude: lng,
+        })
+        .eq('id', id);
+
+      if (dbErr) {
+        return NextResponse.json(
+          { success: false, message: `Gagal memperbarui data polsek di database: ${dbErr.message}` },
+          { status: 400 }
+        );
       }
     }
 
@@ -269,10 +278,12 @@ export async function DELETE(req: Request) {
     }
 
     if (isSupabaseConfigured && supabaseAdmin) {
-      try {
-        await supabaseAdmin.from('banks').delete().eq('id', id);
-      } catch (err) {
-        console.warn('Gagal menghapus polsek dari Supabase:', err);
+      const { error: dbErr } = await supabaseAdmin.from('banks').delete().eq('id', id);
+      if (dbErr) {
+        return NextResponse.json(
+          { success: false, message: `Gagal menghapus polsek dari database: ${dbErr.message}` },
+          { status: 500 }
+        );
       }
     }
 

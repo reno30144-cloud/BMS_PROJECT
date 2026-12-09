@@ -194,7 +194,7 @@ class AlarmAudioEngine {
 
       // 5. Soft Saturation / Waveshaper untuk sentuhan analog horn compression
       this.waveshaper = this.ctx.createWaveShaper();
-      this.waveshaper.curve = this.makeDistortionCurve(2.5) as any;
+      this.waveshaper.curve = this.makeDistortionCurve(2.5) as unknown as Float32Array<ArrayBuffer>;
       this.waveshaper.oversample = '2x';
 
       // 6. Master Gain volume ekstra kencang (1.20) dengan fade-in instan (50ms)

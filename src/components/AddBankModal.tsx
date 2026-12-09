@@ -21,6 +21,7 @@ interface AddBankModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
+  initialEntityType?: 'BANK' | 'POLSEK';
 }
 
 interface BankFormState {
@@ -61,9 +62,10 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
   isOpen,
   onClose,
   onSuccess,
+  initialEntityType = 'BANK',
 }) => {
   // Pilihan tipe data yang ingin ditambahkan: Bank Mitra atau Kantor Polsek
-  const [entityType, setEntityType] = useState<'BANK' | 'POLSEK'>('BANK');
+  const [entityType, setEntityType] = useState<'BANK' | 'POLSEK'>(initialEntityType);
 
   // Form State terpisah
   const [bankForm, setBankForm] = useState<BankFormState>(initialBankForm);
@@ -72,6 +74,15 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    queueMicrotask(() => {
+      setEntityType(initialEntityType);
+      setErrorMsg(null);
+      setSuccessMsg(null);
+    });
+  }, [isOpen, initialEntityType]);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

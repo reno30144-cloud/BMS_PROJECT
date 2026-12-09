@@ -56,17 +56,19 @@ export const SystemBootSplash: React.FC = () => {
   useEffect(() => {
     if (!isClient) return;
 
-    try {
-      const hasBooted = sessionStorage.getItem('bems_boot_shown');
-      if (!hasBooted) {
+    queueMicrotask(() => {
+      try {
+        const hasBooted = sessionStorage.getItem('bems_boot_shown');
+        if (!hasBooted) {
+          setShouldShow(true);
+          sessionStorage.setItem('bems_boot_shown', 'true');
+        } else {
+          setIsComplete(true);
+        }
+      } catch {
         setShouldShow(true);
-        sessionStorage.setItem('bems_boot_shown', 'true');
-      } else {
-        setIsComplete(true);
       }
-    } catch {
-      setShouldShow(true);
-    }
+    });
   }, [isClient]);
 
   // Efek progress bar dan timer transisi

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { RotateCcw, X, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { X, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { Device } from '@/types/bems';
 
 interface ResetModalProps {
@@ -25,7 +25,9 @@ export const ResetModal: React.FC<ResetModalProps> = ({
 
   React.useEffect(() => {
     if (defaultOperatorName) {
-      setOperatorName(defaultOperatorName);
+      queueMicrotask(() => {
+        setOperatorName(defaultOperatorName);
+      });
     }
   }, [defaultOperatorName]);
 

@@ -64,20 +64,22 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
   // Isi data form saat modal dibuka dengan data perangkat yang dipilih
   useEffect(() => {
     if (device && isOpen) {
-      setForm({
-        name: device.bank.name || '',
-        branch: device.bank.branchName || '',
-        code: device.bank.code || '',
-        address: device.bank.address || '',
-        phone: device.bank.emergencyContact || '',
-        branchManager: device.bank.branchManager || 'Pimpinan Cabang',
-        policeSector: device.bank.policeSector || 'Polresta Bandar Lampung',
-        latitude: device.bank.latitude !== undefined && device.bank.latitude !== null ? String(device.bank.latitude) : '',
-        longitude: device.bank.longitude !== undefined && device.bank.longitude !== null ? String(device.bank.longitude) : '',
-        deviceUid: device.deviceUid || '',
+      queueMicrotask(() => {
+        setForm({
+          name: device.bank.name || '',
+          branch: device.bank.branchName || '',
+          code: device.bank.code || '',
+          address: device.bank.address || '',
+          phone: device.bank.emergencyContact || '',
+          branchManager: device.bank.branchManager || 'Pimpinan Cabang',
+          policeSector: device.bank.policeSector || 'Polresta Bandar Lampung',
+          latitude: device.bank.latitude !== undefined && device.bank.latitude !== null ? String(device.bank.latitude) : '',
+          longitude: device.bank.longitude !== undefined && device.bank.longitude !== null ? String(device.bank.longitude) : '',
+          deviceUid: device.deviceUid || '',
+        });
+        setErrorMsg(null);
+        setSuccessMsg(null);
       });
-      setErrorMsg(null);
-      setSuccessMsg(null);
     }
   }, [device, isOpen]);
 

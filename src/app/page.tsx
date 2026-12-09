@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
+import type { RealtimeChannel } from '@supabase/supabase-js';
 import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
 import { StatSummary } from '@/components/StatSummary';
@@ -16,13 +18,38 @@ import { alarmAudio } from '@/lib/audio-alert';
 import { supabase, isSupabaseConfigured, clearAuthCookie } from '@/lib/supabase';
 import { INITIAL_DEVICES } from '@/lib/demo-data';
 import { INITIAL_POLSEKS } from '@/lib/polsek-store';
-import { AlertTriangle, Filter, Search, Radio, LayoutGrid, Map as MapIcon, PlusCircle, Cable, Navigation, PhoneCall, ExternalLink, Car, Volume2, ShieldCheck, Menu, Building2, History, X } from 'lucide-react';
+import { AlertTriangle, Filter, Search, Radio, Map as MapIcon, PlusCircle, Cable, PhoneCall, ExternalLink, Car, ShieldCheck, Menu, Building2, X } from 'lucide-react';
 import { MapWrapper } from '@/components/MapWrapper';
 import { AddBankModal } from '@/components/AddBankModal';
 import { EmergencyAlertModal } from '@/components/EmergencyAlertModal';
 import { POLRESTA_HQ_POSITION, calculateDistanceKm } from '@/lib/geo-utils';
 
+interface SerialReaderLike {
+  read: () => Promise<{ value?: string; done: boolean }>;
+  cancel: () => Promise<void>;
+}
+
+interface SerialPortLike {
+  readable?: ReadableStream<BufferSource> | null;
+  writable?: WritableStream<Uint8Array> | null;
+  open: (options: { baudRate: number }) => Promise<void>;
+  close: () => Promise<void>;
+}
+
+type SerialNavigator = Navigator & {
+  serial?: {
+    getPorts: () => Promise<SerialPortLike[]>;
+    requestPort: () => Promise<SerialPortLike>;
+  };
+};
+
+type DeviceWithMeta = Device & { updatedAt?: string };
+type BemsWindowCache = Window & {
+  __bemsBandarLampungGeoJson?: unknown;
+};
+
 export default function DashboardPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<'monitoring' | 'map' | 'banks' | 'polsek' | 'history' | 'simulator'>('monitoring');
   const [devices, setDevices] = useState<Device[]>(INITIAL_DEVICES);
   const [logs, setLogs] = useState<EmergencyLog[]>([]);
@@ -35,6 +62,7 @@ export default function DashboardPage() {
   const [resetTargetDevice, setResetTargetDevice] = useState<Device | null>(null);
   const [isSimulatorOpen, setIsSimulatorOpen] = useState(false);
   const [isAddBankOpen, setIsAddBankOpen] = useState(false);
+  const [addModalEntityType, setAddModalEntityType] = useState<'BANK' | 'POLSEK'>('BANK');
   const [emergencyAlertTargetDevice, setEmergencyAlertTargetDevice] = useState<Device | null>(null);
   const [isEmergencyAlertOpen, setIsEmergencyAlertOpen] = useState(false);
   const [lastAlertedTriggerTime, setLastAlertedTriggerTime] = useState<string | null>(null);
@@ -61,10 +89,12 @@ export default function DashboardPage() {
   const [usbFeedbackStatus, setUsbFeedbackStatus] = useState<'NONE' | 'SUCCESS' | 'FAILED'>('NONE');
   const [lastRawUsbData, setLastRawUsbData] = useState<string>('-');
   const isReadingUsbRef = React.useRef(false);
-  const serialPortRef = React.useRef<any>(null);
-  const serialReaderRef = React.useRef<any>(null);
+  const serialPortRef = React.useRef<SerialPortLike | null>(null);
+  const serialReaderRef = React.useRef<SerialReaderLike | null>(null);
   const readableStreamClosedRef = React.useRef<Promise<void> | null>(null);
   const lastTriggeredTimestampRef = React.useRef<{ [key: string]: number }>({});
+  const triggerHandlerRef = React.useRef<(uid: string) => Promise<number>>(async () => 0);
+  const heartbeatHandlerRef = React.useRef<(uid: string) => Promise<void>>(async () => {});
 
   // Operator Auth State & RBAC (Role: 'admin' | 'polsek')
   const [operatorUser, setOperatorUser] = useState<UserProfile>({
@@ -82,14 +112,16 @@ export default function DashboardPage() {
       const savedPolsekId = localStorage.getItem('bems_operator_polsek_id');
       const savedPolsekName = localStorage.getItem('bems_operator_polsek_name');
       if (savedName && !savedName.toLowerCase().includes('bripka') && !savedName.toLowerCase().includes('dimas')) {
-        setOperatorUser((prev) => ({
-          ...prev,
-          email: savedEmail || prev.email,
-          name: savedName,
-          role: savedRole === 'polsek' ? 'polsek' : 'admin',
-          polsekId: savedPolsekId || undefined,
-          polsekName: savedPolsekName || undefined,
-        }));
+        queueMicrotask(() => {
+          setOperatorUser((prev) => ({
+            ...prev,
+            email: savedEmail || prev.email,
+            name: savedName,
+            role: savedRole === 'polsek' ? 'polsek' : 'admin',
+            polsekId: savedPolsekId || undefined,
+            polsekName: savedPolsekName || undefined,
+          }));
+        });
       }
     }
 
@@ -107,7 +139,7 @@ export default function DashboardPage() {
               .eq('id', user.id)
               .maybeSingle();
             profileRecord = prof;
-          } catch (e) {
+          } catch {
             // Abaikan jika tabel profiles belum dibuat
           }
 
@@ -132,17 +164,19 @@ export default function DashboardPage() {
   // Mencegah kedipan angka total bank jadi 1 saat refresh halaman
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      try {
-        const cached = localStorage.getItem('bems_cached_devices');
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setDevices(parsed);
+      queueMicrotask(() => {
+        try {
+          const cached = localStorage.getItem('bems_cached_devices');
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setDevices(parsed);
+            }
           }
+        } catch (err) {
+          console.warn('Gagal membaca cache lokal perangkat:', err);
         }
-      } catch (err) {
-        console.warn('Gagal membaca cache lokal perangkat:', err);
-      }
+      });
     }
   }, []);
 
@@ -167,7 +201,7 @@ export default function DashboardPage() {
 
       if (res.status === 401 && typeof window !== 'undefined') {
         clearAuthCookie();
-        window.location.href = '/login';
+        router.replace('/login');
         return;
       }
 
@@ -235,18 +269,18 @@ export default function DashboardPage() {
     } finally {
       isFetchingStatusRef.current = false;
     }
-  }, []);
+  }, [router]);
 
   // Preload komponen MapDashboard & GeoJSON saat idle agar klik tab Peta GIS Radar instan
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const warmupTimer = setTimeout(() => {
       void import('@/components/MapDashboard').catch(() => {});
-      if (!(window as any).__bemsBandarLampungGeoJson) {
+      if (!(window as BemsWindowCache).__bemsBandarLampungGeoJson) {
         fetch('/bandarlampung.json')
           .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            if (data) (window as any).__bemsBandarLampungGeoJson = data;
+          .then((data: unknown) => {
+            if (data) (window as BemsWindowCache).__bemsBandarLampungGeoJson = data;
           })
           .catch(() => {});
       }
@@ -260,8 +294,7 @@ export default function DashboardPage() {
 
     // 1. WebSocket Realtime Supabase (untuk update sub-detik jika didukung)
     const client = supabase;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let channel: any = null;
+    let channel: RealtimeChannel | null = null;
     if (isSupabaseConfigured && client) {
       channel = client
         .channel('realtime:devices_and_logs')
@@ -343,22 +376,30 @@ export default function DashboardPage() {
     });
 
     if (triggeredDev) {
-      const triggerTime = triggeredDev.lastTriggeredAt || (triggeredDev as any).updatedAt || `${triggeredDev.deviceUid}-active`;
+      const triggerTime =
+        triggeredDev.lastTriggeredAt ||
+        (triggeredDev as DeviceWithMeta).updatedAt ||
+        `${triggeredDev.deviceUid}-active`;
       const isResolved = resolvedTriggerTimesRef.current.has(triggerTime);
       // Buka panel peringatan darurat, otomatis pindah ke Peta GIS Radar & pastikan titik bahaya terlihat
       if (!isResolved && triggerTime !== lastAlertedTriggerTime && triggerTime !== dismissedIncidentTime) {
-        setEmergencyAlertTargetDevice(triggeredDev);
-        setIsEmergencyAlertOpen(true);
-        setLastAlertedTriggerTime(triggerTime);
-        setActiveTab('map');
-        setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
+        queueMicrotask(() => {
+          setEmergencyAlertTargetDevice(triggeredDev);
+          setIsEmergencyAlertOpen(true);
+          setLastAlertedTriggerTime(triggerTime);
+          setActiveTab('map');
+          setSearchQuery('');
+          setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
+        });
       }
     } else {
       // Jika TIDAK ADA perangkat yang berstatus TRIGGERED (karena sudah diselesaikan oleh admin/polsek manapun)
       // Otomatis tutup popup darurat di semua layar client
-      setIsEmergencyAlertOpen(false);
-      setEmergencyAlertTargetDevice(null);
-      setResetTargetDevice(null);
+      queueMicrotask(() => {
+        setIsEmergencyAlertOpen(false);
+        setEmergencyAlertTargetDevice(null);
+        setResetTargetDevice(null);
+      });
     }
   }, [devices, lastAlertedTriggerTime, dismissedIncidentTime]);
 
@@ -413,6 +454,7 @@ export default function DashboardPage() {
     setLastAlertedTriggerTime(triggerIso);
     setEmergencyAlertTargetDevice({ ...target, status: 'TRIGGERED', lastTriggeredAt: triggerIso });
     setIsEmergencyAlertOpen(true);
+    setSearchQuery('');
     setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
     setActiveTab('map');
 
@@ -437,7 +479,7 @@ export default function DashboardPage() {
   };
 
   // Global Hardware USB Web Serial Stream Reader
-  const startSerialReader = useCallback(async (port: any) => {
+  const startSerialReader = useCallback(async (port: SerialPortLike) => {
     if (isReadingUsbRef.current) return;
     try {
       if (!port.readable) {
@@ -449,7 +491,7 @@ export default function DashboardPage() {
       setUsbFeedbackStatus('NONE');
 
       const textDecoder = new TextDecoderStream();
-      const readableStreamClosed = port.readable.pipeTo(textDecoder.writable);
+      const readableStreamClosed = port.readable!.pipeTo(textDecoder.writable);
       readableStreamClosedRef.current = readableStreamClosed;
       const reader = textDecoder.readable.getReader();
       serialReaderRef.current = reader;
@@ -483,21 +525,21 @@ export default function DashboardPage() {
               setUsbFeedbackStatus('SUCCESS');
 
               // LANGSUNG PICU POPUP MERAH KE LAYAR SEKETIKA (0 MILIDETIK)
-              handleTriggerEmergency(targetUid);
+              void triggerHandlerRef.current(targetUid);
             }
           } else if (upper.includes('RESET:')) {
             streamBuffer = '';
           } else if (upper.includes('HEARTBEAT:')) {
             const match = streamBuffer.match(/HEARTBEAT:([A-Za-z0-9_-]+)/i);
             if (match) {
-              handleHeartbeat(match[1].trim()).catch(() => {});
+              heartbeatHandlerRef.current(match[1].trim()).catch(() => {});
             }
             streamBuffer = '';
           }
         }
       }
-    } catch (err: any) {
-      console.warn('Web Serial global notice:', err?.message);
+    } catch (err: unknown) {
+      console.warn('Web Serial global notice:', err instanceof Error ? err.message : err);
     } finally {
       setIsUsbConnected(false);
       isReadingUsbRef.current = false;
@@ -508,7 +550,8 @@ export default function DashboardPage() {
   }, []);
 
   const handleConnectUsbGlobal = async () => {
-    if (typeof navigator === 'undefined' || !('serial' in navigator)) {
+    const serialApi = typeof navigator !== 'undefined' ? (navigator as SerialNavigator).serial : undefined;
+    if (!serialApi) {
       alert('Browser Anda belum mendukung Web Serial API. Gunakan browser Google Chrome atau Microsoft Edge terbaru.');
       return;
     }
@@ -539,17 +582,17 @@ export default function DashboardPage() {
 
     try {
       // 1. Coba pakai port yang sudah pernah diizinkan sebelumnya agar langsung tersambung 1-klik
-      const existingPorts = await (navigator as any).serial.getPorts().catch(() => []);
+      const existingPorts = await serialApi.getPorts().catch(() => []);
       let port = existingPorts && existingPorts.length > 0 ? existingPorts[0] : null;
 
       // 2. Jika belum ada port terdaftar, buka pemilih port browser
       if (!port) {
-        port = await (navigator as any).serial.requestPort();
+        port = await serialApi.requestPort();
       }
 
       await startSerialReader(port);
-    } catch (e: any) {
-      console.warn('User cancelled port picker or port busy:', e?.message);
+    } catch (e: unknown) {
+      console.warn('User cancelled port picker or port busy:', e instanceof Error ? e.message : e);
     }
   };
 
@@ -573,6 +616,12 @@ export default function DashboardPage() {
     await fetchStatus();
   };
 
+  // Sinkronkan ref handler terbaru di dalam effect agar USB Web Serial tidak memakai closure lama
+  useEffect(() => {
+    triggerHandlerRef.current = handleTriggerEmergency;
+    heartbeatHandlerRef.current = handleHeartbeat;
+  });
+
   // Handle Reset from Operator Modal - SATU-SATUNYA TITIK PENGHENTIAN SIRINE OLEH ADMIN
   const handleConfirmReset = async (deviceUid: string, operatorName: string, notes: string) => {
     const cleanUid = (deviceUid || '').trim().toLowerCase();
@@ -583,7 +632,10 @@ export default function DashboardPage() {
 
     // 2. Tandai timestamp pemicu darurat saat ini sebagai sudah diselesaikan agar popup TIDAK PERNAH memantul / muncul lagi
     const currentDev = devicesRef.current.find((d) => d.deviceUid.toLowerCase() === cleanUid);
-    const currentTriggerTime = currentDev?.lastTriggeredAt || (currentDev as any)?.updatedAt || `${cleanUid}-active`;
+    const currentTriggerTime =
+      currentDev?.lastTriggeredAt ||
+      (currentDev as DeviceWithMeta | undefined)?.updatedAt ||
+      `${cleanUid}-active`;
     resolvedTriggerTimesRef.current.add(currentTriggerTime);
     setDismissedIncidentTime(currentTriggerTime);
     setLastAlertedTriggerTime(currentTriggerTime);
@@ -662,7 +714,7 @@ export default function DashboardPage() {
 
   // Filtered & Sorted Devices (Triggered cards always pinned at top)
   const filteredDevices = useMemo(() => {
-    let result = devices.filter((d) => {
+    const result = devices.filter((d) => {
       // Status filter
       if (selectedFilter !== 'ALL' && d.status !== selectedFilter) {
         return false;
@@ -691,6 +743,12 @@ export default function DashboardPage() {
 
     return result;
   }, [devices, selectedFilter, searchQuery]);
+
+  // Data peta tidak terpengaruh kolom pencarian teks Ruang Pantau agar titik darurat selalu muncul di peta
+  const mapDevices = useMemo(() => {
+    if (selectedFilter === 'ALL') return devices;
+    return devices.filter((d) => d.status === selectedFilter);
+  }, [devices, selectedFilter]);
 
   const triggeredCount = devices.filter((d) => d.status === 'TRIGGERED').length;
 
@@ -825,14 +883,22 @@ export default function DashboardPage() {
                             {/* Telepon darurat & estimasi jarak */}
                             {primaryTriggered && (
                               <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm pt-0.5">
-                                <a
-                                  href={`tel:${primaryTriggered.bank.emergencyContact.split('/')[0].trim()}`}
-                                  className="inline-flex items-center gap-1 font-mono font-bold text-emerald-800 bg-white hover:bg-emerald-50 px-3 py-1 rounded-lg shadow-xs text-xs sm:text-sm"
-                                  title="Panggil langsung kontak darurat bank"
-                                >
-                                  <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
-                                  <span>{primaryTriggered.bank.emergencyContact}</span>
-                                </a>
+                                {primaryTriggered.bank.emergencyContact &&
+                                primaryTriggered.bank.emergencyContact.trim() !== '-' ? (
+                                  <a
+                                    href={`tel:${primaryTriggered.bank.emergencyContact.split('/')[0].trim()}`}
+                                    className="inline-flex items-center gap-1 font-mono font-bold text-emerald-800 bg-white hover:bg-emerald-50 px-3 py-1 rounded-lg shadow-xs text-xs sm:text-sm"
+                                    title="Panggil langsung kontak darurat bank"
+                                  >
+                                    <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
+                                    <span>{primaryTriggered.bank.emergencyContact}</span>
+                                  </a>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 font-mono font-semibold text-red-100 bg-red-800/70 px-3 py-1 rounded-lg text-xs sm:text-sm">
+                                    <PhoneCall className="w-3.5 h-3.5 text-red-200" />
+                                    <span>Kontak belum diatur</span>
+                                  </span>
+                                )}
                                 <span className="text-red-100 font-mono font-semibold flex items-center gap-1 text-xs sm:text-sm">
                                   <Car className="w-3.5 h-3.5 text-white" />
                                   <span>{roadDistKm} km (~{etaMinutes} min)</span>
@@ -924,7 +990,10 @@ export default function DashboardPage() {
 
                     {/* Tombol Tambah Bank Mitra / Polsek */}
                     <button
-                      onClick={() => setIsAddBankOpen(true)}
+                      onClick={() => {
+                        setAddModalEntityType('BANK');
+                        setIsAddBankOpen(true);
+                      }}
                       className="flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm sm:text-base font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer shrink-0"
                       title="Tambah Bank Mitra Baru atau Kantor Polsek (Server)"
                     >
@@ -982,7 +1051,7 @@ export default function DashboardPage() {
                         device={device}
                         onReset={(d) => setResetTargetDevice(d)}
                         onSimulateTrigger={(uid) => handleTriggerEmergency(uid)}
-                        onRefresh={fetchStatus}
+                        onRefresh={() => fetchStatus(true)}
                         canDelete={operatorUser.role === 'admin'}
                       />
                     ))}
@@ -1058,7 +1127,7 @@ export default function DashboardPage() {
                       >
                         <MapWrapper
                           height="clamp(650px, calc(100dvh - 185px), 980px)"
-                          banks={filteredDevices.map((device) => ({
+                          banks={mapDevices.map((device) => ({
                             id: device.id,
                             name: device.bank?.name || 'Bank Tidak Diketahui',
                             code: device.bank?.code || '-',
@@ -1091,7 +1160,7 @@ export default function DashboardPage() {
                               setIsEmergencyAlertOpen(false);
                               const currentTriggerTime =
                                 emergencyAlertTargetDevice?.lastTriggeredAt ||
-                                (emergencyAlertTargetDevice as any)?.updatedAt ||
+                                (emergencyAlertTargetDevice as DeviceWithMeta | null)?.updatedAt ||
                                 `${emergencyAlertTargetDevice?.deviceUid}-active`;
                               setDismissedIncidentTime(currentTriggerTime);
                             }}
@@ -1113,7 +1182,7 @@ export default function DashboardPage() {
                 <DirectoryView
                   devices={devices}
                   policeStations={policeStations}
-                  onRefresh={fetchStatus}
+                  onRefresh={() => fetchStatus(true)}
                 />
               </div>
             )}
@@ -1123,8 +1192,11 @@ export default function DashboardPage() {
               <div key="polsek" className="animate-view-transition">
                 <PolsekView
                   policeStations={policeStations}
-                  onRefresh={fetchStatus}
-                  onOpenAddPolsek={() => setIsAddBankOpen(true)}
+                  onRefresh={() => fetchStatus(true)}
+                  onOpenAddPolsek={() => {
+                    setAddModalEntityType('POLSEK');
+                    setIsAddBankOpen(true);
+                  }}
                   userRole={operatorUser.role}
                 />
               </div>
@@ -1175,9 +1247,10 @@ export default function DashboardPage() {
       {/* Modal Registrasi Bank Mitra & Perangkat IoT */}
       <AddBankModal
         isOpen={isAddBankOpen}
+        initialEntityType={addModalEntityType}
         onClose={() => setIsAddBankOpen(false)}
         onSuccess={() => {
-          fetchStatus();
+          fetchStatus(true);
         }}
       />
 
@@ -1189,7 +1262,7 @@ export default function DashboardPage() {
           setIsEmergencyAlertOpen(false);
           const currentTriggerTime =
             emergencyAlertTargetDevice?.lastTriggeredAt ||
-            (emergencyAlertTargetDevice as any)?.updatedAt ||
+            (emergencyAlertTargetDevice as DeviceWithMeta | null)?.updatedAt ||
             `${emergencyAlertTargetDevice?.deviceUid}-active`;
           setDismissedIncidentTime(currentTriggerTime);
         }}

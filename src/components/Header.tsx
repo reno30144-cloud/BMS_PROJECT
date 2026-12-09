@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Maximize2, Minimize2, Cpu, BellRing, Clock, Menu } from 'lucide-react';
+import { Volume2, VolumeX, Maximize2, Minimize2, Clock, Menu } from 'lucide-react';
 import { alarmAudio } from '@/lib/audio-alert';
 
 interface HeaderProps {

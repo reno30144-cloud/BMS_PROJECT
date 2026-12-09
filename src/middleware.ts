@@ -33,9 +33,9 @@ async function verifyTokenWithSupabase(token: string | undefined): Promise<boole
   if (!hasValidJwtStructure(token) || !token) return false;
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return true;
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 3500);
     const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       method: 'GET',
       headers: {
@@ -44,7 +44,6 @@ async function verifyTokenWithSupabase(token: string | undefined): Promise<boole
       },
       signal: controller.signal,
     });
-    clearTimeout(timeout);
 
     if (res.status === 401 || res.status === 403) {
       return false;
@@ -53,6 +52,8 @@ async function verifyTokenWithSupabase(token: string | undefined): Promise<boole
   } catch {
     // Jika terjadi gangguan jaringan sementara, fallback ke struktur JWT agar tidak memutus sesi sah
     return true;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

@@ -41,7 +41,7 @@ export async function getDevicesWithFallback(): Promise<Device[]> {
     }
 
     // Filter perangkat yang banknya valid (tidak null karena relasi terhapus)
-    const validData = data.filter((d: any) => Boolean(d.banks));
+    const validData = (data as RawDbDevice[]).filter((d) => Boolean(d.banks));
 
     const now = Date.now();
     return validData.map((d: RawDbDevice) => {
@@ -104,8 +104,6 @@ export async function triggerEmergencyWithFallback(deviceUid: string) {
       console.warn('Perangkat tidak ditemukan di Supabase:', deviceUid);
       return { success: false, message: 'Perangkat tidak terdaftar di database.' };
     }
-
-    const actualUid = device.device_uid || deviceUid;
 
     // 2. Cek apakah sudah ada log darurat aktif yang belum diselesaikan (mencegah duplikasi ganda)
     const { data: existingUnresolved } = await supabaseAdmin
@@ -173,10 +171,19 @@ export async function recordHeartbeatWithFallback(deviceUid: string, rssi?: numb
         last_heartbeat_at: string;
         updated_at: string;
         status?: 'STANDBY' | 'TRIGGERED';
+        rssi?: number;
+        battery_level?: number;
       } = {
         last_heartbeat_at: nowIso,
         updated_at: nowIso,
       };
+
+      if (typeof rssi === 'number' && !Number.isNaN(rssi)) {
+        updatePayload.rssi = rssi;
+      }
+      if (typeof batteryLevel === 'number' && !Number.isNaN(batteryLevel)) {
+        updatePayload.battery_level = batteryLevel;
+      }
 
       // Jangan timpa status jika perangkat sedang dalam keadaan bahaya (TRIGGERED)
       // Status TRIGGERED hanya boleh diubah kembali ke STANDBY oleh Admin SPKT di Web
@@ -261,7 +268,20 @@ export async function getLogsWithFallback(): Promise<EmergencyLog[]> {
       return deviceStore.getLogs();
     }
 
-    return data.map((l: any) => ({
+    interface RawLogRow {
+      id: string;
+      device_id: string;
+      triggered_at: string;
+      resolved_at?: string | null;
+      operator_name?: string | null;
+      resolution_notes?: string | null;
+      devices?: {
+        device_uid?: string;
+        banks?: { name?: string; branch_name?: string } | null;
+      } | null;
+    }
+
+    return (data as RawLogRow[]).map((l) => ({
       id: l.id,
       deviceId: l.device_id,
       bankName: l.devices?.banks?.name || 'Bank Mitra',
@@ -278,11 +298,7 @@ export async function getLogsWithFallback(): Promise<EmergencyLog[]> {
 
 export async function clearLogsWithFallback(): Promise<{ success: boolean; message?: string }> {
   try {
-    if (typeof (deviceStore as any).clearLogs === 'function') {
-      (deviceStore as any).clearLogs();
-    } else if ((deviceStore as any).logs) {
-      (deviceStore as any).logs = [];
-    }
+    deviceStore.clearLogs();
   } catch (storeErr) {
     console.warn('DeviceStore clearLogs warning:', storeErr);
   }

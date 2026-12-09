@@ -139,7 +139,7 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
                             </div>
                             {log.resolutionNotes && (
                               <div className="text-xs sm:text-[13px] text-slate-200 italic mt-0.5">
-                                "{log.resolutionNotes}"
+                                &ldquo;{log.resolutionNotes}&rdquo;
                               </div>
                             )}
                           </div>

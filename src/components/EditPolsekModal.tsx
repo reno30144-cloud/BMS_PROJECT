@@ -11,7 +11,6 @@ import {
   Edit3,
   ExternalLink,
   ShieldCheck,
-  Server,
 } from 'lucide-react';
 import { PoliceStation } from '@/types/bems';
 
@@ -49,14 +48,16 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
   // Sinkronkan form saat data polsek berganti
   useEffect(() => {
     if (polsek) {
-      setForm({
-        name: polsek.name || '',
-        address: polsek.address || '',
-        latitude: polsek.latitude !== undefined ? polsek.latitude.toString() : '-5.401200',
-        longitude: polsek.longitude !== undefined ? polsek.longitude.toString() : '105.242500',
+      queueMicrotask(() => {
+        setForm({
+          name: polsek.name || '',
+          address: polsek.address || '',
+          latitude: polsek.latitude !== undefined ? polsek.latitude.toString() : '-5.401200',
+          longitude: polsek.longitude !== undefined ? polsek.longitude.toString() : '105.242500',
+        });
+        setErrorMsg(null);
+        setSuccessMsg(null);
       });
-      setErrorMsg(null);
-      setSuccessMsg(null);
     }
   }, [polsek]);
 

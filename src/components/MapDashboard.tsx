@@ -16,13 +16,12 @@ import {
   ShieldAlert,
   Car,
   Crosshair,
-  Layers,
 } from 'lucide-react';
 
 // ============================================================================
 // Perbaikan Default Icon Leaflet di Next.js (SSR / Webpack Asset Resolver)
 // ============================================================================
-delete (L.Icon.Default.prototype as any)._getIconUrl;
+delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
   iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
@@ -210,8 +209,10 @@ const createPolsekIcon = () => {
 const AutoRouteController: React.FC<{
   targetBank: BankMarkerData | null;
   hqPosition: [number, number];
-}> = ({ targetBank, hqPosition }) => {
+  focusSeq: number;
+}> = ({ targetBank, hqPosition, focusSeq }) => {
   const map = useMap();
+  const lastFocusedKeyRef = React.useRef<string | null>(null);
 
   useEffect(() => {
     const container = map.getContainer();
@@ -234,21 +235,37 @@ const AutoRouteController: React.FC<{
     };
   }, [map]);
 
+  const targetUid = targetBank?.deviceUid || targetBank?.id || '';
+  const targetStatus = targetBank?.status || '';
+  const targetLat = targetBank?.position?.[0];
+  const targetLng = targetBank?.position?.[1];
+
   useEffect(() => {
-    if (!targetBank) return;
+    if (!targetUid || targetLat === undefined || targetLng === undefined) {
+      lastFocusedKeyRef.current = null;
+      return;
+    }
+
+    const focusKey = `${targetUid}:${targetStatus}:${focusSeq}`;
+    if (lastFocusedKeyRef.current === focusKey) {
+      return;
+    }
+    lastFocusedKeyRef.current = focusKey;
+
+    const targetPos: [number, number] = [targetLat, targetLng];
 
     const focusMap = () => {
       try {
         map.invalidateSize({ animate: false });
-        if (targetBank.status === 'Bahaya') {
+        if (targetStatus === 'Bahaya') {
           // Zoom langsung ke titik lokasi bahaya agar terlihat jelas
-          map.flyTo(targetBank.position, 17, {
+          map.flyTo(targetPos, 17, {
             animate: true,
             duration: 0.9,
           });
         } else {
           // Fokuskan kamera agar Mako Polresta & Bank sasaran tampak sekaligus
-          const bounds = L.latLngBounds([hqPosition, targetBank.position]);
+          const bounds = L.latLngBounds([hqPosition, targetPos]);
           map.fitBounds(bounds, {
             padding: [80, 80],
             maxZoom: 15,
@@ -262,7 +279,7 @@ const AutoRouteController: React.FC<{
     focusMap();
     const retryTimer = setTimeout(focusMap, 220);
     return () => clearTimeout(retryTimer);
-  }, [map, targetBank, hqPosition]);
+  }, [map, targetUid, targetStatus, targetLat, targetLng, hqPosition, focusSeq]);
 
   return null;
 };
@@ -274,6 +291,22 @@ interface MapDashboardProps {
   className?: string;
 }
 
+interface KecamatanFeatureProperties {
+  NAMOBJ?: string;
+}
+
+type KecamatanFeature = GeoJSON.Feature<GeoJSON.Geometry, KecamatanFeatureProperties>;
+type KecamatanCollection = GeoJSON.FeatureCollection<GeoJSON.Geometry, KecamatanFeatureProperties>;
+
+type BemsWindowCache = Window & {
+  __bemsBandarLampungGeoJson?: KecamatanCollection;
+};
+
+type InteractiveGeoLayer = L.Path & {
+  feature?: KecamatanFeature;
+  _path?: HTMLElement;
+};
+
 export const MapDashboard: React.FC<MapDashboardProps> = ({
   banks = DUMMY_BANKS,
   policeStations = INITIAL_POLSEKS,
@@ -284,11 +317,11 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
   const zoomLevel = 12;
 
   // State untuk data batas GeoJSON & interaksi poligon kecamatan
-  const [geoData, setGeoData] = useState<any>(() =>
-    typeof window !== 'undefined' ? (window as any).__bemsBandarLampungGeoJson || null : null
+  const [geoData, setGeoData] = useState<KecamatanCollection | null>(() =>
+    typeof window !== 'undefined' ? (window as BemsWindowCache).__bemsBandarLampungGeoJson ?? null : null
   );
   const [isLoadingGeo, setIsLoadingGeo] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? !(window as any).__bemsBandarLampungGeoJson : true
+    typeof window !== 'undefined' ? !(window as BemsWindowCache).__bemsBandarLampungGeoJson : true
   );
   const [selectedKecamatan, setSelectedKecamatan] = useState<string | null>(null);
   const selectedKecamatanRef = React.useRef<string | null>(null);
@@ -301,28 +334,33 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
   const [showPolsek, setShowPolsek] = useState<boolean>(true);
 
   // Bank yang menjadi fokus rute navigasi (Otomatis prioritaskan yang berstatus 'Bahaya')
-  const [selectedRouteBank, setSelectedRouteBank] = useState<BankMarkerData | null>(null);
+  const [routeSelection, setRouteSelection] = useState<{
+    uid: string;
+    wasDanger: boolean;
+    focusSeq: number;
+  } | null>(null);
+  const [dismissedDangerUid, setDismissedDangerUid] = useState<string | null>(null);
 
   // Otomatis deteksi bank dalam kondisi 'Bahaya'
   const dangerBank = useMemo(() => {
     return banks.find((b) => b.status === 'Bahaya') || null;
   }, [banks]);
 
-  // Otomatis aktifkan rute & zoom darurat saat ada insiden bahaya
-  useEffect(() => {
-    if (dangerBank) {
-      setSelectedRouteBank(dangerBank);
-    } else {
-      setSelectedRouteBank((prev) => {
-        if (!prev) return null;
-        const fresh = banks.find((b) => b.id === prev.id || b.deviceUid === prev.deviceUid);
-        return fresh && fresh.status !== 'Bahaya' ? null : prev;
-      });
+  // Bank aktif untuk rute (prioritaskan kondisi Bahaya yang belum ditutup, atau pilihan manual operator)
+  const activeRouteTarget = useMemo(() => {
+    if (routeSelection) {
+      const matched = banks.find(
+        (b) => b.deviceUid === routeSelection.uid || b.id === routeSelection.uid
+      );
+      if (matched && !(routeSelection.wasDanger && matched.status !== 'Bahaya')) {
+        return matched;
+      }
     }
-  }, [dangerBank, banks]);
-
-  // Bank aktif untuk rute (prioritaskan pilihan manual jika ada, atau dangerBank)
-  const activeRouteTarget = selectedRouteBank || dangerBank;
+    if (dangerBank && dismissedDangerUid !== dangerBank.deviceUid) {
+      return dangerBank;
+    }
+    return null;
+  }, [banks, dangerBank, routeSelection, dismissedDangerUid]);
 
   // Hitung jarak dan estimasi waktu tanggap darurat
   const routeStats = useMemo(() => {
@@ -344,22 +382,18 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
   // Ambil data batas wilayah dari /bandarlampung.json (dengan cache memori agar instan saat pindah tab)
   useEffect(() => {
-    if (typeof window !== 'undefined' && (window as any).__bemsBandarLampungGeoJson) {
-      setGeoData((window as any).__bemsBandarLampungGeoJson);
-      setIsLoadingGeo(false);
-      return;
-    }
+    if (geoData) return;
 
     let isMounted = true;
 
     fetch('/bandarlampung.json')
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        return res.json();
+        return res.json() as Promise<KecamatanCollection>;
       })
       .then((data) => {
         if (typeof window !== 'undefined') {
-          (window as any).__bemsBandarLampungGeoJson = data;
+          (window as BemsWindowCache).__bemsBandarLampungGeoJson = data;
         }
         if (isMounted) {
           setGeoData(data);
@@ -374,7 +408,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [geoData]);
 
   // Warna panel & tulisan otomatis menyesuaikan latar peta (terang pada Standar/Medan, gelap pada Satelit/Dark)
   const isLightMap = mapType === 'standard' || mapType === 'terrain';
@@ -459,7 +493,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
   // Fungsi penentu gaya per feature agar status klik tetap terjaga saat tipe peta berganti
   const getKecamatanStyle = React.useCallback(
-    (feature?: any): L.PathOptions => {
+    (feature?: KecamatanFeature): L.PathOptions => {
       const name = feature?.properties?.NAMOBJ || '';
       if (name && selectedKecamatanRef.current === name) {
         return activePolygonStyle;
@@ -471,11 +505,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
   // Tooltip + Interaksi Hover & Klik yang mengikuti garis batas wilayah (tanpa kotak hitam fokus)
   const onEachKecamatan = React.useCallback(
-    (feature: any, layer: any) => {
+    (feature: KecamatanFeature, layer: L.Layer) => {
       const name = feature?.properties?.NAMOBJ || 'Wilayah';
+      const pathLayer = layer as InteractiveGeoLayer;
 
       if (feature?.properties?.NAMOBJ) {
-        layer.bindTooltip(
+        pathLayer.bindTooltip(
           `<div style="font-family: inherit; font-size: 11px; font-weight: 700; color: ${
             isLightMap ? '#0369a1' : '#22d3ee'
           };">
@@ -491,9 +526,9 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
         );
       }
 
-      layer.on({
-        mouseover: (e: any) => {
-          const targetLayer = e.target;
+      pathLayer.on({
+        mouseover: (e: L.LeafletMouseEvent) => {
+          const targetLayer = e.target as InteractiveGeoLayer;
           if (selectedKecamatanRef.current !== name) {
             targetLayer.setStyle(hoverPolygonStyle);
           }
@@ -501,16 +536,16 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             targetLayer.bringToFront();
           }
         },
-        mouseout: (e: any) => {
-          const targetLayer = e.target;
+        mouseout: (e: L.LeafletMouseEvent) => {
+          const targetLayer = e.target as InteractiveGeoLayer;
           if (selectedKecamatanRef.current === name) {
             targetLayer.setStyle(activePolygonStyle);
           } else {
             targetLayer.setStyle(geoJsonStyle);
           }
         },
-        click: (e: any) => {
-          const targetLayer = e.target;
+        click: (e: L.LeafletMouseEvent) => {
+          const targetLayer = e.target as InteractiveGeoLayer;
           // Hilangkan fokus SVG browser agar tidak pernah memunculkan kotak hitam
           if (targetLayer?._path && typeof targetLayer._path.blur === 'function') {
             targetLayer._path.blur();
@@ -522,15 +557,16 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
           // Reset seluruh poligon terlebih dahulu lalu sorot poligon aktif sesuai garis batasnya
           if (geoJsonLayerRef.current) {
-            geoJsonLayerRef.current.eachLayer((l: any) => {
-              const lName = l?.feature?.properties?.NAMOBJ;
+            geoJsonLayerRef.current.eachLayer((l) => {
+              const childLayer = l as InteractiveGeoLayer;
+              const lName = childLayer?.feature?.properties?.NAMOBJ;
               if (nextSelected && lName === nextSelected) {
-                l.setStyle(activePolygonStyle);
+                childLayer.setStyle(activePolygonStyle);
                 if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
-                  l.bringToFront();
+                  childLayer.bringToFront();
                 }
               } else {
-                l.setStyle(geoJsonStyle);
+                childLayer.setStyle(geoJsonStyle);
               }
             });
           } else {
@@ -601,7 +637,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 selectedKecamatanRef.current = null;
                 setSelectedKecamatan(null);
                 if (geoJsonLayerRef.current) {
-                  geoJsonLayerRef.current.eachLayer((l: any) => l.setStyle(geoJsonStyle));
+                  geoJsonLayerRef.current.eachLayer((l) => (l as InteractiveGeoLayer).setStyle(geoJsonStyle));
                 }
               }}
               className={`px-1.5 py-0.5 rounded text-[10px] font-bold cursor-pointer ${
@@ -631,7 +667,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
       {/* FLOATING ACTION PANEL: RUTE RESPON CEPAT POLISI */}
       {activeRouteTarget && routeStats && (
-        <div className="absolute bottom-28 sm:bottom-24 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs z-20 bg-[#061527]/95 backdrop-blur-md border-2 border-rose-500/80 rounded-2xl p-3.5 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
+        <div className="absolute bottom-28 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs z-20 bg-[#061527]/95 backdrop-blur-md border-2 border-rose-500/80 rounded-2xl p-3.5 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-[#143050]">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>
@@ -648,7 +684,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
             </div>
 
             <button
-              onClick={() => setSelectedRouteBank(null)}
+              onClick={() => {
+                setRouteSelection(null);
+                if (dangerBank) {
+                  setDismissedDangerUid(dangerBank.deviceUid);
+                }
+              }}
               className="text-[#7F9FBF] hover:text-white text-xs px-2 py-0.5 rounded-md hover:bg-[#0E2644] transition-colors cursor-pointer"
               title="Tutup Panel Rute"
             >
@@ -927,6 +968,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
         <AutoRouteController
           targetBank={activeRouteTarget}
           hqPosition={POLRESTA_HQ_POSITION}
+          focusSeq={routeSelection?.focusSeq || 0}
         />
 
         {/* PETA DASAR BERDASARKAN TIPE PILIHAN */}
@@ -1113,7 +1155,12 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
               icon={createBankIcon(bank.status)}
               eventHandlers={{
                 click: () => {
-                  setSelectedRouteBank(bank);
+                  if (bank.status === 'Bahaya') setDismissedDangerUid(null);
+                  setRouteSelection({
+                    uid: bank.deviceUid || bank.id,
+                    wasDanger: bank.status === 'Bahaya',
+                    focusSeq: Date.now(),
+                  });
                 },
               }}
             >
@@ -1170,12 +1217,16 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
                     <div className="flex items-center gap-1.5 font-mono text-slate-700">
                       <Phone className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-                      <a
-                        href={`tel:${bank.phone.split('/')[0].trim()}`}
-                        className="hover:text-blue-600 hover:underline"
-                      >
-                        {bank.phone}
-                      </a>
+                      {bank.phone && bank.phone.trim() !== '-' ? (
+                        <a
+                          href={`tel:${bank.phone.split('/')[0].trim()}`}
+                          className="hover:text-blue-600 hover:underline"
+                        >
+                          {bank.phone}
+                        </a>
+                      ) : (
+                        <span className="text-slate-400 italic">Kontak belum diisi</span>
+                      )}
                     </div>
                   </div>
 
@@ -1183,7 +1234,14 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                   <div className="mt-3 pt-2.5 border-t border-slate-200 flex flex-col gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setSelectedRouteBank(bank)}
+                      onClick={() => {
+                        if (bank.status === 'Bahaya') setDismissedDangerUid(null);
+                        setRouteSelection({
+                          uid: bank.deviceUid || bank.id,
+                          wasDanger: bank.status === 'Bahaya',
+                          focusSeq: Date.now(),
+                        });
+                      }}
                       className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
                         isSelected
                           ? 'bg-slate-900 text-white'

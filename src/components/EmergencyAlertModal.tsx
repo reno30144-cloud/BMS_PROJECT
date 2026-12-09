@@ -7,9 +7,7 @@ import {
   PhoneCall,
   MapPin,
   ShieldAlert,
-  Radio,
   X,
-  Clock,
   Building2,
   Navigation,
   ExternalLink,
@@ -17,7 +15,6 @@ import {
   VolumeX,
   Car,
   Compass,
-  Flame,
   ShieldCheck,
   CheckCircle2,
 } from 'lucide-react';
@@ -41,7 +38,6 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
   onViewMap,
   variant = 'modal',
 }) => {
-  const [nowWib, setNowWib] = useState<string>('');
   const [elapsedSec, setElapsedSec] = useState<number>(0);
   const [sirenMode, setSirenMode] = useState<SirenMode>('wail');
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -55,26 +51,21 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
     return () => unsubscribe();
   }, []);
 
-  // Update real-time clock & elapsed time
+  // Update elapsed time
   useEffect(() => {
-    const updateTime = () => {
-      setNowWib(
-        new Date().toLocaleTimeString('id-ID', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        }) + ' WIB'
-      );
-
+    const updateElapsed = () => {
       if (device?.lastTriggeredAt) {
         const diff = Math.max(0, Math.floor((Date.now() - new Date(device.lastTriggeredAt).getTime()) / 1000));
         setElapsedSec(diff);
       }
     };
 
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-    return () => clearInterval(timer);
+    const initTimer = setTimeout(updateElapsed, 0);
+    const timer = setInterval(updateElapsed, 1000);
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(timer);
+    };
   }, [device?.lastTriggeredAt]);
 
   useEffect(() => {
@@ -307,7 +298,7 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
               <li>Lakukan verifikasi instan dengan menekan tombol hotline darurat di atas.</li>
               <li>Kerahkan Unit Patroli Samapta / Sat Reskrim Polresta terdekat menuju titik koordinat.</li>
               <li>Buka rute GPS navigasi untuk memandu personel lapangan di jalan raya.</li>
-              <li>Setelah situasi dipastikan aman terkendali, klik <strong className="text-white">"Tangani &amp; Reset Status"</strong> untuk menonaktifkan sirine.</li>
+              <li>Setelah situasi dipastikan aman terkendali, klik <strong className="text-white">&ldquo;Tangani &amp; Reset Status&rdquo;</strong> untuk menonaktifkan sirine.</li>
             </ol>
           </div>
 

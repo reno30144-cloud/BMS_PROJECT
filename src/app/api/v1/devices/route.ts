@@ -62,8 +62,23 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { name, branch, code, address, phone, latitude, longitude, deviceUid } = body;
 
-    const lat = latitude ? parseFloat(latitude) : -5.429;
-    const lng = longitude ? parseFloat(longitude) : 105.261;
+    const parsedLat = latitude !== undefined && latitude !== '' ? parseFloat(String(latitude)) : -5.429;
+    const parsedLng = longitude !== undefined && longitude !== '' ? parseFloat(String(longitude)) : 105.261;
+    if (!Number.isFinite(parsedLat) || !Number.isFinite(parsedLng)) {
+      return NextResponse.json(
+        { success: false, message: 'Koordinat Latitude dan Longitude harus berupa angka yang valid.' },
+        { status: 400 }
+      );
+    }
+    const lat = parsedLat;
+    const lng = parsedLng;
+
+    if (!name || !String(name).trim() || !branch || !String(branch).trim()) {
+      return NextResponse.json(
+        { success: false, message: 'Nama bank dan nama cabang wajib diisi.' },
+        { status: 400 }
+      );
+    }
 
     let bankId = `bank-${Date.now()}`;
     let deviceId = `dev-${Date.now()}`;
@@ -88,9 +103,14 @@ export async function POST(req: Request) {
         .select('id')
         .single();
 
-      if (!bankErr && bankData) {
-        bankId = bankData.id;
+      if (bankErr || !bankData) {
+        return NextResponse.json(
+          { success: false, message: `Gagal menyimpan bank ke database: ${bankErr?.message || 'Unknown error'}` },
+          { status: 400 }
+        );
       }
+
+      bankId = bankData.id;
 
       // 2. Insert ke tabel devices
       const dummyAuthToken = `token_${Math.random().toString(36).substring(2, 12)}_${Date.now()}`;
@@ -105,9 +125,16 @@ export async function POST(req: Request) {
         .select('id')
         .single();
 
-      if (!devErr && devData) {
-        deviceId = devData.id;
+      if (devErr || !devData) {
+        // Rollback baris bank agar tidak meninggalkan data yatim (orphan)
+        await supabaseAdmin.from('banks').delete().eq('id', bankId);
+        return NextResponse.json(
+          { success: false, message: `Gagal mendaftarkan perangkat IoT (${cleanDeviceUid}): ${devErr?.message || 'UID sudah terdaftar atau tidak valid'}` },
+          { status: 400 }
+        );
       }
+
+      deviceId = devData.id;
     }
 
     // Tambahkan juga ke in-memory store agar segera sinkron di local/fallback
@@ -118,7 +145,7 @@ export async function POST(req: Request) {
       status: 'OFFLINE',
       lastHeartbeatAt: new Date().toISOString(),
       rssi: -90,
-      batteryLevel: 0,
+      batteryLevel: 95,
       bank: {
         id: bankId,
         code: cleanBankCode,
@@ -177,17 +204,32 @@ export async function DELETE(req: Request) {
         .eq('bank_id', bankId);
 
       if (devList && devList.length > 0) {
-        const devIds = devList.map((d: any) => d.id);
+        const devIds = devList.map((d: { id: string }) => d.id);
         // Hapus logs terkait agar foreign key constraint emergency_logs_device_id_fkey tidak gagal
-        await supabaseAdmin.from('emergency_logs').delete().in('device_id', devIds);
+        const { error: logsErr } = await supabaseAdmin.from('emergency_logs').delete().in('device_id', devIds);
+        if (logsErr) {
+          return NextResponse.json(
+            { success: false, message: `Gagal menghapus log perangkat terkait: ${logsErr.message}` },
+            { status: 500 }
+          );
+        }
         // Hapus devices
-        await supabaseAdmin.from('devices').delete().eq('bank_id', bankId);
+        const { error: devDelErr } = await supabaseAdmin.from('devices').delete().eq('bank_id', bankId);
+        if (devDelErr) {
+          return NextResponse.json(
+            { success: false, message: `Gagal menghapus perangkat terkait: ${devDelErr.message}` },
+            { status: 500 }
+          );
+        }
       }
 
       // 2. Hapus data bank dari tabel `banks`
       const { error } = await supabaseAdmin.from('banks').delete().eq('id', bankId);
       if (error) {
-        console.warn('Gagal delete bank di Supabase, fallback ke in-memory store:', error.message);
+        return NextResponse.json(
+          { success: false, message: `Gagal menghapus bank dari database: ${error.message}` },
+          { status: 500 }
+        );
       }
     }
 
@@ -252,7 +294,7 @@ export async function PUT(req: Request) {
 
     if (isSupabaseConfigured && supabaseAdmin) {
       // 1. Update tabel banks di Supabase
-      const bankUpdateData: any = {};
+      const bankUpdateData: Record<string, string | number> = {};
       if (name !== undefined) bankUpdateData.name = name.trim();
       if (branch !== undefined) bankUpdateData.branch_name = branch.trim();
       if (code !== undefined && code.trim() !== '') bankUpdateData.code = code.trim().toUpperCase();
@@ -268,7 +310,10 @@ export async function PUT(req: Request) {
           .eq('id', bankId);
 
         if (bankErr) {
-          console.error('Error update bank di Supabase:', bankErr.message);
+          return NextResponse.json(
+            { success: false, message: `Gagal memperbarui bank di database: ${bankErr.message}` },
+            { status: 400 }
+          );
         }
       }
 
@@ -283,7 +328,10 @@ export async function PUT(req: Request) {
           .eq('bank_id', bankId);
 
         if (devErr) {
-          console.error('Error update device di Supabase:', devErr.message);
+          return NextResponse.json(
+            { success: false, message: `Gagal memperbarui UID perangkat (${cleanDeviceUid}): ${devErr.message}` },
+            { status: 400 }
+          );
         }
       }
     }

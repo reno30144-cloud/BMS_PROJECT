@@ -115,13 +115,17 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
-                    <a
-                      href={`tel:${d.bank.emergencyContact.split('/')[0].trim()}`}
-                      className="font-mono font-semibold text-emerald-300 hover:text-amber-300 transition-colors"
-                      title="Klik untuk menghubungi kontak darurat"
-                    >
-                      {d.bank.emergencyContact}
-                    </a>
+                    {d.bank.emergencyContact && d.bank.emergencyContact.trim() !== '-' ? (
+                      <a
+                        href={`tel:${d.bank.emergencyContact.split('/')[0].trim()}`}
+                        className="font-mono font-semibold text-emerald-300 hover:text-amber-300 transition-colors"
+                        title="Klik untuk menghubungi kontak darurat"
+                      >
+                        {d.bank.emergencyContact}
+                      </a>
+                    ) : (
+                      <span className="font-mono text-slate-300 italic">Kontak belum diisi</span>
+                    )}
                   </div>
                   <div className="flex items-center gap-2.5">
                     <UserCheck className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 shrink-0" />

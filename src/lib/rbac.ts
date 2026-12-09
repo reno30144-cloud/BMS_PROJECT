@@ -138,10 +138,25 @@ export function canDelete(role: UserRole | undefined | null): boolean {
   return role === 'admin';
 }
 
+interface AuthUserLike {
+  id?: string;
+  email?: string;
+  user_metadata?: Record<string, unknown>;
+}
+
+interface ProfileRecordLike {
+  id?: string;
+  email?: string;
+  role?: string;
+  full_name?: string;
+  polsek_id?: string | null;
+  polsek_name?: string | null;
+}
+
 /**
  * Helper untuk mendeteksi profil dan role pengguna secara tangguh (Supabase Profile -> User Metadata -> Email Pattern fallback)
  */
-export function resolveUserProfile(user: any, profileRecord?: any): UserProfile {
+export function resolveUserProfile(user?: AuthUserLike | null, profileRecord?: ProfileRecordLike | null): UserProfile {
   if (!user && !profileRecord) {
     return {
       email: 'admin@polresta.id',
@@ -160,21 +175,27 @@ export function resolveUserProfile(user: any, profileRecord?: any): UserProfile 
       email: profileRecord.email || email,
       name: profileRecord.full_name || 'Petugas SPKT',
       role,
-      polsekId: profileRecord.polsek_id,
-      polsekName: profileRecord.polsek_name,
+      polsekId: profileRecord.polsek_id ?? undefined,
+      polsekName: profileRecord.polsek_name ?? undefined,
     };
   }
 
   // 2. Cek user_metadata dari auth.users
   const meta = user?.user_metadata || {};
-  if (meta.role === 'polsek' || meta.role === 'admin') {
+  const metaRole = typeof meta.role === 'string' ? meta.role : undefined;
+  const metaFullName = typeof meta.full_name === 'string' ? meta.full_name : undefined;
+  const metaName = typeof meta.name === 'string' ? meta.name : undefined;
+  const metaPolsekId = typeof meta.polsek_id === 'string' ? meta.polsek_id : undefined;
+  const metaPolsekName = typeof meta.polsek_name === 'string' ? meta.polsek_name : undefined;
+
+  if (metaRole === 'polsek' || metaRole === 'admin') {
     return {
       id: user?.id,
       email,
-      name: meta.full_name || meta.name || (meta.role === 'admin' ? 'Admin Command Center SPKT' : 'Operator Polsek'),
-      role: meta.role as UserRole,
-      polsekId: meta.polsek_id,
-      polsekName: meta.polsek_name,
+      name: metaFullName || metaName || (metaRole === 'admin' ? 'Admin Command Center SPKT' : 'Operator Polsek'),
+      role: metaRole as UserRole,
+      polsekId: metaPolsekId,
+      polsekName: metaPolsekName,
     };
   }
 
@@ -203,7 +224,7 @@ export function resolveUserProfile(user: any, profileRecord?: any): UserProfile 
   return {
     id: user?.id,
     email,
-    name: meta.full_name || meta.name || 'Admin Command Center SPKT',
+    name: metaFullName || metaName || 'Admin Command Center SPKT',
     role: 'admin',
   };
 }
@@ -234,7 +255,7 @@ export function extractRequestToken(req: Request): string | null {
 export async function verifyAuthenticatedRequest(req: Request): Promise<{
   authenticated: boolean;
   status: number;
-  user?: any;
+  user?: AuthUserLike;
   role?: UserRole;
   message?: string;
 }> {
