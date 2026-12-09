@@ -14,15 +14,117 @@ import {
   Loader2,
   Radio,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { supabase, setAuthCookie } from '@/lib/supabase';
+
+const LOGIN_BACKGROUNDS = [
+  {
+    id: 'command-center',
+    src: '/login-bg-command.jpg',
+    title: 'Ruang Komando BMS',
+    subtitle: 'Pusat Dispatch & Radar Node Bandar Lampung',
+  },
+  {
+    id: 'diorama-3d',
+    src: '/login-bg-diorama.jpg',
+    title: 'Kota 3D Bandar Lampung',
+    subtitle: 'Visualisasi Tugu Adipura, Siger & Titik Bank',
+  },
+  {
+    id: 'mako-polresta',
+    src: '/polresta-building-bg.jpg',
+    title: 'Mako Polresta BDL',
+    subtitle: 'Gedung Kepolisian Resor Kota Bandar Lampung',
+  },
+] as const;
 
 export default function LoginPage() {
   const router = useRouter();
 
+  const [activeBgIndex, setActiveBgIndex] = useState(0);
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const rafRef = React.useRef<number | null>(null);
+
   React.useEffect(() => {
     router.prefetch('/');
   }, [router]);
+
+  // Muat pilihan background tersimpan (opsional jika pernah dipilih manual)
+  React.useEffect(() => {
+    try {
+      const savedIdx = localStorage.getItem('bems_login_bg_index');
+      if (savedIdx !== null) {
+        const parsed = Number(savedIdx);
+        if (!Number.isNaN(parsed) && parsed >= 0 && parsed < LOGIN_BACKGROUNDS.length) {
+          setActiveBgIndex(parsed);
+        }
+      }
+    } catch {}
+  }, []);
+
+  // Auto-rotasi background yang mulus setiap 5.5 detik
+  React.useEffect(() => {
+    if (!isAutoPlay) return;
+    const timer = setInterval(() => {
+      setActiveBgIndex((prev) => (prev + 1) % LOGIN_BACKGROUNDS.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isAutoPlay]);
+
+  // Navigasi keyboard panah kiri/kanan (saat tidak sedang mengetik di kolom input)
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        setActiveBgIndex((prev) => (prev + 1) % LOGIN_BACKGROUNDS.length);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveBgIndex((prev) => (prev - 1 + LOGIN_BACKGROUNDS.length) % LOGIN_BACKGROUNDS.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleSelectBg = (index: number) => {
+    setActiveBgIndex(index);
+    try {
+      localStorage.setItem('bems_login_bg_index', String(index));
+    } catch {}
+  };
+
+  const handlePrevBg = () => {
+    const nextIdx = (activeBgIndex - 1 + LOGIN_BACKGROUNDS.length) % LOGIN_BACKGROUNDS.length;
+    handleSelectBg(nextIdx);
+  };
+
+  const handleNextBg = () => {
+    const nextIdx = (activeBgIndex + 1) % LOGIN_BACKGROUNDS.length;
+    handleSelectBg(nextIdx);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { clientX, clientY, currentTarget } = e;
+    const { width, height } = currentTarget.getBoundingClientRect();
+    if (!width || !height) return;
+    const normX = (clientX / width - 0.5) * -14;
+    const normY = (clientY / height - 0.5) * -10;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      setParallax({ x: normX, y: normY });
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    setParallax({ x: 0, y: 0 });
+  };
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -146,38 +248,53 @@ export default function LoginPage() {
 
   return (
     <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className={`min-h-[100dvh] w-full relative overflow-hidden bg-[#071320] font-sans select-none flex flex-col transition-all duration-500 ease-out ${
         isTransitioningOut ? 'opacity-0 scale-105 blur-sm' : 'opacity-100 scale-100'
       }`}
     >
       {/* =====================================================================
-          FULL-BLEED POLRESTA BANDAR LAMPUNG BUILDING BACKGROUND
+          INTERACTIVE MULTI-SCENE FULL-BLEED BACKGROUND WITH PARALLAX
          ===================================================================== */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src="/polresta-building-bg.jpg"
-          alt="Gedung Polresta Bandar Lampung"
-          fill
-          priority
-          className="object-cover object-center scale-[1.01]"
-        />
+      <div
+        className="absolute inset-0 z-0 overflow-hidden transition-transform duration-300 ease-out will-change-transform"
+        style={{
+          transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.03)`,
+        }}
+      >
+        {LOGIN_BACKGROUNDS.map((bg, idx) => {
+          const isActive = idx === activeBgIndex;
+          return (
+            <Image
+              key={bg.id}
+              src={bg.src}
+              alt={bg.title}
+              fill
+              priority
+              className={`object-cover object-center transition-all duration-700 ease-out ${
+                isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.03] pointer-events-none'
+              }`}
+            />
+          );
+        })}
         {/* Efek kabur & rona Midnight Navy (#071320) seimbang di belakang area tulisan kiri & tepi kanan */}
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-[6px] bg-[#071320]/50"
+          className="hidden lg:block absolute inset-0 backdrop-blur-[5px] bg-[#071320]/55"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
+              'linear-gradient(to right, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.78) 25%, rgba(0,0,0,0.32) 40%, rgba(0,0,0,0) 54%)',
             maskImage:
-              'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 22%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0) 48%)',
+              'linear-gradient(to right, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.78) 25%, rgba(0,0,0,0.32) 40%, rgba(0,0,0,0) 54%)',
           }}
         />
         <div
-          className="hidden lg:block absolute inset-0 backdrop-blur-[5px] bg-[#071320]/40"
+          className="hidden lg:block absolute inset-0 backdrop-blur-[4px] bg-[#071320]/45"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
+              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0) 36%)',
             maskImage:
-              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 14%, rgba(0,0,0,0) 32%)',
+              'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0) 36%)',
           }}
         />
 
@@ -186,16 +303,16 @@ export default function LoginPage() {
           className="lg:hidden absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(7,19,32,0.65) 0%, rgba(7,19,32,0.42) 34%, rgba(7,19,32,0.14) 62%, rgba(7,19,32,0.48) 100%)',
+              'linear-gradient(to bottom, rgba(7,19,32,0.72) 0%, rgba(7,19,32,0.48) 38%, rgba(7,19,32,0.22) 64%, rgba(7,19,32,0.58) 100%)',
           }}
         />
 
-        {/* Gradasi warna Midnight Navy (#071320) seimbang di sisi kiri & kanan agar teks putih kontras tanpa menutup gedung tengah */}
+        {/* Gradasi warna Midnight Navy (#071320) seimbang di sisi kiri & kanan agar teks putih & amber tetap tajam */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(to right, rgba(7,19,32,0.72) 0%, rgba(7,19,32,0.48) 22%, rgba(7,19,32,0.20) 37%, rgba(7,19,32,0) 50%, rgba(7,19,32,0) 70%, rgba(7,19,32,0.24) 86%, rgba(7,19,32,0.58) 100%)',
+              'linear-gradient(to right, rgba(7,19,32,0.78) 0%, rgba(7,19,32,0.52) 24%, rgba(7,19,32,0.22) 40%, rgba(7,19,32,0.08) 54%, rgba(7,19,32,0.12) 70%, rgba(7,19,32,0.32) 86%, rgba(7,19,32,0.62) 100%)',
           }}
         />
       </div>
@@ -230,17 +347,108 @@ export default function LoginPage() {
           </div>
 
           {/* Tengah-Kiri: Headline 2 Baris Dual-Tone Amber & Putih tentang BMS + Sub-headline */}
-          <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-24 max-w-2xl">
+          <div className="mt-6 sm:mt-10 lg:my-auto lg:pb-10 max-w-2xl">
             <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-extrabold uppercase leading-[1.08] tracking-tight drop-shadow-[0_3px_14px_rgba(7,19,32,0.8)]">
               <span className="block text-amber-400">BANK EMERGENCY</span>
               <span className="block text-white">MONITORING SYSTEM.</span>
             </h1>
-            <p className="mt-3.5 sm:mt-4 max-w-xl text-sm sm:text-base lg:text-lg text-blue-100/95 font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(7,19,32,0.8)]">
+            <p className="mt-3.5 sm:mt-4 max-w-xl text-sm sm:text-base lg:text-lg text-slate-100 font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(7,19,32,0.85)]">
               Sistem pemantauan tombol darurat perbankan terintegrasi langsung dengan Ruang Komando SPKT Polresta Bandar Lampung.
             </p>
           </div>
 
-          <div className="hidden lg:block" />
+          {/* Kontrol Interaktif Pergantian Latar Belakang */}
+          <div className="mt-4 lg:mt-0 w-full max-w-xl">
+            <div className="bg-[#091B2E]/90 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-3.5 shadow-[0_14px_34px_rgba(0,0,0,0.55)]">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+                    <ImageIcon className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-white truncate">
+                      {LOGIN_BACKGROUNDS[activeBgIndex].title}
+                    </p>
+                    <p className="text-[11px] text-slate-300 truncate">
+                      {LOGIN_BACKGROUNDS[activeBgIndex].subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tombol Navigasi Slide & Auto-Play */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handlePrevBg}
+                    className="p-1.5 rounded-lg bg-[#061322] hover:bg-[#102A45] text-slate-200 hover:text-amber-300 border border-white/15 hover:border-amber-400/50 transition-all cursor-pointer active:scale-90"
+                    title="Latar Sebelumnya (Panah Kiri)"
+                    aria-label="Latar Sebelumnya"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsAutoPlay((prev) => !prev)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all flex items-center gap-1 cursor-pointer active:scale-95 ${
+                      isAutoPlay
+                        ? 'bg-amber-500/20 text-amber-200 border-amber-400/45 hover:bg-amber-500/30'
+                        : 'bg-[#061322] text-slate-300 border-white/15 hover:text-white'
+                    }`}
+                    title={isAutoPlay ? 'Jeda pergantian otomatis' : 'Putar pergantian otomatis'}
+                  >
+                    {isAutoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                    <span>{isAutoPlay ? 'Auto' : 'Jeda'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextBg}
+                    className="p-1.5 rounded-lg bg-[#061322] hover:bg-[#102A45] text-slate-200 hover:text-amber-300 border border-white/15 hover:border-amber-400/50 transition-all cursor-pointer active:scale-90"
+                    title="Latar Berikutnya (Panah Kanan)"
+                    aria-label="Latar Berikutnya"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Pilihan Thumbnail & Indikator Cepat */}
+              <div className="grid grid-cols-3 gap-2">
+                {LOGIN_BACKGROUNDS.map((bg, idx) => {
+                  const isActive = idx === activeBgIndex;
+                  return (
+                    <button
+                      key={bg.id}
+                      type="button"
+                      onClick={() => handleSelectBg(idx)}
+                      className={`group relative rounded-xl overflow-hidden border text-left transition-all duration-150 cursor-pointer active:scale-[0.97] ${
+                        isActive
+                          ? 'border-amber-400 ring-2 ring-amber-400/60 shadow-[0_0_14px_rgba(245,158,11,0.3)]'
+                          : 'border-white/15 hover:border-amber-400/50 opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <div className="relative h-12 sm:h-14 w-full bg-[#061322]">
+                        <Image
+                          src={bg.src}
+                          alt={bg.title}
+                          fill
+                          sizes="160px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-200"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#071320]/90 via-[#071320]/30 to-transparent" />
+                        <span
+                          className={`absolute bottom-1 left-1.5 right-1.5 text-[10px] sm:text-[11px] font-bold truncate ${
+                            isActive ? 'text-amber-300' : 'text-slate-100'
+                          }`}
+                        >
+                          {idx + 1}. {bg.title}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* SISI KANAN: Kartu Login Navy Pekat & Besar (Tanpa Logo Siger & Tanpa Nama Polsek) */}
