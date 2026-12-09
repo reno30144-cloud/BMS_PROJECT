@@ -136,17 +136,20 @@ export default function DashboardPage() {
       try {
         const { data: { user }, error } = await supabase.auth.getUser();
         if (user && !error) {
-          // 1. Coba ambil profile dari tabel public.profiles di database
+          // Hanya query public.profiles jika user_metadata belum lengkap (hindari 404 console berulang)
           let profileRecord = null;
-          try {
-            const { data: prof } = await supabase
-              .from('profiles')
-              .select('*')
-              .eq('id', user.id)
-              .maybeSingle();
-            profileRecord = prof;
-          } catch {
-            // Abaikan jika tabel profiles belum dibuat
+          const meta = user.user_metadata || {};
+          if (!meta.role || (!meta.full_name && !meta.name)) {
+            try {
+              const { data: prof } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', user.id)
+                .maybeSingle();
+              profileRecord = prof;
+            } catch {
+              // Abaikan jika tabel profiles belum dibuat
+            }
           }
 
           // 2. Selesaikan role dan informasi profile secara tangguh
@@ -1192,24 +1195,28 @@ export default function DashboardPage() {
                       >
                         <MapWrapper
                           height="clamp(650px, calc(100dvh - 185px), 980px)"
-                          banks={mapDevices.map((device) => ({
-                            id: device.id,
-                            name: device.bank?.name || 'Bank Tidak Diketahui',
-                            code: device.bank?.code || '-',
-                            branch: device.bank?.branchName || '-',
-                            address: device.bank?.address || '-',
-                            phone: device.bank?.emergencyContact || '-',
-                            status: device.status === 'TRIGGERED' ? 'Bahaya' : 'Aman',
-                            position: [
-                              device.bank?.latitude ?? -5.418,
-                              device.bank?.longitude ?? 105.258,
-                            ] as [number, number],
-                            deviceUid: device.deviceUid,
-                            policeSector: device.bank?.policeSector || 'Polresta Bandar Lampung',
-                            lastUpdate: device.lastHeartbeatAt
-                              ? new Date(device.lastHeartbeatAt).toLocaleTimeString('id-ID') + ' WIB'
-                              : 'Belum ada data',
-                          }))}
+                          banks={mapDevices.map((device) => {
+                            const rawLat = Number(device.bank?.latitude);
+                            const rawLng = Number(device.bank?.longitude);
+                            return {
+                              id: device.id,
+                              name: device.bank?.name || 'Bank Tidak Diketahui',
+                              code: device.bank?.code || '-',
+                              branch: device.bank?.branchName || '-',
+                              address: device.bank?.address || '-',
+                              phone: device.bank?.emergencyContact || '-',
+                              status: device.status === 'TRIGGERED' ? 'Bahaya' : 'Aman',
+                              position: [
+                                Number.isFinite(rawLat) ? rawLat : -5.418,
+                                Number.isFinite(rawLng) ? rawLng : 105.258,
+                              ] as [number, number],
+                              deviceUid: device.deviceUid,
+                              policeSector: device.bank?.policeSector || 'Polresta Bandar Lampung',
+                              lastUpdate: device.lastHeartbeatAt
+                                ? new Date(device.lastHeartbeatAt).toLocaleTimeString('id-ID') + ' WIB'
+                                : 'Belum ada data',
+                            };
+                          })}
                           policeStations={policeStations}
                         />
                       </div>

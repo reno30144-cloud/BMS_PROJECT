@@ -356,15 +356,40 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
   } | null>(null);
   const [dismissedDangerUid, setDismissedDangerUid] = useState<string | null>(null);
 
+  // Sanitasi koordinat agar nilai non-angka/NaN tidak memicu crash Leaflet
+  const safeBanks = useMemo(
+    () =>
+      banks.map((b) => {
+        const lat = Number(b.position?.[0]);
+        const lng = Number(b.position?.[1]);
+        return {
+          ...b,
+          position: [
+            Number.isFinite(lat) ? lat : POLRESTA_HQ_POSITION[0],
+            Number.isFinite(lng) ? lng : POLRESTA_HQ_POSITION[1],
+          ] as [number, number],
+        };
+      }),
+    [banks]
+  );
+
+  const safePoliceStations = useMemo(
+    () =>
+      policeStations.filter(
+        (p) => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude))
+      ),
+    [policeStations]
+  );
+
   // Otomatis deteksi bank dalam kondisi 'Bahaya'
   const dangerBank = useMemo(() => {
-    return banks.find((b) => b.status === 'Bahaya') || null;
-  }, [banks]);
+    return safeBanks.find((b) => b.status === 'Bahaya') || null;
+  }, [safeBanks]);
 
   // Bank aktif untuk rute (prioritaskan kondisi Bahaya yang belum ditutup, atau pilihan manual operator)
   const activeRouteTarget = useMemo(() => {
     if (routeSelection) {
-      const matched = banks.find(
+      const matched = safeBanks.find(
         (b) => b.deviceUid === routeSelection.uid || b.id === routeSelection.uid
       );
       if (matched && !(routeSelection.wasDanger && matched.status !== 'Bahaya')) {
@@ -375,7 +400,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
       return dangerBank;
     }
     return null;
-  }, [banks, dangerBank, routeSelection, dismissedDangerUid]);
+  }, [safeBanks, dangerBank, routeSelection, dismissedDangerUid]);
 
   // Hitung jarak dan estimasi waktu tanggap darurat
   const routeStats = useMemo(() => {
@@ -1050,10 +1075,10 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
         )}
 
         {/* Layer Batas Wilayah GeoJSON Bandar Lampung */}
-        {showKecamatan && geoData && (
+        {showKecamatan && geoData && geoData.type === 'FeatureCollection' && Array.isArray(geoData.features) && (
           <GeoJSON
             ref={geoJsonLayerRef}
-            key={geoData.features ? `${geoData.features.length}-${mapType}` : 'geojson-bdl'}
+            key={`${geoData.features.length}-${mapType}`}
             data={geoData}
             style={getKecamatanStyle}
             onEachFeature={onEachKecamatan}
@@ -1108,12 +1133,15 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
         {/* MARKER KANTOR POLSEK (SIMPUL SERVER WILAYAH) */}
         {showPolsek &&
-          policeStations.map((polsek) => (
-            <Marker
-              key={polsek.id}
-              position={[polsek.latitude, polsek.longitude]}
-              icon={createPolsekIcon()}
-            >
+          safePoliceStations.map((polsek) => {
+            const pLat = Number(polsek.latitude);
+            const pLng = Number(polsek.longitude);
+            return (
+              <Marker
+                key={polsek.id}
+                position={[pLat, pLng]}
+                icon={createPolsekIcon()}
+              >
               <Popup className="bems-popup" minWidth={250}>
                 <div className="p-1 font-sans text-slate-800">
                   <div className="flex items-center justify-between gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold mb-2 bg-[#102A43] text-emerald-400 border border-emerald-500/30">
@@ -1133,7 +1161,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                   </p>
                   <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                     <span className="font-mono text-slate-400 text-[10px]">
-                      {polsek.latitude.toFixed(4)}, {polsek.longitude.toFixed(4)}
+                      {pLat.toFixed(4)}, {pLng.toFixed(4)}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1156,10 +1184,11 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
                 </div>
               </Popup>
             </Marker>
-          ))}
+            );
+          })}
 
         {/* Marker Bank dengan Status Aman & Bahaya */}
-        {banks.map((bank) => {
+        {safeBanks.map((bank) => {
           const isDanger = bank.status === 'Bahaya';
           const isSelected = activeRouteTarget?.id === bank.id;
 

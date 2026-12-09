@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { Component, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Radio } from 'lucide-react';
+import { Radio, AlertTriangle, RotateCcw } from 'lucide-react';
 import type { BankMarkerData } from './MapDashboard';
 import { PoliceStation } from '@/types/bems';
 
@@ -11,6 +11,52 @@ interface MapWrapperProps {
   policeStations?: PoliceStation[];
   height?: string;
   className?: string;
+}
+
+class MapErrorBoundary extends Component<
+  { children: React.ReactNode; onRetry: () => void },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode; onRetry: () => void }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.error('Map rendering error:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="relative w-full h-[78vh] min-h-[640px] rounded-2xl overflow-hidden border border-rose-500/40 bg-[#071320] flex flex-col items-center justify-center p-6 text-center select-none shadow-2xl">
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center mb-4">
+            <AlertTriangle className="w-6 h-6 text-rose-400" />
+          </div>
+          <h3 className="text-lg font-bold text-white">Gagal Memuat Peta GIS Radar</h3>
+          <p className="text-xs sm:text-sm text-slate-200 max-w-md mt-1.5 mb-5">
+            Terjadi gangguan saat memuat modul peta. Klik tombol di bawah untuk memuat ulang peta secara langsung.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              this.setState({ hasError: false });
+              this.props.onRetry();
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm border border-amber-300 transition-all cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Muat Ulang Peta</span>
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
 }
 
 // ============================================================================
@@ -57,13 +103,18 @@ export const MapWrapper: React.FC<MapWrapperProps> = ({
   height,
   className,
 }) => {
+  const [retryKey, setRetryKey] = useState(0);
+
   return (
-    <DynamicMapDashboard
-      banks={banks}
-      policeStations={policeStations}
-      height={height}
-      className={className}
-    />
+    <MapErrorBoundary onRetry={() => setRetryKey((k) => k + 1)}>
+      <DynamicMapDashboard
+        key={retryKey}
+        banks={banks}
+        policeStations={policeStations}
+        height={height}
+        className={className}
+      />
+    </MapErrorBoundary>
   );
 };
 

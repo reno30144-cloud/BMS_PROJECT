@@ -42,7 +42,7 @@ if (typeof window !== 'undefined' && supabase) {
     if (session?.access_token) {
       const remember = localStorage.getItem('bems_remember_me') !== 'false';
       setAuthCookie(session.access_token, remember ? (session.expires_in ?? 60 * 60 * 24 * 7) : null);
-    } else if (event === 'SIGNED_OUT' || !session) {
+    } else if (event === 'SIGNED_OUT') {
       clearAuthCookie();
     }
   });
