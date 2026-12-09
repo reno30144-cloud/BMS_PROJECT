@@ -99,10 +99,17 @@ export const DUMMY_BANKS: BankMarkerData[] = [
 // ============================================================================
 // Generator Custom Icon (Aman = Pin 3D Bank Biru, Bahaya = Merah Berdenyut / Pulsing)
 // ============================================================================
+let cachedSafeBankIcon: L.DivIcon | null = null;
+let cachedDangerBankIcon: L.DivIcon | null = null;
+let cachedPoliceHqIcon: L.DivIcon | null = null;
+let cachedPolsekIcon: L.DivIcon | null = null;
+
 const createBankIcon = (status: BankStatus) => {
   const isDanger = status === 'Bahaya';
+  if (isDanger && cachedDangerBankIcon) return cachedDangerBankIcon;
+  if (!isDanger && cachedSafeBankIcon) return cachedSafeBankIcon;
 
-  return L.divIcon({
+  const icon = L.divIcon({
     className: 'custom-bank-marker',
     html: `
       <div style="position: relative; display: flex; align-items: flex-end; justify-content: center; width: 44px; height: 48px;">
@@ -135,11 +142,19 @@ const createBankIcon = (status: BankStatus) => {
     iconAnchor: [22, 48],
     popupAnchor: [0, -48],
   });
+
+  if (isDanger) {
+    cachedDangerBankIcon = icon;
+  } else {
+    cachedSafeBankIcon = icon;
+  }
+  return icon;
 };
 
 // Marker Khusus: Markas Komando Polresta Bandar Lampung (Bebas kotak hitam / frameless)
 const createPoliceHqIcon = () => {
-  return L.divIcon({
+  if (cachedPoliceHqIcon) return cachedPoliceHqIcon;
+  cachedPoliceHqIcon = L.divIcon({
     className: 'custom-bank-marker',
     html: `
       <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px;">
@@ -159,7 +174,8 @@ const createPoliceHqIcon = () => {
 
 // Marker Khusus: Kantor Polsek (Simpul Server Wilayah)
 const createPolsekIcon = () => {
-  return L.divIcon({
+  if (cachedPolsekIcon) return cachedPolsekIcon;
+  cachedPolsekIcon = L.divIcon({
     className: 'custom-bank-marker',
     html: `
       <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;">
@@ -276,9 +292,8 @@ const AutoRouteController: React.FC<{
       } catch {}
     };
 
-    focusMap();
-    const retryTimer = setTimeout(focusMap, 220);
-    return () => clearTimeout(retryTimer);
+    const focusTimer = setTimeout(focusMap, 120);
+    return () => clearTimeout(focusTimer);
   }, [map, targetUid, targetStatus, targetLat, targetLng, hqPosition, focusSeq]);
 
   return null;

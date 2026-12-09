@@ -114,30 +114,34 @@ export async function triggerEmergencyWithFallback(deviceUid: string) {
       .limit(1)
       .maybeSingle();
 
-    // Jika perangkat SUDAH dalam status TRIGGERED atau memiliki insiden aktif yang belum selesai:
+    // Jika perangkat SUDAH dalam status TRIGGERED dan sudah ada log aktif:
     // JANGAN timpa timestamp last_triggered_at dan JANGAN insert log duplikat!
     // Ini menghentikan duplikasi sinyal ganda dari Web Serial & HTTPS Wi-Fi secara tuntas.
-    if (existingUnresolved || device.status === 'TRIGGERED') {
+    if (existingUnresolved && device.status === 'TRIGGERED') {
       return { success: true, message: 'Status darurat sudah aktif.' };
     }
 
-    // 3. Update status device ke TRIGGERED hanya saat transisi pertama
-    await supabaseAdmin
-      .from('devices')
-      .update({
-        status: 'TRIGGERED',
-        last_triggered_at: nowIso,
-        updated_at: nowIso,
-      })
-      .eq('id', device.id);
+    // 3. Pastikan status device menjadi TRIGGERED bila belum aktif
+    if (device.status !== 'TRIGGERED') {
+      await supabaseAdmin
+        .from('devices')
+        .update({
+          status: 'TRIGGERED',
+          last_triggered_at: nowIso,
+          updated_at: nowIso,
+        })
+        .eq('id', device.id);
+    }
 
-    // 4. Masukkan ke log insiden (tepat 1 catatan per kejadian)
-    await supabaseAdmin
-      .from('emergency_logs')
-      .insert({
-        device_id: device.id,
-        triggered_at: nowIso,
-      });
+    // 4. Masukkan ke log insiden hanya jika belum ada insiden aktif (tepat 1 catatan per kejadian)
+    if (!existingUnresolved) {
+      await supabaseAdmin
+        .from('emergency_logs')
+        .insert({
+          device_id: device.id,
+          triggered_at: nowIso,
+        });
+    }
 
     return { success: true };
   } catch (err: unknown) {

@@ -433,10 +433,17 @@ export default function DashboardPage() {
       }
     } else {
       // Jika TIDAK ADA perangkat yang berstatus TRIGGERED (karena sudah diselesaikan oleh admin/polsek manapun)
-      // Otomatis tutup popup darurat di semua layar client
-      lastAlertedUidRef.current = null;
-      dismissedAlertUidRef.current = null;
+      // Otomatis tutup popup darurat di semua layar client (dengan penjagaan state terbaru agar tidak balapan dengan trigger baru)
       queueMicrotask(() => {
+        const checkNow = Date.now();
+        const stillHasTriggered = devicesRef.current.some((d) => {
+          const until = recentlyResetUidsRef.current[d.deviceUid.toLowerCase()] || 0;
+          return d.status === 'TRIGGERED' && until <= checkNow;
+        });
+        if (stillHasTriggered) return;
+
+        lastAlertedUidRef.current = null;
+        dismissedAlertUidRef.current = null;
         setIsEmergencyAlertOpen(false);
         setEmergencyAlertTargetDevice(null);
         setResetTargetDevice(null);
@@ -555,38 +562,32 @@ export default function DashboardPage() {
         if (done) break;
         if (value) {
           streamBuffer += value;
-          const cleanVal = value.trim();
-          if (cleanVal.length > 0) {
-            setLastRawUsbData(cleanVal);
-          }
-          if (streamBuffer.length > 500) streamBuffer = streamBuffer.slice(-200);
+          if (streamBuffer.length > 1000) streamBuffer = streamBuffer.slice(-400);
 
-          const upper = streamBuffer.toUpperCase();
-          // Filter ketat pemicu tombol darurat: HANYA pemicu protokol resmi (cegah false trigger ganda)
-          const isTrigger =
-            upper.includes('PANIC:') ||
-            upper.includes('TRIGGER:');
+          const lines = streamBuffer.split(/\r?\n/);
+          streamBuffer = lines.pop() || '';
 
-          if (isTrigger) {
-            const match = streamBuffer.match(/PANIC:([A-Za-z0-9_-]+)/i) || streamBuffer.match(/TRIGGER:([A-Za-z0-9_-]+)/i);
-            if (match) {
-              const targetUid = match[1].trim();
-              streamBuffer = '';
+          for (const rawLine of lines) {
+            const cleanLine = rawLine.trim();
+            if (!cleanLine) continue;
+            setLastRawUsbData(cleanLine);
 
-              setUsbButtonCount((prev) => prev + 1);
-              setUsbFeedbackStatus('SUCCESS');
-
-              // LANGSUNG PICU POPUP MERAH KE LAYAR SEKETIKA (0 MILIDETIK)
-              void triggerHandlerRef.current(targetUid);
+            const upperLine = cleanLine.toUpperCase();
+            if (upperLine.includes('PANIC:') || upperLine.includes('TRIGGER:')) {
+              const match = cleanLine.match(/PANIC:([A-Za-z0-9_-]+)/i) || cleanLine.match(/TRIGGER:([A-Za-z0-9_-]+)/i);
+              if (match) {
+                const targetUid = match[1].trim();
+                setUsbButtonCount((prev) => prev + 1);
+                setUsbFeedbackStatus('SUCCESS');
+                // LANGSUNG PICU POPUP MERAH KE LAYAR SEKETIKA (0 MILIDETIK)
+                void triggerHandlerRef.current(targetUid);
+              }
+            } else if (upperLine.includes('HEARTBEAT:')) {
+              const match = cleanLine.match(/HEARTBEAT:([A-Za-z0-9_-]+)/i);
+              if (match) {
+                heartbeatHandlerRef.current(match[1].trim()).catch(() => {});
+              }
             }
-          } else if (upper.includes('RESET:')) {
-            streamBuffer = '';
-          } else if (upper.includes('HEARTBEAT:')) {
-            const match = streamBuffer.match(/HEARTBEAT:([A-Za-z0-9_-]+)/i);
-            if (match) {
-              heartbeatHandlerRef.current(match[1].trim()).catch(() => {});
-            }
-            streamBuffer = '';
           }
         }
       }
@@ -680,7 +681,7 @@ export default function DashboardPage() {
     const now = Date.now();
 
     // 1. Batalkan proteksi trigger & polling basi sebelum reset, lalu pasang kunci reset 8 detik
-    mutationEpochRef.current += 1;
+    const resetEpoch = ++mutationEpochRef.current;
     delete recentlyTriggeredUidsRef.current[cleanUid];
     lastAlertedUidRef.current = null;
     dismissedAlertUidRef.current = null;
@@ -746,7 +747,11 @@ export default function DashboardPage() {
         resolution_notes: notes,
       }),
     })
-      .then(() => fetchStatus(true))
+      .then(() => {
+        if (resetEpoch === mutationEpochRef.current) {
+          void fetchStatus(true);
+        }
+      })
       .catch(() => {});
   };
 
