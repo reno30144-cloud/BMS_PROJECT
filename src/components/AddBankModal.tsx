@@ -285,7 +285,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   ? 'Tambah Bank Mitra & Perangkat IoT'
                   : 'Tambah Kantor Polsek (Server Wilayah)'}
               </h3>
-              <p className="text-xs text-blue-200/80">
+              <p className="text-xs text-slate-200">
                 {entityType === 'BANK'
                   ? 'Hubungkan unit cabang perbankan dengan modul alarm teller ESP32-C3'
                   : 'Daftarkan simpul server pengendali Polsek untuk pengawasan wilayah'}
@@ -303,10 +303,10 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
 
         {/* Pemilih Kategori: Bank atau Polsek */}
         <div className="px-6 pt-5 pb-3 bg-[#061322]/75 border-b border-white/10">
-          <p className="text-[11px] font-bold text-blue-200/80 uppercase tracking-wider mb-2">
+          <p className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-2">
             Pilih Entitas yang Ingin Ditambahkan:
           </p>
-          <div className="p-1 bg-[#061322] rounded-full flex gap-1 border border-white/15">
+          <div className="p-1 bg-[#061322] rounded-full flex gap-1 border border-white/20">
             <button
               type="button"
               onClick={() => {
@@ -317,10 +317,10 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-full font-bold text-xs transition-all cursor-pointer ${
                 entityType === 'BANK'
                   ? 'bg-amber-500 text-slate-950 font-black shadow-sm'
-                  : 'text-blue-200/80 hover:text-white hover:bg-white/5'
+                  : 'text-slate-200 hover:text-white hover:bg-white/5'
               }`}
             >
-              <Building2 className={`w-4 h-4 ${entityType === 'BANK' ? 'text-slate-950' : 'text-slate-400'}`} />
+              <Building2 className={`w-4 h-4 ${entityType === 'BANK' ? 'text-slate-950' : 'text-slate-300'}`} />
               <span>1. Bank Mitra &amp; IoT</span>
             </button>
             <button
@@ -333,10 +333,10 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-full font-bold text-xs transition-all cursor-pointer ${
                 entityType === 'POLSEK'
                   ? 'bg-amber-500 text-slate-950 font-black shadow-sm'
-                  : 'text-blue-200/80 hover:text-white hover:bg-white/5'
+                  : 'text-slate-200 hover:text-white hover:bg-white/5'
               }`}
             >
-              <ShieldCheck className={`w-4 h-4 ${entityType === 'POLSEK' ? 'text-slate-950' : 'text-slate-400'}`} />
+              <ShieldCheck className={`w-4 h-4 ${entityType === 'POLSEK' ? 'text-slate-950' : 'text-slate-300'}`} />
               <span>2. Kantor Polsek (Server)</span>
             </button>
           </div>
@@ -386,7 +386,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.name}
                     onChange={handleBankChange}
                     placeholder="Contoh: Bank Mandiri / BRI / BCA"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -401,7 +401,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.branch}
                     onChange={handleBankChange}
                     placeholder="Contoh: KC Kedaton / KCP Antasari"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -419,7 +419,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     value={bankForm.phone}
                     onChange={handleBankChange}
                     placeholder="Contoh: 0721-701234 / 0812-7890-1234"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -435,7 +435,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   onChange={handleBankChange}
                   rows={2}
                   placeholder="Contoh: Jl. Teuku Umar No. 88, Kedaton, Kota Bandar Lampung"
-                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
               </div>
@@ -468,7 +468,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={bankForm.latitude}
                       onChange={handleBankCoordinateChange}
                       placeholder="-5.421690"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -486,7 +486,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={bankForm.longitude}
                       onChange={handleBankCoordinateChange}
                       placeholder="105.253298"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -511,8 +511,8 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     Buka Google Maps
                   </a>
                 </div>
-                <p className="text-[11px] text-blue-200/80 leading-relaxed">
-                  Di Google Maps, <strong className="text-white">klik kanan</strong> tepat di gedung bank &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-300 px-1.5 py-0.5 rounded border border-white/15 font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
+                <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+                  Di Google Maps, <strong className="text-white">klik kanan</strong> tepat di gedung bank &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-200 px-1.5 py-0.5 rounded border border-white/20 font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
                 </p>
               </div>
 
@@ -569,7 +569,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       required
                     />
                   </div>
-                  <p className="text-[10px] text-blue-200/70 mt-1">
+                  <p className="text-[11px] text-slate-300 mt-1">
                     ID unik yang ditanam pada firmware ESP32-C3 di meja teller.
                   </p>
                 </div>
@@ -578,14 +578,14 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   <label className="block text-xs font-semibold text-slate-200 mb-1.5">
                     Status Default Perangkat
                   </label>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#061322] border border-white/15 text-xs text-blue-200/80">
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#061322] border border-white/20 text-xs text-slate-200">
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
                     <span className="font-semibold text-white">OFFLINE</span>
-                    <span className="text-[10px] text-blue-200/70 ml-auto">
+                    <span className="text-[11px] text-slate-300 ml-auto">
                       Siap Menerima Ping
                     </span>
                   </div>
-                  <p className="text-[10px] text-blue-200/70 mt-1">
+                  <p className="text-[11px] text-slate-300 mt-1">
                     Status otomatis berganti STANDBY saat menerima heartbeat pertama.
                   </p>
                 </div>
@@ -661,7 +661,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   value={polsekForm.name}
                   onChange={handlePolsekChange}
                   placeholder="Contoh: Polsek Tanjung Karang Barat"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
                 <p className="text-[10px] text-blue-200/70 mt-1">
@@ -679,7 +679,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                   onChange={handlePolsekChange}
                   rows={2}
                   placeholder="Contoh: Jl. Imam Bonjol No. 12, Kel. Gedong Air, Kec. Tanjung Karang Barat, Kota Bandar Lampung"
-                  className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                  className="w-full px-3.5 py-2 rounded-xl border border-white/20 text-xs sm:text-[13px] text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                   required
                 />
               </div>
@@ -712,7 +712,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={polsekForm.latitude}
                       onChange={handlePolsekCoordinateChange}
                       placeholder="-5.401200"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -730,7 +730,7 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                       value={polsekForm.longitude}
                       onChange={handlePolsekCoordinateChange}
                       placeholder="105.242500"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/20 text-xs sm:text-[13px] font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                       required
                     />
                   </div>
@@ -755,8 +755,8 @@ export const AddBankModal: React.FC<AddBankModalProps> = ({
                     Buka Google Maps
                   </a>
                 </div>
-                <p className="text-[11px] text-blue-200/80 leading-relaxed">
-                  Di Google Maps, <strong className="text-white">klik kanan</strong> tepat di gedung kantor &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-300 px-1.5 py-0.5 rounded border border-white/15 font-mono font-bold">-5.4012, 105.2425</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
+                <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+                  Di Google Maps, <strong className="text-white">klik kanan</strong> tepat di gedung kantor &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-200 px-1.5 py-0.5 rounded border border-white/20 font-mono font-bold">-5.4012, 105.2425</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
                 </p>
               </div>
 

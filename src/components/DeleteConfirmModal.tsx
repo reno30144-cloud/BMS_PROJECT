@@ -134,29 +134,29 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
             </div>
             <p className="text-sm font-semibold text-white leading-relaxed">
               Apakah Anda yakin ingin menghapus data{' '}
-              <span className="font-bold text-amber-400">{bankName}</span> cabang{' '}
-              <span className="font-bold text-amber-400">{branchName}</span>?
+              <span className="font-bold text-amber-300">{bankName}</span> cabang{' '}
+              <span className="font-bold text-amber-300">{branchName}</span>?
             </p>
-            <p className="text-xs text-blue-200/80 mt-2 leading-relaxed">
+            <p className="text-xs sm:text-[13px] text-slate-200 mt-2 leading-relaxed">
               Tindakan ini juga akan menghapus koneksi perangkat IoT secara permanen dari sistem BEMS Polresta Bandar Lampung.
             </p>
           </div>
 
           {/* Rincian Ringkas Data yang Akan Dihapus */}
-          <div className="bg-[#061322] rounded-2xl p-3 border border-white/15 space-y-2 text-xs">
-            <div className="flex items-center justify-between text-blue-100/85">
-              <span className="flex items-center gap-1.5 text-blue-200/75">
-                <Building2 className="w-3.5 h-3.5 text-amber-400" />
+          <div className="bg-[#061322] rounded-2xl p-3 border border-white/20 space-y-2 text-xs">
+            <div className="flex items-center justify-between text-slate-100">
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Building2 className="w-3.5 h-3.5 text-amber-300" />
                 Kantor Cabang:
               </span>
               <span className="font-semibold text-white">{branchName}</span>
             </div>
-            <div className="flex items-center justify-between text-blue-100/85 border-t border-white/10 pt-1.5">
-              <span className="flex items-center gap-1.5 text-blue-200/75">
-                <Cpu className="w-3.5 h-3.5 text-amber-400" />
+            <div className="flex items-center justify-between text-slate-100 border-t border-white/15 pt-1.5">
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <Cpu className="w-3.5 h-3.5 text-amber-300" />
                 Device UID IoT:
               </span>
-              <span className="font-mono font-bold text-amber-300">{device.deviceUid}</span>
+              <span className="font-mono font-bold text-amber-200">{device.deviceUid}</span>
             </div>
           </div>
 
@@ -166,7 +166,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              className="flex-1 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl border border-white/20 text-xs font-semibold text-slate-100 hover:text-white bg-[#061322] hover:bg-[#102A45] transition-colors disabled:opacity-50 cursor-pointer"
             >
               Batal
             </button>

@@ -42,30 +42,30 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
               {devices.length} BANK MITRA
             </span>
           </div>
-          <p className="text-xs text-blue-200/80">
+          <p className="text-xs sm:text-[13px] text-slate-200">
             Daftar kantor cabang perbankan mitra yang telah terpasang tombol darurat BEMS terintegrasi SPKT Polresta Bandar Lampung
           </p>
         </div>
 
         {/* Kolom Pencarian */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari bank, cabang, alamat, UID..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 text-xs sm:text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
           />
         </div>
       </div>
 
       {/* Grid Kartu Bank Mitra */}
       {filteredBanks.length === 0 ? (
-        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-          <Building2 className="w-10 h-10 text-amber-400/40 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-white">Tidak ada bank mitra yang cocok</p>
-          <p className="text-xs text-blue-200/75 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+          <Building2 className="w-10 h-10 text-amber-300/60 mx-auto mb-2" />
+          <p className="text-base font-bold text-white">Tidak ada bank mitra yang cocok</p>
+          <p className="text-xs sm:text-sm text-slate-200 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
         </div>
       ) : (
         <div
@@ -76,31 +76,31 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
           {filteredBanks.map((d) => (
             <div
               key={d.id}
-              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50 transition-all flex flex-col justify-between"
+              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs font-bold text-amber-300 bg-[#061322] px-2.5 py-1 rounded-lg border border-amber-400/35">
+                  <span className="font-mono text-xs font-bold text-amber-200 bg-[#061322] px-2.5 py-1 rounded-lg border border-amber-400/45">
                     {d.deviceUid}
                   </span>
                   <span
                     className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                       d.status === 'STANDBY'
-                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
+                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/45'
                         : d.status === 'TRIGGERED'
                         ? 'bg-red-600 text-white border border-red-400 animate-pulse'
-                        : 'bg-[#061322] text-slate-300 border border-white/15'
+                        : 'bg-[#061322] text-slate-100 border border-white/25'
                     }`}
                   >
                     {d.status === 'STANDBY' ? 'AMAN (STANDBY)' : d.status === 'TRIGGERED' ? '🚨 BAHAYA' : 'OFFLINE'}
                   </span>
                 </div>
-                <h4 className="text-base font-bold text-white">{d.bank.name}</h4>
-                <p className="text-xs font-semibold text-amber-400 mb-3">{d.bank.branchName}</p>
+                <h4 className="text-base sm:text-lg font-extrabold text-white">{d.bank.name}</h4>
+                <p className="text-xs sm:text-sm font-semibold text-amber-300 mb-3">{d.bank.branchName}</p>
 
-                <div className="space-y-2 text-xs text-blue-100/85">
+                <div className="space-y-2 text-xs sm:text-[13px] text-slate-100">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{d.bank.address}</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -114,15 +114,15 @@ export const DirectoryView: React.FC<DirectoryViewProps> = ({
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <UserCheck className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    <span>Pimpinan: <strong className="text-white">{d.bank.branchManager}</strong></span>
+                    <UserCheck className="w-4 h-4 text-amber-300 shrink-0" />
+                    <span className="text-slate-200">Pimpinan: <strong className="text-white">{d.bank.branchManager}</strong></span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] text-blue-200/75">
-                <span className="flex items-center gap-1.5 text-amber-300/90 font-medium">
-                  <Shield className="w-3.5 h-3.5 text-amber-400" />
+              <div className="mt-5 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
+                <span className="flex items-center gap-1.5 text-amber-200 font-semibold">
+                  <Shield className="w-3.5 h-3.5 text-amber-300" />
                   {d.bank.policeSector}
                 </span>
                 <button

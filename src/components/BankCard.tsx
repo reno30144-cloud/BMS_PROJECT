@@ -134,12 +134,12 @@ export const BankCard: React.FC<BankCardProps> = ({
       <div className="p-4 sm:p-5 lg:p-6 flex-1 flex flex-col justify-between">
         <div>
           {/* Baris Meta Atas: UID & Status & Aksi */}
-          <div className="flex items-center justify-between gap-1.5 mb-3 pb-2.5 border-b border-white/10">
-            <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold text-amber-300 bg-[#061322] px-2 sm:px-2.5 py-0.5 rounded-lg border border-amber-400/35 shrink-0">
+          <div className="flex items-center justify-between gap-1.5 mb-3.5 pb-2.5 border-b border-white/15">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[11px] sm:text-xs font-mono font-bold text-amber-200 bg-[#061322] px-2.5 py-0.5 rounded-lg border border-amber-400/45 shrink-0">
                 {deviceUid}
               </span>
-              <span className="text-[11px] sm:text-xs font-semibold text-blue-200/75 truncate" title={bank.code}>
+              <span className="text-xs font-semibold text-slate-200 truncate" title={bank.code}>
                 • {bank.code}
               </span>
             </div>
@@ -147,25 +147,25 @@ export const BankCard: React.FC<BankCardProps> = ({
             {/* Status Indicator Pill & Action Buttons */}
             <div className="flex items-center gap-1 shrink-0">
               {isStandby && (
-                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shadow-2xs whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 shadow-2xs whitespace-nowrap">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-ping-slow"></span>
                   STANDBY
                 </span>
               )}
               {isTriggered && (
-                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-black bg-red-600 text-white shadow-md shadow-red-600/30 animate-bounce whitespace-nowrap">
-                  <AlertOctagon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] font-black bg-red-600 text-white shadow-md shadow-red-600/30 animate-bounce whitespace-nowrap">
+                  <AlertOctagon className="w-3.5 h-3.5" />
                   BAHAYA
                 </span>
               )}
               {isOffline && (
-                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#061322] text-slate-300 border border-white/15 whitespace-nowrap">
-                  <WifiOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400" />
+                <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#061322] text-slate-100 border border-white/25 whitespace-nowrap">
+                  <WifiOff className="w-3.5 h-3.5 text-slate-300" />
                   OFFLINE
                 </span>
               )}
 
-              <div className="flex items-center gap-0.5 pl-1 sm:pl-1.5 border-l border-white/15 ml-0.5">
+              <div className="flex items-center gap-0.5 pl-1 sm:pl-1.5 border-l border-white/20 ml-0.5">
                 {/* Tombol Edit Bank */}
                 <button
                   type="button"
@@ -173,7 +173,7 @@ export const BankCard: React.FC<BankCardProps> = ({
                     e.stopPropagation();
                     setIsEditModalOpen(true);
                   }}
-                  className="p-1 sm:p-1.5 rounded-lg text-blue-200/70 hover:text-amber-400 hover:bg-amber-500/15 transition-colors cursor-pointer min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] flex items-center justify-center active:scale-95"
+                  className="p-1 sm:p-1.5 rounded-lg text-slate-200 hover:text-amber-300 hover:bg-amber-500/15 transition-colors cursor-pointer min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] flex items-center justify-center active:scale-95"
                   title={`Edit data ${bank.name} ${bank.branchName}`}
                 >
                   <Edit3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -188,7 +188,7 @@ export const BankCard: React.FC<BankCardProps> = ({
                       setIsDeleteModalOpen(true);
                       if (onDelete) onDelete(device);
                     }}
-                    className="p-1 sm:p-1.5 rounded-lg text-blue-200/70 hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] flex items-center justify-center active:scale-95"
+                    className="p-1 sm:p-1.5 rounded-lg text-slate-200 hover:text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer min-w-[28px] min-h-[28px] sm:min-w-[32px] sm:min-h-[32px] flex items-center justify-center active:scale-95"
                     title={`Hapus ${bank.name} ${bank.branchName}`}
                   >
                     <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -199,8 +199,8 @@ export const BankCard: React.FC<BankCardProps> = ({
           </div>
 
           {/* Baris Identitas Bank: Logo & Nama Bank */}
-          <div className="flex items-center gap-3 sm:gap-3.5 mb-3 sm:mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#061322] border border-white/15 p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+          <div className="flex items-center gap-3 sm:gap-3.5 mb-3.5 sm:mb-4">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#061322] border border-white/20 p-1.5 flex items-center justify-center shrink-0 shadow-xs">
               <img
                 src="/bank-marker.png"
                 alt="Logo Bank"
@@ -212,10 +212,10 @@ export const BankCard: React.FC<BankCardProps> = ({
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-sm sm:text-base font-bold text-white leading-snug line-clamp-1" title={bank.name}>
+              <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug line-clamp-1" title={bank.name}>
                 {bank.name}
               </h3>
-              <p className="text-xs sm:text-sm font-semibold text-amber-400 mt-0.5 truncate" title={bank.branchName}>
+              <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-0.5 truncate" title={bank.branchName}>
                 {bank.branchName}
               </p>
             </div>
@@ -241,10 +241,10 @@ export const BankCard: React.FC<BankCardProps> = ({
           )}
 
           {/* Detail Alamat & Kontak */}
-          <div className="space-y-2.5 text-xs text-blue-100/85 pt-1">
-            <div className="flex items-start gap-2.5 min-h-[2.5rem]">
-              <MapPin className="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" />
-              <span className="line-clamp-2 leading-relaxed">{bank.address}</span>
+          <div className="space-y-2.5 text-xs sm:text-[13px] text-slate-200 pt-1">
+            <div className="flex items-start gap-2.5 min-h-[2.75rem]">
+              <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+              <span className="line-clamp-2 leading-relaxed text-slate-100">{bank.address}</span>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -258,41 +258,41 @@ export const BankCard: React.FC<BankCardProps> = ({
                   {bank.emergencyContact}
                 </a>
               ) : (
-                <span className="font-mono text-slate-400 italic">Kontak belum diisi</span>
+                <span className="font-mono text-slate-300 italic">Kontak belum diisi</span>
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-blue-200/75">
-              <span className="flex items-center gap-1 min-w-0 truncate">
-                <UserCheck className="w-3.5 h-3.5 text-amber-400/80 shrink-0" />
+            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-white/15 text-xs text-slate-200">
+              <span className="flex items-center gap-1.5 min-w-0 truncate">
+                <UserCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span className="truncate">
                   Pimpinan: <strong className="text-white">{bank.branchManager}</strong>
                 </span>
               </span>
-              <span className="text-amber-300/90 font-semibold shrink-0">{bank.policeSector}</span>
+              <span className="text-amber-200 font-semibold shrink-0">{bank.policeSector}</span>
             </div>
           </div>
         </div>
 
         {/* Telemetry / Ping Bar */}
-        <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-blue-200/75">
+        <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
           <div className="flex items-center gap-1.5" title="Detak jantung terakhir diterima server">
-            <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <Clock className="w-3.5 h-3.5 text-slate-300" />
             <span>Ping: </span>
-            <strong className={`${isOffline ? 'text-rose-400 font-bold' : 'text-white'}`}>
+            <strong className={`${isOffline ? 'text-rose-300 font-bold' : 'text-white'}`}>
               {relativeTime}
             </strong>
           </div>
 
           <div className="flex items-center gap-3">
             {rssi && (
-              <span className="flex items-center gap-1 text-blue-100/85 font-mono" title={`Kekuatan Sinyal Wi-Fi: ${rssi} dBm`}>
-                <Wifi className="w-3.5 h-3.5 text-amber-400" />
+              <span className="flex items-center gap-1 text-slate-100 font-mono" title={`Kekuatan Sinyal Wi-Fi: ${rssi} dBm`}>
+                <Wifi className="w-3.5 h-3.5 text-amber-300" />
                 {rssi} dBm
               </span>
             )}
             {batteryLevel && (
-              <span className="flex items-center gap-1 text-blue-100/85 font-mono" title={`Kapasitas Daya Alat: ${batteryLevel}%`}>
+              <span className="flex items-center gap-1 text-slate-100 font-mono" title={`Kapasitas Daya Alat: ${batteryLevel}%`}>
                 <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
                 {batteryLevel}%
               </span>
@@ -342,7 +342,7 @@ export const BankCard: React.FC<BankCardProps> = ({
             >
               {isTriggering ? 'Memproses...' : 'Tes Tombol'}
             </button>
-            <span className={`text-[11px] sm:text-xs font-semibold truncate text-right ${isStandby ? 'text-emerald-400' : 'text-amber-300/90'}`}>
+            <span className={`text-xs font-semibold truncate text-right ${isStandby ? 'text-emerald-300' : 'text-amber-200'}`}>
               {isStandby ? '✓ Monitoring Aktif' : '⚠️ Perlu Pengecekan'}
             </span>
           </div>

@@ -107,7 +107,7 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-bold text-white">Simulator Modul Perangkat IoT ESP32-C3</h3>
-              <p className="text-xs text-blue-200/80">Uji fungsional transmisi sinyal dan latensi penerimaan</p>
+              <p className="text-xs text-slate-200">Uji fungsional transmisi sinyal dan latensi penerimaan</p>
             </div>
           </div>
           <button
@@ -159,7 +159,7 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
                     }`}
                   ></span>
                 </div>
-                <p className="text-[11px] text-blue-200/80 mt-0.5">
+                <p className="text-xs text-slate-200 mt-0.5">
                   {isUsbConnected
                     ? 'Tersambung di COM8! Tekan tombol fisik di board ESP32 Anda sekarang.'
                     : 'Sambungkan browser langsung ke kabel USB tanpa perlu Wi-Fi atau hotspot.'}
@@ -185,24 +185,24 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
           <div className="bg-[#061322] text-white p-4 rounded-2xl border border-white/15 space-y-3 shadow-md">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
-                <span className="text-[10px] font-bold text-blue-200/75 uppercase tracking-widest block">
+                <span className="text-[11px] font-bold text-slate-200 uppercase tracking-widest block">
                   Penghitung Klik Tombol Fisik:
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
                     className={`text-2xl font-black font-mono tracking-tight ${
-                      buttonCount > 0 ? 'text-amber-400' : 'text-slate-400'
+                      buttonCount > 0 ? 'text-amber-300' : 'text-slate-200'
                     }`}
                   >
                     {buttonCount}
                   </span>
-                  <span className="text-xs text-blue-200/75">kali ditekan</span>
+                  <span className="text-xs text-slate-200">kali ditekan</span>
                 </div>
               </div>
 
               {/* Status Feedback Badge (Benar / Belum Terdeteksi) */}
               <div className="text-right">
-                <span className="text-[10px] font-bold text-blue-200/75 uppercase tracking-widest block mb-1">
+                <span className="text-[11px] font-bold text-slate-200 uppercase tracking-widest block mb-1">
                   Status Feedback:
                 </span>
                 {feedbackStatus === 'SUCCESS' ? (
@@ -226,9 +226,9 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
 
             {/* Live Data Monitor dari Kabel USB */}
             <div className="flex items-center justify-between text-xs pt-1">
-              <div className="flex items-center gap-2 text-blue-200/80 font-mono text-[11px] truncate max-w-md">
-                <span className="text-blue-200/65">Data USB Masuk:</span>
-                <span className="text-amber-300 bg-[#040D18] px-2 py-0.5 rounded border border-white/15 truncate">
+              <div className="flex items-center gap-2 text-slate-200 font-mono text-xs truncate max-w-md">
+                <span className="text-slate-300">Data USB Masuk:</span>
+                <span className="text-amber-200 bg-[#040D18] px-2 py-0.5 rounded border border-white/20 truncate">
                   {lastRawData}
                 </span>
               </div>
@@ -278,18 +278,18 @@ export const IoTSimulatorModal: React.FC<IoTSimulatorModalProps> = ({
 
           {/* Latency & Log Monitor */}
           <div className="bg-[#061322] text-amber-300 p-4 rounded-2xl font-mono text-xs border border-white/15">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2 text-blue-200/80">
+            <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2 text-slate-200">
               <span className="flex items-center gap-1.5">
-                <Terminal className="w-4 h-4 text-amber-400" />
+                <Terminal className="w-4 h-4 text-amber-300" />
                 Telemetry Console
               </span>
               {lastLatency !== null && (
-                <span className="bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded text-[11px] border border-emerald-400/35">
+                <span className="bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded text-xs border border-emerald-400/45">
                   Latensi End-to-End: <strong className="text-white">{lastLatency} ms</strong>
                 </span>
               )}
             </div>
-            <p className="text-blue-100/90">&gt; {logMessage}</p>
+            <p className="text-slate-100">&gt; {logMessage}</p>
           </div>
 
           {/* cURL Command Preview */}

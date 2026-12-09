@@ -126,7 +126,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     {userRole === 'admin' ? 'SPKT POLRESTA' : 'NODE POLSEK'}
                   </span>
                 </h3>
-                <p className="text-xs text-blue-200/80">
+                <p className="text-xs text-slate-200">
                   Bank Emergency Monitoring System • Polresta Bandar Lampung
                 </p>
               </div>
@@ -262,39 +262,39 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     <Building className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>Polresta Bandar Lampung</span>
                   </div>
-                  <span className="text-[11px] text-blue-200/70 block mt-0.5 ml-6">
+                  <span className="text-[11px] text-slate-200 block mt-0.5 ml-6">
                     Polda Lampung
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-[10px] text-blue-200/80 font-bold uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-1">
                     Penempatan Tugas
                   </span>
                   <div className="flex items-center gap-2 text-xs font-semibold text-white">
                     <Radio className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{userRole === 'admin' ? 'Command Center SPKT' : 'Kantor Polsek Sektor'}</span>
                   </div>
-                  <span className="text-[11px] text-blue-200/70 block mt-0.5 ml-6">
+                  <span className="text-[11px] text-slate-200 block mt-0.5 ml-6">
                     {userRole === 'admin' ? 'Piket Ruang Pantau Utama 24/7' : 'Posko Monitoring Wilayah'}
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-[10px] text-blue-200/80 font-bold uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-1">
                     Hak Akses Sistem (RBAC)
                   </span>
                   <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
                     <Award className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>{userRole === 'admin' ? 'Level Super Admin SPKT' : 'Level Operator Polsek'}</span>
                   </div>
-                  <span className="text-[11px] text-blue-200/70 block mt-0.5 ml-6">
+                  <span className="text-[11px] text-slate-200 block mt-0.5 ml-6">
                     {userRole === 'admin' ? 'Akses Penuh: Tambah, Edit & Hapus' : 'Akses Pantau: Tidak Bisa Hapus Apapun'}
                   </span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-[10px] text-blue-200/80 font-bold uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-1">
                     Otoritas Hapus Data
                   </span>
                   <div className="flex items-center gap-2 text-xs font-semibold">
@@ -304,7 +304,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       {userRole === 'admin' ? '✓ DIIZINKAN (ADMIN)' : '✕ DITOLAK (POLSEK)'}
                     </span>
                   </div>
-                  <span className="text-[11px] text-blue-200/70 block mt-0.5">
+                  <span className="text-[11px] text-slate-200 block mt-0.5">
                     {userRole === 'admin' ? 'Dapat mengelola dan menghapus entitas' : 'Khusus polsek: tampilan proteksi tanpa tombol delete'}
                   </span>
                 </div>
@@ -404,9 +404,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               </div>
 
               {/* Hak Cipta & Info Polresta */}
-              <div className="p-3 text-center border-t border-police-900/60 text-[11px] text-slate-400">
+              <div className="p-3 text-center border-t border-white/10 text-[11px] text-slate-200">
                 <p>© 2026 Kepolisian Resor Kota Bandar Lampung • Polda Lampung</p>
-                <p className="text-[10px] text-slate-500 mt-0.5">
+                <p className="text-[10px] text-slate-300 mt-0.5">
                   Seluruh hak cipta dilindungi undang-undang • SPKT Command Center Siaga 24/7
                 </p>
               </div>

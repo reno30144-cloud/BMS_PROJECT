@@ -114,7 +114,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <h1 className="text-lg font-black text-white tracking-wider leading-none truncate">
                   POLRESTA
                 </h1>
-                <p className="text-xs font-semibold text-amber-400 tracking-wide truncate mt-1">
+                <p className="text-xs font-semibold text-amber-300 tracking-wide truncate mt-1">
                   Bandar Lampung
                 </p>
               </div>
@@ -125,7 +125,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="p-2 rounded-xl text-blue-200/80 hover:text-white hover:bg-[#0E2744] min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/15"
+                className="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-[#0E2744] min-w-[40px] min-h-[40px] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/20"
                 title="Tutup Menu Navigasi"
               >
                 <X className="w-5 h-5" />
@@ -134,17 +134,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Status Kesiagaan 24/7 & Posko */}
-          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-            <span className="flex items-center gap-2 text-blue-100/90">
+          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+            <span className="flex items-center gap-2 text-slate-100">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
               </span>
-              <span className="font-semibold text-blue-100/90 tracking-wide">
+              <span className="font-semibold text-slate-100 tracking-wide">
                 {userRole === 'admin' ? 'Command Center SPKT' : 'Node Polsek Wilayah'}
               </span>
             </span>
-            <span className="text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-full font-mono tracking-wider shadow-[0_0_10px_rgba(245,158,11,0.15)]">
+            <span className="text-[11px] font-bold text-amber-200 bg-amber-500/20 border border-amber-400/45 px-2.5 py-0.5 rounded-full font-mono tracking-wider shadow-[0_0_10px_rgba(245,158,11,0.15)]">
               24/7 SIAGA
             </span>
           </div>
@@ -166,17 +166,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm transition-all duration-200 cursor-pointer group active:scale-[0.98] ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#112B48] to-[#0B1F36] text-white font-bold border border-amber-400/55 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
-                    : 'text-blue-200/75 hover:text-white hover:bg-[#0D233B]/80 border border-transparent hover:border-white/15'
+                    ? 'bg-gradient-to-r from-[#112B48] to-[#0B1F36] text-white font-bold border border-amber-400/60 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
+                    : 'text-slate-200 hover:text-white hover:bg-[#0D233B]/90 border border-transparent hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <Icon
                     className={`w-5 h-5 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
-                      isActive ? 'text-amber-400 stroke-[2.4]' : 'text-blue-200/60 group-hover:text-amber-300 stroke-[2]'
+                      isActive ? 'text-amber-300 stroke-[2.4]' : 'text-slate-300 group-hover:text-amber-300 stroke-[2]'
                     }`}
                   />
-                  <span className={`truncate ${isActive ? 'font-bold text-white' : 'font-medium'}`}>
+                  <span className={`truncate ${isActive ? 'font-bold text-white' : 'font-semibold text-slate-200 group-hover:text-white'}`}>
                     {item.label}
                   </span>
                 </div>
@@ -191,17 +191,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   )}
                   {item.badge && !item.isEmergency && (
                     <span
-                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
                         isActive
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
-                          : 'bg-[#061322] text-blue-200/80 border border-white/15'
+                          ? 'bg-amber-500/20 text-amber-200 border border-amber-400/45'
+                          : 'bg-[#061322] text-slate-200 border border-white/20'
                       }`}
                     >
                       {item.badge}
                     </span>
                   )}
                   {isActive && !item.badge && (
-                    <ChevronRight className="w-4 h-4 text-amber-400 stroke-[2.5]" />
+                    <ChevronRight className="w-4 h-4 text-amber-300 stroke-[2.5]" />
                   )}
                 </div>
               </button>
@@ -211,12 +211,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bagian Bawah: Profil Operator & Status Konektivitas */}
-      <div className="shrink-0 p-4 border-t border-white/10 bg-[#061322]/95 backdrop-blur-xs">
+      <div className="shrink-0 p-4 border-t border-white/15 bg-[#061322]/95 backdrop-blur-xs">
         {/* Tombol Profil Operator */}
         <button
           onClick={() => setIsProfileOpen(true)}
           type="button"
-          className="w-full text-left p-2.5 bg-[#091B2E] hover:bg-[#0D253E] rounded-2xl border border-white/15 hover:border-amber-400/45 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between gap-2 shadow-md active:scale-[0.98]"
+          className="w-full text-left p-2.5 bg-[#091B2E] hover:bg-[#0D253E] rounded-2xl border border-white/20 hover:border-amber-400/50 mb-3 transition-all duration-200 cursor-pointer group flex items-center justify-between gap-2 shadow-md active:scale-[0.98]"
           title="Klik untuk melihat Profil & Tentang Sistem"
         >
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -232,32 +232,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
               </div>
               <div className="flex items-center gap-1.5 mt-1 min-w-0">
-                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
+                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
                   userRole === 'admin'
-                    ? 'text-amber-300 bg-amber-500/20 border border-amber-400/40'
-                    : 'text-blue-200 bg-blue-500/20 border border-blue-400/40'
+                    ? 'text-amber-200 bg-amber-500/20 border border-amber-400/45'
+                    : 'text-blue-100 bg-blue-500/20 border border-blue-400/45'
                 }`}>
                   {userRole === 'admin' ? 'SUPER ADMIN' : 'POLSEK'}
                 </span>
-                <p className="text-[10px] text-blue-200/75 truncate min-w-0" title={operatorRole}>
+                <p className="text-[11px] text-slate-200 truncate min-w-0" title={operatorRole}>
                   {operatorRole.replace('Piket SPKT • ', '')}
                 </p>
               </div>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+          <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all shrink-0" />
         </button>
 
         {/* Tombol Logout */}
         <LogoutButton variant="sidebar" className="mb-3 rounded-xl" />
 
         {/* Telemetry Status Bar */}
-        <div className="flex items-center justify-between text-[11px] text-blue-200/75 px-1 pt-0.5">
-          <span className="flex items-center gap-1.5 text-blue-100/90 font-medium">
+        <div className="flex items-center justify-between text-xs text-slate-200 px-1 pt-0.5">
+          <span className="flex items-center gap-1.5 text-slate-100 font-medium">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
             <span>Server Realtime</span>
           </span>
-          <span className="text-emerald-300 font-mono text-[10px] font-bold flex items-center gap-1.5 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-400/35 shadow-[0_0_10px_rgba(52,211,153,0.15)]">
+          <span className="text-emerald-200 font-mono text-[11px] font-bold flex items-center gap-1.5 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-400/45 shadow-[0_0_10px_rgba(52,211,153,0.15)]">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             TERKONEKSI
           </span>

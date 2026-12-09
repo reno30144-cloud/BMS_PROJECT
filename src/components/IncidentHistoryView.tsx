@@ -49,15 +49,15 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
       <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-lg font-bold text-white">
-            <span className="text-amber-400">Jejak Audit</span> &amp; Log Insiden Darurat
+            <span className="text-amber-300">Jejak Audit</span> &amp; Log Insiden Darurat
           </h3>
-          <p className="text-xs text-blue-200/80">
+          <p className="text-xs sm:text-[13px] text-slate-200">
             Rekam jejak setiap sinyal panic button yang masuk dan disposisi penanganan oleh petugas SPKT Polresta
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
-          <div className="bg-[#061322] text-amber-300 border border-amber-400/35 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold">
+          <div className="bg-[#061322] text-amber-200 border border-amber-400/45 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold">
             {logs.length} Total Catatan
           </div>
 
@@ -67,7 +67,7 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
               type="button"
               onClick={() => setIsConfirmOpen(true)}
               disabled={isClearing}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 hover:text-rose-200 border border-rose-500/40 text-xs font-bold transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 hover:text-white border border-rose-500/45 text-xs font-bold transition-all active:scale-95 cursor-pointer disabled:opacity-50"
               title="Bersihkan / Hapus semua riwayat catatan log insiden"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -78,19 +78,19 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
       </div>
 
       {/* Tabel Riwayat Log */}
-      <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] overflow-hidden">
+      <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)] overflow-hidden">
         {logs.length === 0 ? (
-          <div className="p-12 text-center text-blue-200/75">
-            <History className="w-12 h-12 mx-auto mb-3 text-amber-400/40" />
-            <p className="text-sm font-semibold text-white">Belum ada riwayat insiden darurat</p>
-            <p className="text-xs text-blue-200/75 mt-1">
+          <div className="p-12 text-center text-slate-200">
+            <History className="w-12 h-12 mx-auto mb-3 text-amber-300/60" />
+            <p className="text-base font-bold text-white">Belum ada riwayat insiden darurat</p>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1">
               Catatan log bersih. Setiap kali tombol bahaya ditekan, log insiden akan dicatat secara otomatis di sini.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#061322] text-amber-300 font-semibold border-b border-white/10 uppercase tracking-wider text-[11px]">
+            <table className="w-full text-left text-xs sm:text-[13px]">
+              <thead className="bg-[#061322] text-amber-200 font-bold border-b border-white/15 uppercase tracking-wider text-xs">
                 <tr>
                   <th className="py-3.5 px-4 sm:px-6">Status / Insiden</th>
                   <th className="py-3.5 px-4 sm:px-6">Objek Vital &amp; Lokasi</th>
@@ -107,13 +107,13 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
                     <tr key={log.id} className="hover:bg-white/5 transition-colors">
                       <td className="py-4 px-4 sm:px-6">
                         {isResolved ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             SELESAI DITANGANI
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-950/80 text-rose-200 border border-rose-500/50 animate-pulse">
-                            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-950/80 text-rose-200 border border-rose-500/50 animate-pulse">
+                            <ShieldAlert className="w-3.5 h-3.5 text-rose-300" />
                             SEDANG BERLANGSUNG
                           </span>
                         )}
@@ -121,30 +121,30 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
 
                       <td className="py-4 px-4 sm:px-6">
                         <div className="font-bold text-white text-sm">{log.bankName}</div>
-                        <div className="text-amber-400 font-medium">{log.branchName}</div>
+                        <div className="text-amber-300 font-semibold">{log.branchName}</div>
                       </td>
 
-                      <td className="py-4 px-4 sm:px-6 text-blue-100/85 font-mono">
+                      <td className="py-4 px-4 sm:px-6 text-slate-100 font-mono">
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-amber-400" />
+                          <Clock className="w-3.5 h-3.5 text-amber-300" />
                           <span>{formatTime(log.triggeredAt)}</span>
                         </div>
                       </td>
 
-                      <td className="py-4 px-4 sm:px-6 text-blue-100/85">
+                      <td className="py-4 px-4 sm:px-6 text-slate-100">
                         {log.resolvedAt ? (
                           <div>
                             <div className="font-mono text-xs text-white">
                               {formatTime(log.resolvedAt)}
                             </div>
                             {log.resolutionNotes && (
-                              <div className="text-[11px] text-blue-200/75 italic mt-0.5">
+                              <div className="text-xs text-slate-200 italic mt-0.5">
                                 "{log.resolutionNotes}"
                               </div>
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Belum direset</span>
+                          <span className="text-slate-300 italic">Belum direset</span>
                         )}
                       </td>
 
@@ -152,7 +152,7 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
                         <div className="font-semibold text-white">
                           {log.operatorName || 'Petugas SPKT'}
                         </div>
-                        <div className="text-[10px] text-amber-300/80">Command Center</div>
+                        <div className="text-xs text-amber-200">Command Center</div>
                       </td>
                     </tr>
                   );
@@ -166,15 +166,15 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
       {/* Modal Konfirmasi Bersihkan Semua Log */}
       {isConfirmOpen && canDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-[#091B2E] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white/15 animate-in zoom-in-95 duration-200 text-white">
+          <div className="bg-[#091B2E] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white/20 animate-in zoom-in-95 duration-200 text-white">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setIsConfirmOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -183,7 +183,7 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
             <h4 className="text-base font-bold text-white mb-1">
               Bersihkan Seluruh Riwayat Log Insiden?
             </h4>
-            <p className="text-xs text-blue-200/80 leading-relaxed mb-6">
+            <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed mb-6">
               Tindakan ini akan menghapus <strong className="text-amber-300">{logs.length} catatan log insiden</strong> secara permanen dari basis data sistem. Riwayat yang sudah dihapus tidak dapat dipulihkan kembali.
             </p>
 
@@ -192,7 +192,7 @@ export const IncidentHistoryView: React.FC<IncidentHistoryViewProps> = ({
                 type="button"
                 onClick={() => setIsConfirmOpen(false)}
                 disabled={isClearing}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-blue-200 hover:text-white bg-[#061322] hover:bg-[#102A45] border border-white/15 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:text-white bg-[#061322] hover:bg-[#102A45] border border-white/20 transition-colors cursor-pointer"
               >
                 Batal
               </button>

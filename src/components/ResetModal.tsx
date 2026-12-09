@@ -59,7 +59,7 @@ export const ResetModal: React.FC<ResetModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold text-white">Form Tindak Lanjut Insiden</h3>
-              <p className="text-[11px] sm:text-xs text-blue-200/80">Konfirmasi penyelesaian darurat perbankan</p>
+              <p className="text-xs text-slate-200">Konfirmasi penyelesaian darurat perbankan</p>
             </div>
           </div>
           <button
@@ -73,14 +73,14 @@ export const ResetModal: React.FC<ResetModalProps> = ({
         {/* Modal Content */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 overflow-y-auto flex-1">
           {/* Target Bank Card Info */}
-          <div className="bg-[#061322] border border-white/15 rounded-2xl p-4">
-            <div className="flex items-center justify-between text-xs text-blue-200/75 mb-1">
+          <div className="bg-[#061322] border border-white/20 rounded-2xl p-4">
+            <div className="flex items-center justify-between text-xs text-slate-200 mb-1">
               <span>Lokasi Bank:</span>
               <span className="font-mono font-bold text-amber-300">{device.deviceUid}</span>
             </div>
             <h4 className="text-sm font-bold text-white">{device.bank.name}</h4>
-            <p className="text-xs font-semibold text-amber-400">{device.bank.branchName}</p>
-            <p className="text-[11px] text-blue-200/75 mt-1">{device.bank.address}</p>
+            <p className="text-xs font-semibold text-amber-300">{device.bank.branchName}</p>
+            <p className="text-xs text-slate-200 mt-1">{device.bank.address}</p>
           </div>
 
           {/* Form Operator Input */}
@@ -93,7 +93,7 @@ export const ResetModal: React.FC<ResetModalProps> = ({
               required
               value={operatorName}
               onChange={(e) => setOperatorName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 bg-[#061322]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 bg-[#061322]"
               placeholder="Contoh: Admin SPKT"
             />
           </div>
@@ -108,14 +108,14 @@ export const ResetModal: React.FC<ResetModalProps> = ({
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 bg-[#061322]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 bg-[#061322]"
               placeholder="Jelaskan tindakan yang telah diambil petugas..."
             />
           </div>
 
           {/* Quick Notes Selector */}
           <div>
-            <span className="text-[11px] font-semibold text-blue-200/75 block mb-1.5">
+            <span className="text-xs font-semibold text-slate-200 block mb-1.5">
               Pilihan Cepat Catatan:
             </span>
             <div className="space-y-1.5">
@@ -124,7 +124,7 @@ export const ResetModal: React.FC<ResetModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => setNotes(template)}
-                  className="w-full text-left text-[11px] p-2 rounded-xl bg-[#061322] hover:bg-[#0E253E] border border-white/15 hover:border-amber-400/50 text-blue-100/85 hover:text-white transition-all truncate cursor-pointer"
+                  className="w-full text-left text-xs p-2 rounded-xl bg-[#061322] hover:bg-[#0E253E] border border-white/20 hover:border-amber-400/50 text-slate-100 hover:text-white transition-all truncate cursor-pointer"
                 >
                   • {template}
                 </button>

@@ -173,7 +173,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
               <h3 className="text-base font-bold text-white tracking-tight">
                 Edit Data {polsek.name}
               </h3>
-              <p className="text-xs text-blue-200/80">
+              <p className="text-xs text-slate-200">
                 Perbarui identitas dan titik koordinat server pengendali wilayah
               </p>
             </div>
@@ -229,7 +229,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Contoh: Polsek Tanjung Karang Barat"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-semibold"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all font-semibold"
                 required
               />
             </div>
@@ -244,7 +244,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                 onChange={handleChange}
                 rows={2}
                 placeholder="Contoh: Jl. Imam Bonjol No. 12, Kel. Gedong Air, Kota Bandar Lampung"
-                className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                className="w-full px-3.5 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                 required
               />
             </div>
@@ -277,7 +277,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                     value={form.latitude}
                     onChange={handleCoordinateChange}
                     placeholder="-5.401200"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -295,7 +295,7 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                     value={form.longitude}
                     onChange={handleCoordinateChange}
                     placeholder="105.242500"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-white/15 text-xs font-mono text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all"
                     required
                   />
                 </div>
@@ -320,8 +320,8 @@ export const EditPolsekModal: React.FC<EditPolsekModalProps> = ({
                   Buka Google Maps
                 </a>
               </div>
-              <p className="text-[11px] text-blue-200/80 leading-relaxed">
-                Di Google Maps, <strong className="text-white">klik kanan</strong> pada gedung kantor &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-300 px-1.5 py-0.5 rounded border border-white/15 font-mono font-bold">-5.4012, 105.2425</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
+              <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed">
+                Di Google Maps, <strong className="text-white">klik kanan</strong> pada gedung kantor &gt; klik angka koordinat paling atas untuk meng-copy (contoh: <code className="bg-[#091B2E] text-amber-200 px-1.5 py-0.5 rounded border border-white/20 font-mono font-bold">-5.4012, 105.2425</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
               </p>
             </div>
 

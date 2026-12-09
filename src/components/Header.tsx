@@ -88,18 +88,18 @@ export const Header: React.FC<HeaderProps> = ({
         />
         <div className="min-w-0" title="BEMS: Bank Emergency Monitoring System - Polresta Bandar Lampung">
           <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <h2 className="text-xs sm:text-base lg:text-xl font-extrabold tracking-tight truncate">
-              <span className="text-amber-400">BEMS</span>{' '}
+            <h2 className="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight truncate">
+              <span className="text-amber-300">BEMS</span>{' '}
               <span className="text-white">Polresta</span>
             </h2>
-            <span className="hidden sm:inline-block bg-amber-500/20 text-amber-300 text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-0.5 rounded-full border border-amber-400/35 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
+            <span className="hidden sm:inline-block bg-amber-500/20 text-amber-200 text-xs font-bold px-2.5 sm:px-3 py-0.5 rounded-full border border-amber-400/45 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
               Live Feed
             </span>
           </div>
-          <p className="text-[9px] sm:text-xs text-blue-200/80 font-medium truncate flex items-center gap-1.5">
-            <span className="font-bold text-amber-200/90">Bank Emergency Monitoring</span>
-            <span className="hidden md:inline text-white/25">•</span>
-            <span className="hidden md:inline text-blue-200/80">SPKT Polresta BDL</span>
+          <p className="text-[11px] sm:text-xs text-slate-200 font-medium truncate flex items-center gap-1.5 mt-0.5">
+            <span className="font-semibold text-amber-200">Bank Emergency Monitoring</span>
+            <span className="hidden md:inline text-white/40">•</span>
+            <span className="hidden md:inline text-slate-200">SPKT Polresta BDL</span>
           </p>
         </div>
       </div>
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="text-xs sm:text-sm font-bold text-white font-mono tracking-tight leading-none">
               {timeStr || '--:--:-- WIB'}
             </div>
-            <div className="text-[9px] text-blue-200/75 font-medium mt-0.5">
+            <div className="text-[11px] text-slate-300 font-medium mt-0.5">
               {dateStr || '...'}
             </div>
           </div>
@@ -148,8 +148,8 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onConnectUsb || onOpenSimulator}
           className={`hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all border active:scale-95 cursor-pointer ${
             isUsbConnected
-              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/45 hover:bg-emerald-500/25 shadow-[0_0_14px_rgba(52,211,153,0.2)]'
-              : 'bg-[#061322] hover:bg-[#0D253E] text-blue-100/90 border-white/15 hover:border-amber-400/45'
+              ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/50 hover:bg-emerald-500/25 shadow-[0_0_14px_rgba(52,211,153,0.2)]'
+              : 'bg-[#061322] hover:bg-[#0D253E] text-slate-100 border-white/20 hover:border-amber-400/50'
           }`}
           title={isUsbConnected ? 'Kabel USB ESP32 Terhubung & Siaga' : 'Klik untuk menyambungkan kabel USB ESP32'}
         >
@@ -161,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={handleToggleFullscreen}
           title="Mode Layar Penuh"
-          className="hidden md:flex p-2.5 rounded-xl bg-[#061322] border border-white/15 text-blue-200/80 hover:text-amber-400 hover:bg-[#0D253E] hover:border-amber-400/45 transition-all cursor-pointer"
+          className="hidden md:flex p-2.5 rounded-xl bg-[#061322] border border-white/20 text-slate-200 hover:text-amber-300 hover:bg-[#0D253E] hover:border-amber-400/50 transition-all cursor-pointer"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
         </button>

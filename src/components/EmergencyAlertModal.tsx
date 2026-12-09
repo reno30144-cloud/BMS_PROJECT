@@ -201,15 +201,15 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
                   <span className="text-[11px] font-mono font-bold text-amber-300 bg-[#061322] border border-amber-400/35 px-2 py-0.5 rounded">
                     {device.bank.code}
                   </span>
-                  <span className="text-xs text-blue-200/80 font-medium">
-                    Terpicu: <strong className="text-rose-400 font-mono">{formatElapsed(elapsedSec)}</strong>
+                  <span className="text-xs text-slate-200 font-medium">
+                    Terpicu: <strong className="text-rose-300 font-mono">{formatElapsed(elapsedSec)}</strong>
                   </span>
                 </div>
                 <h4 className="text-xl font-black text-white mt-1.5 flex items-center gap-2">
                   <Building2 className="w-5 h-5 text-red-500 shrink-0" />
                   <span>{device.bank.name}</span>
                 </h4>
-                <p className="text-sm font-bold text-amber-400 mt-0.5">
+                <p className="text-sm font-bold text-amber-300 mt-0.5">
                   {device.bank.branchName}
                 </p>
               </div>
@@ -227,33 +227,33 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
             </div>
 
             {/* Grid Alamat & Telepon */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 text-xs sm:text-[13px]">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-blue-200/75 uppercase tracking-wide block">
+                <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wide block">
                   Lokasi Alamat Cabang:
                 </span>
-                <p className="text-blue-100/90 font-medium flex items-start gap-1.5 leading-relaxed">
+                <p className="text-slate-100 font-medium flex items-start gap-1.5 leading-relaxed">
                   <MapPin className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   <span>{device.bank.address}</span>
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold text-blue-200/75 uppercase tracking-wide block">
+                <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wide block">
                   Hotline Darurat Teller / Cabang:
                 </span>
                 <div className="flex items-center gap-2">
                   <a
                     href={`tel:${device.bank.emergencyContact.split('/')[0].trim()}`}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-sm font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-sm font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
                     title="Klik untuk langsung memanggil nomor darurat"
                   >
-                    <PhoneCall className="w-4 h-4 text-emerald-400" />
+                    <PhoneCall className="w-4 h-4 text-emerald-300" />
                     <span>{device.bank.emergencyContact}</span>
                   </a>
                 </div>
                 {device.bank.branchManager && (
-                  <p className="text-[11px] text-blue-200/75">
+                  <p className="text-xs text-slate-200">
                     Pimpinan Cabang: <span className="font-semibold text-white">{device.bank.branchManager}</span>
                   </p>
                 )}
@@ -261,24 +261,24 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
             </div>
 
             {/* Sektor Wilayah */}
-            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-blue-200/80">
+            <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
               <span className="flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                <ShieldAlert className="w-4 h-4 text-amber-300" />
                 Sektor Pengamanan: <strong className="text-white">{device.bank.policeSector || 'Polresta Bandar Lampung'}</strong>
               </span>
-              <span className="font-mono text-emerald-300 text-[11px] font-bold flex items-center gap-1 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-400/35">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> SIAGA PENUH
+              <span className="font-mono text-emerald-200 text-[11px] font-bold flex items-center gap-1 bg-emerald-500/20 px-2.5 py-0.5 rounded-full border border-emerald-400/45">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" /> SIAGA PENUH
               </span>
             </div>
           </div>
 
           {/* SOP Petugas SPKT */}
-          <div className="bg-[#091B2E] p-4 rounded-2xl border border-amber-400/30 text-xs text-blue-100/90 space-y-1.5">
-            <div className="font-bold flex items-center gap-2 text-amber-400 text-xs">
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
+          <div className="bg-[#091B2E] p-4 rounded-2xl border border-amber-400/35 text-xs text-slate-100 space-y-1.5">
+            <div className="font-bold flex items-center gap-2 text-amber-300 text-xs sm:text-sm">
+              <AlertTriangle className="w-4 h-4 text-amber-300" />
               <span>Standar Operasional Prosedur (SOP) Operator SPKT:</span>
             </div>
-            <ol className="list-decimal list-inside text-[11px] text-blue-200/85 space-y-1 pl-1 leading-relaxed">
+            <ol className="list-decimal list-inside text-xs text-slate-200 space-y-1 pl-1 leading-relaxed">
               <li>Lakukan verifikasi instan dengan menekan tombol hotline darurat di atas.</li>
               <li>Kerahkan Unit Patroli Samapta / Sat Reskrim Polresta terdekat menuju titik koordinat.</li>
               <li>Buka rute GPS navigasi untuk memandu personel lapangan di jalan raya.</li>

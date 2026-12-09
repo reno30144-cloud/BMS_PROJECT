@@ -58,7 +58,7 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
               {policeStations.length} NODE
             </span>
           </div>
-          <p className="text-xs text-blue-200/80">
+          <p className="text-xs sm:text-[13px] text-slate-200">
             Daftar simpul server kendali kepolisian sektor penanggung jawab pengawasan perbankan di Kota Bandar Lampung
           </p>
         </div>
@@ -69,7 +69,7 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
           <button
             type="button"
             onClick={onOpenAddPolsek}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/20 active:scale-95 whitespace-nowrap border border-amber-300 cursor-pointer"
             title="Tambah Kantor Polsek Baru (Server Wilayah)"
           >
             <PlusCircle className="w-4 h-4 text-slate-950" />
@@ -77,13 +77,13 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
           </button>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama polsek, alamat..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 text-xs sm:text-sm text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 shadow-inner"
             />
           </div>
         </div>
@@ -91,12 +91,12 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
 
       {/* Grid Kartu Kantor Polsek */}
       {policeStations.length === 0 ? (
-        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-400/35 flex items-center justify-center mx-auto mb-3">
-            <ShieldCheck className="w-7 h-7 text-amber-400" />
+        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-300 border border-amber-400/40 flex items-center justify-center mx-auto mb-3">
+            <ShieldCheck className="w-7 h-7 text-amber-300" />
           </div>
           <h4 className="text-base font-bold text-white">Belum Ada Server Polsek Terdaftar</h4>
-          <p className="text-xs text-blue-200/80 max-w-md mx-auto mt-1 mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-200 max-w-md mx-auto mt-1 mb-6 leading-relaxed">
             Data server Polsek saat ini kosong. Silakan tambahkan kantor polsek baru secara manual untuk memetakan simpul server wilayah hukum Polresta Bandar Lampung.
           </p>
           <button
@@ -109,10 +109,10 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
           </button>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
-          <ShieldCheck className="w-10 h-10 text-amber-400/40 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-white">Tidak ada kantor polsek yang cocok</p>
-          <p className="text-xs text-blue-200/75 mt-1">
+        <div className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] rounded-3xl p-12 text-center border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+          <ShieldCheck className="w-10 h-10 text-amber-300/60 mx-auto mb-2" />
+          <p className="text-base font-bold text-white">Tidak ada kantor polsek yang cocok</p>
+          <p className="text-xs sm:text-sm text-slate-200 mt-1">
             Coba gunakan kata kunci pencarian yang lain atau daftarkan kantor polsek baru.
           </p>
         </div>
@@ -121,42 +121,42 @@ export const PolsekView: React.FC<PolsekViewProps> = ({
           {filtered.map((polsek) => (
             <div
               key={polsek.id}
-              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50 transition-all flex flex-col justify-between"
+              className="bg-gradient-to-br from-[#0C2139] via-[#091B2E] to-[#061322] p-6 rounded-3xl border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] hover:border-amber-400/50 transition-all flex flex-col justify-between"
             >
               <div>
                 {/* Header Kartu: Status & Badges */}
                 <div className="flex items-center justify-between mb-3">
-                  <span className="flex items-center gap-1.5 text-[11px] font-bold text-amber-300 bg-[#061322] px-2.5 py-0.5 rounded-full border border-amber-400/35">
-                    <Server className="w-3 h-3 text-amber-400" />
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold text-amber-200 bg-[#061322] px-2.5 py-0.5 rounded-full border border-amber-400/45">
+                    <Server className="w-3 h-3 text-amber-300" />
                     SIMPUL SERVER
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                       ONLINE
                     </span>
-                    <span className="text-[10px] font-mono text-blue-200/80 bg-[#061322] px-2 py-0.5 rounded-md border border-white/15">
+                    <span className="text-[11px] font-mono text-slate-200 bg-[#061322] px-2 py-0.5 rounded-md border border-white/20">
                       {polsek.code || 'NODE'}
                     </span>
                   </div>
                 </div>
 
                 {/* Nama & Identitas */}
-                <h4 className="text-base font-bold text-white leading-snug">
+                <h4 className="text-base sm:text-lg font-extrabold text-white leading-snug">
                   {polsek.name}
                 </h4>
-                <p className="text-xs font-semibold text-amber-400 mb-3.5">
+                <p className="text-xs sm:text-sm font-semibold text-amber-300 mb-3.5">
                   Kepolisian Sektor Wilayah Bandar Lampung
                 </p>
 
                 {/* Detail Lokasi & Geospasial */}
-                <div className="space-y-2.5 text-xs text-blue-100/85">
+                <div className="space-y-2.5 text-xs sm:text-[13px] text-slate-100">
                   <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{polsek.address}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-blue-200/75 font-mono text-[11px]">
-                    <Compass className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <div className="flex items-center gap-2 text-slate-200 font-mono text-xs">
+                    <Compass className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                     <span>
                       {polsek.latitude.toFixed(6)}, {polsek.longitude.toFixed(6)}
                     </span>

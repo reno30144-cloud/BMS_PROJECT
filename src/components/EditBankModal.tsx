@@ -196,7 +196,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   {device.deviceUid}
                 </span>
               </h3>
-              <p className="text-xs text-blue-200/80">
+              <p className="text-xs text-slate-200">
                 Ubah informasi bank, kontak darurat teller, alamat, dan koordinat GPS
               </p>
             </div>
@@ -243,7 +243,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Contoh: BANK MANDIRI"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-semibold"
                 />
               </div>
             </div>
@@ -259,7 +259,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.branch}
                 onChange={handleChange}
                 placeholder="Contoh: KCP Tanjungkarang Kartini"
-                className="w-full px-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                className="w-full px-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
               />
             </div>
           </div>
@@ -297,7 +297,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.phone}
                   onChange={handleChange}
                   placeholder="0857xxxxxxxx / 0721-xxxx"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 font-mono"
                 />
               </div>
             </div>
@@ -314,7 +314,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.branchManager}
                   onChange={handleChange}
                   placeholder="Nama Pimpinan"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
@@ -331,7 +331,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   value={form.policeSector}
                   onChange={handleChange}
                   placeholder="Polsek Wilayah"
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
             </div>
@@ -351,7 +351,7 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                 value={form.address}
                 onChange={handleChange}
                 placeholder="Jl. Kartini No. 79, Tanjung Karang, Bandar Lampung..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-500 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 leading-relaxed"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-white/15 text-xs text-white placeholder-slate-400 bg-[#061322] focus:outline-hidden focus:ring-2 focus:ring-amber-400 focus:border-amber-400 leading-relaxed"
               />
             </div>
           </div>
@@ -409,8 +409,8 @@ export const EditBankModal: React.FC<EditBankModalProps> = ({
                   Buka Maps
                 </a>
               </div>
-              <p className="text-[10px] text-blue-200/80 leading-relaxed">
-                <strong className="text-white">Klik kanan</strong> tepat di atap gedung bank &gt; klik angka koordinat untuk copy (contoh: <code className="bg-[#061322] text-amber-300 px-1 py-0.2 rounded font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
+                <p className="text-[11px] text-slate-200 leading-relaxed">
+                <strong className="text-white">Klik kanan</strong> tepat di atap gedung bank &gt; klik angka koordinat untuk copy (contoh: <code className="bg-[#061322] text-amber-200 px-1 py-0.2 rounded font-mono font-bold">-5.42169, 105.25330</code>), lalu <strong className="text-white">paste langsung</strong> ke kolom Latitude di atas.
               </p>
             </div>
 
