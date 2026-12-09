@@ -30,6 +30,7 @@ interface EmergencyAlertModalProps {
   onClose: () => void;
   onOpenReset: (device: Device) => void;
   onViewMap?: () => void;
+  variant?: 'modal' | 'panel';
 }
 
 export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
@@ -38,6 +39,7 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
   onClose,
   onOpenReset,
   onViewMap,
+  variant = 'modal',
 }) => {
   const [nowWib, setNowWib] = useState<string>('');
   const [elapsedSec, setElapsedSec] = useState<number>(0);
@@ -76,12 +78,13 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
   }, [device?.lastTriggeredAt]);
 
   useEffect(() => {
+    if (variant !== 'modal') return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, variant]);
 
   if (!isOpen || !device) return null;
 
@@ -100,14 +103,15 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
     return `${m > 0 ? `${m}m ` : ''}${s}s yang lalu`;
   };
 
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
-      onClick={onClose}
-    >
-      {/* Outer Tactical Alert Modal Card */}
+  const isPanel = variant === 'panel';
+
+  const cardContent = (
       <div
-        className="relative w-full max-w-2xl bg-[#091B2E] rounded-3xl shadow-2xl border-2 border-red-500 overflow-hidden transform animate-in zoom-in-95 duration-150 text-white max-h-[92dvh] flex flex-col"
+        className={`relative w-full bg-[#091B2E] rounded-3xl shadow-2xl border-2 border-red-500 overflow-hidden text-white flex flex-col ${
+          isPanel
+            ? 'h-full lg:max-h-[clamp(650px,calc(100dvh-185px),980px)] animate-in fade-in duration-150'
+            : 'max-w-2xl transform animate-in zoom-in-95 duration-150 max-h-[92dvh]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         
@@ -257,14 +261,21 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
                   Hotline Darurat Teller / Cabang:
                 </span>
                 <div className="flex items-center gap-2">
-                  <a
-                    href={`tel:${device.bank.emergencyContact.split('/')[0].trim()}`}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-sm sm:text-base font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
-                    title="Klik untuk langsung memanggil nomor darurat"
-                  >
-                    <PhoneCall className="w-4 h-4 text-emerald-300" />
-                    <span>{device.bank.emergencyContact}</span>
-                  </a>
+                  {device.bank.emergencyContact && device.bank.emergencyContact.trim() !== '-' ? (
+                    <a
+                      href={`tel:${device.bank.emergencyContact.split('/')[0].trim()}`}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-sm sm:text-base font-bold font-mono transition-all hover:scale-[1.01] active:scale-95"
+                      title="Klik untuk langsung memanggil nomor darurat"
+                    >
+                      <PhoneCall className="w-4 h-4 text-emerald-300" />
+                      <span>{device.bank.emergencyContact}</span>
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#061322] border border-white/15 text-slate-300 text-xs font-mono italic">
+                      <PhoneCall className="w-4 h-4 text-slate-400" />
+                      <span>Kontak belum diatur</span>
+                    </span>
+                  )}
                 </div>
                 {device.bank.branchManager && (
                   <p className="text-xs sm:text-sm text-slate-200">
@@ -306,7 +317,7 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
             <button
               type="button"
               onClick={() => {
-                onClose();
+                if (!isPanel) onClose();
                 onOpenReset(device);
               }}
               className="w-full sm:flex-1 min-h-[46px] py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
@@ -328,12 +339,11 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
               <ExternalLink className="w-3.5 h-3.5 opacity-80" />
             </a>
 
-            {/* Tombol Lihat Rute di Peta GIS */}
-            {onViewMap && (
+            {/* Tombol Lihat Rute di Peta GIS (Hanya saat tampil sebagai modal di tab lain) */}
+            {onViewMap && !isPanel && (
               <button
                 type="button"
                 onClick={() => {
-                  onClose();
                   onViewMap();
                 }}
                 className="w-full sm:w-auto min-h-[46px] py-3 px-3.5 rounded-xl bg-[#091B2E] hover:bg-[#102A45] active:scale-95 text-white font-bold text-xs sm:text-sm border border-white/15 hover:border-amber-400/45 flex items-center justify-center gap-1.5 transition-all shrink-0 cursor-pointer"
@@ -354,6 +364,18 @@ export const EmergencyAlertModal: React.FC<EmergencyAlertModalProps> = ({
 
         </div>
       </div>
+  );
+
+  if (isPanel) {
+    return cardContent;
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={onClose}
+    >
+      {cardContent}
     </div>
   );
 };

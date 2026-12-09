@@ -235,16 +235,33 @@ const AutoRouteController: React.FC<{
   }, [map]);
 
   useEffect(() => {
-    if (targetBank) {
-      // Fokuskan kamera dan sesuaikan batas (fitBounds) agar Mako Polresta & Bank sasaran tampak sekaligus
-      const bounds = L.latLngBounds([hqPosition, targetBank.position]);
-      map.fitBounds(bounds, {
-        padding: [80, 80],
-        maxZoom: 15,
-        animate: true,
-        duration: 1.2,
-      });
-    }
+    if (!targetBank) return;
+
+    const focusMap = () => {
+      try {
+        map.invalidateSize({ animate: false });
+        if (targetBank.status === 'Bahaya') {
+          // Zoom langsung ke titik lokasi bahaya agar terlihat jelas
+          map.flyTo(targetBank.position, 17, {
+            animate: true,
+            duration: 0.9,
+          });
+        } else {
+          // Fokuskan kamera agar Mako Polresta & Bank sasaran tampak sekaligus
+          const bounds = L.latLngBounds([hqPosition, targetBank.position]);
+          map.fitBounds(bounds, {
+            padding: [80, 80],
+            maxZoom: 15,
+            animate: true,
+            duration: 0.9,
+          });
+        }
+      } catch {}
+    };
+
+    focusMap();
+    const retryTimer = setTimeout(focusMap, 220);
+    return () => clearTimeout(retryTimer);
   }, [map, targetBank, hqPosition]);
 
   return null;
@@ -291,12 +308,18 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
     return banks.find((b) => b.status === 'Bahaya') || null;
   }, [banks]);
 
-  // Otomatis aktifkan rute darurat saat ada insiden bahaya
+  // Otomatis aktifkan rute & zoom darurat saat ada insiden bahaya
   useEffect(() => {
     if (dangerBank) {
       setSelectedRouteBank(dangerBank);
+    } else {
+      setSelectedRouteBank((prev) => {
+        if (!prev) return null;
+        const fresh = banks.find((b) => b.id === prev.id || b.deviceUid === prev.deviceUid);
+        return fresh && fresh.status !== 'Bahaya' ? null : prev;
+      });
     }
-  }, [dangerBank]);
+  }, [dangerBank, banks]);
 
   // Bank aktif untuk rute (prioritaskan pilihan manual jika ada, atau dangerBank)
   const activeRouteTarget = selectedRouteBank || dangerBank;
@@ -608,7 +631,7 @@ export const MapDashboard: React.FC<MapDashboardProps> = ({
 
       {/* FLOATING ACTION PANEL: RUTE RESPON CEPAT POLISI */}
       {activeRouteTarget && routeStats && (
-        <div className="absolute bottom-28 sm:bottom-9 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-20 bg-[#061527]/95 backdrop-blur-md border-2 border-rose-500/80 rounded-2xl p-4 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
+        <div className="absolute bottom-28 sm:bottom-24 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs z-20 bg-[#061527]/95 backdrop-blur-md border-2 border-rose-500/80 rounded-2xl p-3.5 shadow-2xl text-white pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-[#143050]">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>

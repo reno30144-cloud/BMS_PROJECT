@@ -345,11 +345,13 @@ export default function DashboardPage() {
     if (triggeredDev) {
       const triggerTime = triggeredDev.lastTriggeredAt || (triggeredDev as any).updatedAt || `${triggeredDev.deviceUid}-active`;
       const isResolved = resolvedTriggerTimesRef.current.has(triggerTime);
-      // Buka modal hanya jika belum pernah dibuka untuk insiden ini, belum di-resolve, dan belum ditutup manual oleh user
+      // Buka panel peringatan darurat, otomatis pindah ke Peta GIS Radar & pastikan titik bahaya terlihat
       if (!isResolved && triggerTime !== lastAlertedTriggerTime && triggerTime !== dismissedIncidentTime) {
         setEmergencyAlertTargetDevice(triggeredDev);
         setIsEmergencyAlertOpen(true);
         setLastAlertedTriggerTime(triggerTime);
+        setActiveTab('map');
+        setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
       }
     } else {
       // Jika TIDAK ADA perangkat yang berstatus TRIGGERED (karena sudah diselesaikan oleh admin/polsek manapun)
@@ -395,18 +397,24 @@ export default function DashboardPage() {
     // 3. BUNYIKAN SIRINE KERAS SECARA INSTAN TANPA JEDA
     alarmAudio.start();
 
+    const triggerIso = new Date().toISOString();
+
     // 4. Update status devices seketika di local state
     setDevices((prev) =>
       prev.map((d) =>
         d.deviceUid.toLowerCase() === target.deviceUid.toLowerCase()
-          ? { ...d, status: 'TRIGGERED' as const, lastTriggeredAt: new Date().toISOString() }
+          ? { ...d, status: 'TRIGGERED' as const, lastTriggeredAt: triggerIso }
           : d
       )
     );
 
     setIsSimulatorOpen(false);
-    setEmergencyAlertTargetDevice({ ...target, status: 'TRIGGERED' });
+    setDismissedIncidentTime(null);
+    setLastAlertedTriggerTime(triggerIso);
+    setEmergencyAlertTargetDevice({ ...target, status: 'TRIGGERED', lastTriggeredAt: triggerIso });
     setIsEmergencyAlertOpen(true);
+    setSelectedFilter((prev) => (prev === 'STANDBY' || prev === 'OFFLINE' ? 'ALL' : prev));
+    setActiveTab('map');
 
     // 5. Kirim sinyal ke server backend di background
     try {
@@ -1030,31 +1038,72 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Komponen Peta GIS Interaktif (Diperbesar Lebar & Tinggi) */}
-                <div className="relative z-0 isolate bg-[#091B2E] rounded-3xl border border-white/15 p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden" style={{ isolation: 'isolate' }}>
-                  <MapWrapper 
-                    height="clamp(650px, calc(100dvh - 185px), 980px)"
-                    banks={filteredDevices.map((device) => ({
-                      id: device.id,
-                      name: device.bank?.name || 'Bank Tidak Diketahui',
-                      code: device.bank?.code || '-',
-                      branch: device.bank?.branchName || '-',
-                      address: device.bank?.address || '-',
-                      phone: device.bank?.emergencyContact || '-',
-                      status: device.status === 'TRIGGERED' ? 'Bahaya' : 'Aman',
-                      position: [
-                        device.bank?.latitude ?? -5.418, 
-                        device.bank?.longitude ?? 105.258,
-                      ] as [number, number], 
-                      deviceUid: device.deviceUid,
-                      policeSector: device.bank?.policeSector || "Polresta Bandar Lampung", 
-                      lastUpdate: device.lastHeartbeatAt 
-                        ? new Date(device.lastHeartbeatAt).toLocaleTimeString('id-ID') + ' WIB'
-                        : 'Belum ada data'
-                    }))} 
-                    policeStations={policeStations}
-                  />
-                </div>
+                {/* Area Peta GIS Interaktif + Panel Peringatan Darurat Berdampingan */}
+                {(() => {
+                  const showSideAlert = Boolean(isEmergencyAlertOpen && emergencyAlertTargetDevice);
+                  return (
+                    <div
+                      className={
+                        showSideAlert
+                          ? 'grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch'
+                          : 'w-full'
+                      }
+                    >
+                      {/* Kiri / Penuh: Peta GIS Interaktif */}
+                      <div
+                        className={`${
+                          showSideAlert ? 'lg:col-span-7 xl:col-span-8' : 'w-full'
+                        } relative z-0 isolate bg-[#091B2E] rounded-3xl border border-white/15 p-1.5 sm:p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] overflow-hidden`}
+                        style={{ isolation: 'isolate' }}
+                      >
+                        <MapWrapper
+                          height="clamp(650px, calc(100dvh - 185px), 980px)"
+                          banks={filteredDevices.map((device) => ({
+                            id: device.id,
+                            name: device.bank?.name || 'Bank Tidak Diketahui',
+                            code: device.bank?.code || '-',
+                            branch: device.bank?.branchName || '-',
+                            address: device.bank?.address || '-',
+                            phone: device.bank?.emergencyContact || '-',
+                            status: device.status === 'TRIGGERED' ? 'Bahaya' : 'Aman',
+                            position: [
+                              device.bank?.latitude ?? -5.418,
+                              device.bank?.longitude ?? 105.258,
+                            ] as [number, number],
+                            deviceUid: device.deviceUid,
+                            policeSector: device.bank?.policeSector || 'Polresta Bandar Lampung',
+                            lastUpdate: device.lastHeartbeatAt
+                              ? new Date(device.lastHeartbeatAt).toLocaleTimeString('id-ID') + ' WIB'
+                              : 'Belum ada data',
+                          }))}
+                          policeStations={policeStations}
+                        />
+                      </div>
+
+                      {/* Kanan: Panel Peringatan Darurat Berdampingan dengan Maps */}
+                      {showSideAlert && (
+                        <div className="lg:col-span-5 xl:col-span-4 min-h-0">
+                          <EmergencyAlertModal
+                            variant="panel"
+                            device={emergencyAlertTargetDevice}
+                            isOpen={true}
+                            onClose={() => {
+                              setIsEmergencyAlertOpen(false);
+                              const currentTriggerTime =
+                                emergencyAlertTargetDevice?.lastTriggeredAt ||
+                                (emergencyAlertTargetDevice as any)?.updatedAt ||
+                                `${emergencyAlertTargetDevice?.deviceUid}-active`;
+                              setDismissedIncidentTime(currentTriggerTime);
+                            }}
+                            onOpenReset={(d) => {
+                              setResetTargetDevice(d);
+                            }}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -1132,10 +1181,10 @@ export default function DashboardPage() {
         }}
       />
 
-      {/* POPUP MERAH: Modal Peringatan Darurat Kritis */}
+      {/* POPUP MERAH: Fallback Modal Peringatan Darurat saat operator membuka tab selain Peta */}
       <EmergencyAlertModal
         device={emergencyAlertTargetDevice}
-        isOpen={isEmergencyAlertOpen}
+        isOpen={isEmergencyAlertOpen && activeTab !== 'map'}
         onClose={() => {
           setIsEmergencyAlertOpen(false);
           const currentTriggerTime =
@@ -1149,7 +1198,6 @@ export default function DashboardPage() {
           setResetTargetDevice(d);
         }}
         onViewMap={() => {
-          setIsEmergencyAlertOpen(false);
           setActiveTab('map');
         }}
       />
