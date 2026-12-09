@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import {
   ShieldCheck,
@@ -36,18 +35,15 @@ const LOGIN_BACKGROUNDS = [
 ] as const;
 
 export default function LoginPage() {
-  const router = useRouter();
-
   const [activeBgIndex, setActiveBgIndex] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const rafRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
-    router.prefetch('/');
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [router]);
+  }, []);
 
   // Auto-rotasi background terus-menerus setiap 5.5 detik
   React.useEffect(() => {
@@ -199,8 +195,9 @@ export default function LoginPage() {
         return param && param.startsWith('/') && !param.startsWith('//') ? param : '/';
       })();
 
-      // Navigasi langsung ke dashboard tanpa jeda buatan
-      router.replace(targetRedirect);
+      // Navigasi penuh agar cookie sesi langsung terbaca middleware tanpa terhalang cache redirect RSC
+      const targetUrl = new URL(targetRedirect, window.location.origin).href;
+      window.location.replace(targetUrl);
     } catch {
       setErrorMessage('Gagal terhubung ke server autentikasi. Periksa koneksi jaringan Anda.');
       triggerShake();
